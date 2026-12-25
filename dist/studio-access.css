@@ -1,6 +1,6 @@
 #studio-access {
   margin:auto;width:min(384px,calc(100vw - 32px));max-height:90dvh;overflow:auto;
-  border:1px solid color-mix(in srgb,var(--gold) 36%,transparent);border-radius:18px;
+  border:1px solid color-mix(in srgb,var(--paper) 22%,transparent);border-radius:18px;
   padding:26px;color:var(--paper);font:14px/1.5 system-ui,sans-serif;
   background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--gold) 15%,transparent),transparent 65%),rgb(var(--rgb-carbon));
   box-shadow:0 24px 90px #0008,inset 0 1px 0 color-mix(in srgb,var(--paper) 15%,transparent);
@@ -13,25 +13,37 @@
 #access-heading {margin:10px 0 2px;text-align:center;font:32px/1.1 var(--type,Georgia)}
 .access-sub,.access-divider,#access-account {text-align:center}
 .access-sub,.access-options,#access-signup,#access-status {font-size:12px}
-.access-switch {display:flex;gap:4px;padding:4px;margin:20px 0 14px;border-radius:10px;background:var(--dark)}
-.access-switch button {flex:1;padding:6px;border-radius:7px}
+.access-switch {display:flex;gap:4px;padding:4px;margin:20px 0 14px;border-radius:10px;background:var(--dark);border:1px solid color-mix(in srgb,var(--paper) 14%,transparent)}
+.access-switch button {flex:1;padding:7px 10px;border-radius:7px;font-weight:500}
 .access-switch [aria-pressed=true],.access-primary {background:var(--gold);color:var(--dark)}
 #studio-access [hidden] {display:none!important}
-#access-form>label {display:flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--paper) 16%,transparent);background:color-mix(in srgb,var(--paper) 5%,transparent);padding:0 11px;border-radius:9px;margin:10px 0}
+#access-form {display:grid;gap:12px;width:100%;margin-top:10px}
+#access-form>label {display:flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--paper) 22%,transparent);background:color-mix(in srgb,var(--paper) 5%,transparent);padding:0 11px;border-radius:9px;margin:10px 0}
 #access-form>label:focus-within {border-color:var(--gold)}
-#access-form svg {width:16px;height:16px;flex:none;color:var(--gold)}
+#access-form svg, #access-client-form svg {width:16px;height:16px;flex:none;color:var(--gold)}
 #access-form>label input {width:100%;min-width:0;height:42px;background:transparent;color:var(--paper);outline:0}
-#open-gallery-by-code { margin-top: 10px; background: var(--gold); color: var(--dark); border: 0; }
-#access-form input::placeholder {color:color-mix(in srgb,var(--paper) 70%,transparent)}
-.access-options {display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:6px}
+#open-gallery-by-code {margin-top:10px;background:var(--gold);color:var(--dark);border:0}
+#access-form input::placeholder, #access-client-form input::placeholder {color:color-mix(in srgb,var(--paper) 65%,transparent)}
+.access-options {display:flex;align-items:center;justify-content:center;text-align:center;margin:2px 0 4px;gap:6px;opacity:.82}
 .access-options input {accent-color:var(--gold);vertical-align:middle}
-.access-primary,.access-secondary {width:100%;min-height:41px;border-radius:8px;font-weight:600}
+.access-primary,.access-secondary {width:100%;min-height:44px;border-radius:10px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px}
 .access-secondary {border:1px solid color-mix(in srgb,var(--paper) 25%,transparent)}
-.access-secondary b {margin-right:6px;color:var(--gold)}
+.access-primary b,.access-secondary b {display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:700;line-height:1;background:color-mix(in srgb,var(--dark) 18%,transparent)}
+#access-google {letter-spacing:.01em;border:1px solid color-mix(in srgb,var(--paper) 18%,transparent)}
 .access-divider {display:flex;align-items:center;gap:10px;margin:10px 0;font-size:12px}
 .access-divider::before,.access-divider::after {content:"";height:1px;flex:1;background:color-mix(in srgb,var(--paper) 18%,transparent)}
 #access-signup {display:block;margin:13px auto 0;text-decoration:underline;text-underline-offset:3px}
 #access-account {overflow-wrap:anywhere;margin-bottom:12px}
 #access-signout {margin-top:8px}
-#access-status:not(:empty) {margin-top:12px;color:var(--gold)}
+#access-status:not(:empty) {margin-top:12px;text-align:center;color:var(--gold)}
 #studio-access button:disabled {opacity:.6;cursor:wait}
+
+#access-client-form {display:grid;gap:12px;width:100%;margin-top:10px}
+#access-client-form[hidden] {display:none}
+#access-client-form label {display:flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:12px;padding:0 14px;background:color-mix(in srgb,var(--paper) 5%,transparent);transition:border-color .18s ease}
+#access-client-form label:focus-within {border-color:color-mix(in srgb,var(--paper) 55%,transparent)}
+#access-client-code {width:100%;border:0;background:transparent;color:inherit;padding:13px 0;font-size:14px;letter-spacing:.12em;text-transform:uppercase;outline:none}
+
+[data-theme="ivory"] #studio-access {border-color:rgba(20,14,16,.22)}
+[data-theme="ivory"] #access-client-form label {border-color:rgba(20,14,16,.26);background:rgba(255,255,255,.55)}
+[data-theme="ivory"] #access-client-form label:focus-within {border-color:rgba(20,14,16,.55)}

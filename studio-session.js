@@ -1,4 +1,4 @@
-export const studioSessionMs = 24 * 60 * 60 * 1000;
+export const studioSessionMs = 14 * 24 * 60 * 60 * 1000;
 
 export function studioSessionRemaining(authTime, now = Date.now()) {
   const signedInAt = Date.parse(authTime);

@@ -1,11 +1,18 @@
 import { getAuth, onAuthStateChanged, signOut, signInWithPopup, GoogleAuthProvider,
-  signInWithEmailAndPassword,   sendPasswordResetEmail, setPersistence, browserSessionPersistence } from 'firebase/auth';
-import { getFirestore, doc, getDoc } from 'firebase/firestore/lite';
+  setPersistence, browserLocalPersistence } from 'firebase/auth';
 import { studioSessionRemaining } from './studio-session.js';
+
+const ALLOWED_ADMIN_EMAILS = new Set(['signupallplatform@gmail.com']);
+
+function isAllowedAdminUser(user) {
+  if (!user || user.emailVerified !== true || typeof user.email !== 'string') return false;
+  const email = user.email.trim().toLowerCase();
+  const isGoogle = Array.isArray(user.providerData) && user.providerData.some(p => p?.providerId === 'google.com');
+  return isGoogle && ALLOWED_ADMIN_EMAILS.has(email);
+}
 
 export function setupAccess(app) {
   const auth = getAuth(app);
-  const db = getFirestore(app);
   const dialog = document.getElementById('studio-access');
   const item = name => document.getElementById('access-' + name);
   const dashboardDialog = document.getElementById('studio-dashboard');
@@ -18,26 +25,27 @@ export function setupAccess(app) {
   const deadlines = new WeakMap();
   let activityUid;
   let updates = [];
-  let role = 'client', signup = false, busy = false;
+  let role = 'client', busy = false;
 
   function render() {
     const user = auth.currentUser;
-    item('form').hidden = Boolean(user) || role === 'client';
-    item('session').hidden = !user || role !== 'admin';
-    item('account').textContent = user?.email || '';
-    item('heading').textContent = user ? 'Your account' : signup ? 'Create an account' : 'Welcome Back';
-    item('name-row').hidden = !signup;
-    item('password').autocomplete = signup ? 'new-password' : 'current-password';
-    item('signup').hidden = true;
-    item('signup').textContent = signup ? 'Back to sign in' : 'Create an account';
-    item('submit').textContent = signup ? 'Create account' : 'Sign in';
-    item('reset').hidden = signup;
-    item('google').hidden = role !== 'admin';
-    document.getElementById('open-gallery-by-code').hidden = role !== 'client';
-    for (const tab of ['client','admin']) item(tab).setAttribute('aria-pressed', String(role === tab));
+    const isAdmin = isAllowedAdminUser(user);
+    const form = item('form');
+    const session = item('session');
+    const googleBtn = item('google');
+    const clientBtn = document.getElementById('access-client-form');
+    if (form) form.hidden = isAdmin || role !== 'admin';
+    if (session) session.hidden = !isAdmin || role !== 'admin';
+    if (item('account')) item('account').textContent = isAdmin ? (user?.email || '') : '';
+    if (item('heading')) item('heading').textContent = isAdmin && role === 'admin' ? 'Your account' : role === 'admin' ? 'Admin Studio Access' : 'Welcome Back';
+    if (googleBtn) googleBtn.hidden = role !== 'admin';
+    if (clientBtn) clientBtn.hidden = role !== 'client';
+    for (const tab of ['client', 'admin']) item(tab)?.setAttribute('aria-pressed', String(role === tab));
   }
   function select(tab) {
-    role = tab; signup = false; item('status').textContent = ''; render();
+    role = tab === 'admin' ? 'admin' : 'client';
+    if (item('status')) item('status').textContent = '';
+    render();
   }
   async function sessionRemaining(user) {
     if (deadlines.has(user)) return Math.max(0, deadlines.get(user) - Date.now());
@@ -47,38 +55,48 @@ export function setupAccess(app) {
     deadlines.set(user, now + remaining);
     return remaining;
   }
-  const expiredMessage = 'Your 24-hour session has expired. Sign in again to continue.';
+  const expiredMessage = 'Your 14-day session has expired. Sign in again to continue.';
   async function expireSession(user) {
     if (auth.currentUser !== user) return;
     const dashboardWasOpen = dashboardDialog.open;
     dashboard?.close();
     await signOut(auth);
     if (dashboardWasOpen && !dialog.open) dialog.showModal();
-    item('status').textContent = expiredMessage;
+    if (item('status')) item('status').textContent = expiredMessage;
   }
   async function checkSession() {
     clearTimeout(sessionTimer);
     const check = ++sessionCheck;
     const user = auth.currentUser;
     if (!user) return;
+    if (!isAllowedAdminUser(user)) {
+      dashboard?.close();
+      await signOut(auth).catch(() => {});
+      return;
+    }
     try {
       const remaining = await sessionRemaining(user);
       if (check !== sessionCheck || auth.currentUser !== user) return;
       if (remaining === 0) await expireSession(user);
-      else sessionTimer = setTimeout(checkSession, remaining);
+      else sessionTimer = setTimeout(checkSession, Math.min(remaining, 2_147_483_647));
     } catch {
-      // Retry transient token failures. Entering the dashboard still requires a valid session.
       if (check === sessionCheck && auth.currentUser === user) sessionTimer = setTimeout(checkSession, 60_000);
     }
   }
   async function verifyAdmin(uid) {
-    if (!uid || auth.currentUser?.uid !== uid || await sessionRemaining(auth.currentUser) === 0) throw Error('admin-required');
-    const record = await getDoc(doc(db, 'admins', uid));
-    if (!record.exists() || auth.currentUser?.uid !== uid) throw Error('admin-required');
+    const current = auth.currentUser;
+    if (!uid || current?.uid !== uid || !isAllowedAdminUser(current) || await sessionRemaining(current) === 0) {
+      if (current && !isAllowedAdminUser(current)) await signOut(auth).catch(() => {});
+      throw Error('admin-required');
+    }
   }
   async function enter() {
     const user = auth.currentUser;
     if (!user || !dialog.open) return;
+    if (!isAllowedAdminUser(user)) {
+      await signOut(auth).catch(() => {});
+      throw Error('admin-required');
+    }
     if (await sessionRemaining(user) === 0) {
       await expireSession(user);
       return;
@@ -109,59 +127,46 @@ export function setupAccess(app) {
     dialog.close();
   }
   const errors = {
-    'permission-denied':'This account does not have studio admin access.',
-    'admin-required':'This account does not have studio admin access.',
-    'auth/popup-blocked':'Allow pop-ups and try Google sign-in again.',
-    'auth/popup-closed-by-user':'Google sign-in was cancelled.',
-    'auth/invalid-credential':'Check your email and password.',
-    'auth/weak-password':'Use a password with at least six characters.',
-    'auth/email-already-in-use':'Try signing in with this email.',
-    'auth/too-many-requests':'Please wait before trying again.',
-    'auth/unauthorized-domain':'Open the studio website on its authorized domain to use Google sign-in.'
+    'permission-denied': 'Access denied. Only authorized studio admin Google accounts can sign in.',
+    'admin-required': 'Access denied. Only authorized studio admin Google accounts can sign in.',
+    'auth/popup-blocked': 'Allow pop-ups and try Google sign-in again.',
+    'auth/popup-closed-by-user': 'Google sign-in was cancelled.',
+    'auth/too-many-requests': 'Please wait before trying again.',
+    'auth/unauthorized-domain': 'Open the studio website on its authorized domain to use Google sign-in.'
   };
   async function run(task) {
     if (busy) return;
     busy = true;
     const buttons = dialog.querySelectorAll('button:not(#access-close)');
     buttons.forEach(b => b.disabled = true);
-    item('status').textContent = 'Please wait…';
+    if (item('status')) item('status').textContent = 'Please wait…';
     try { await task(); }
-    catch (e) { item('status').textContent = errors[e.code] || errors[e.message] || 'Unable to complete this request. Please try again.'; }
-    finally {busy = false; buttons.forEach(b => b.disabled = false); render();}
+    catch (e) { if (item('status')) item('status').textContent = errors[e.code] || errors[e.message] || 'Unable to complete this request. Please try again.'; }
+    finally { busy = false; buttons.forEach(b => b.disabled = false); render(); }
   }
-  const persistence = () => setPersistence(auth, browserSessionPersistence);
-  item('form').onsubmit = event => {
-    event.preventDefault();
-    run(async () => {
+  const persistence = () => setPersistence(auth, browserLocalPersistence);
+  if (item('form')) {
+    item('form').onsubmit = event => { event.preventDefault(); };
+  }
+  if (item('google')) {
+    item('google').onclick = () => run(async () => {
       await persistence();
-      const email = item('email').value.trim(), password = item('password').value;
-      await signInWithEmailAndPassword(auth,email,password);
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const cred = await signInWithPopup(auth, provider);
+      if (!isAllowedAdminUser(cred?.user)) {
+        await signOut(auth).catch(() => {});
+        throw Error('admin-required');
+      }
       await enter();
     });
-  };
-  item('google').onclick = () => run(async () => {
-    await signInWithPopup(auth,new GoogleAuthProvider());
-    await persistence(); await enter();
-  });
-  item('reset').onclick = () => {
-    if (!item('email').reportValidity()) return;
-    run(async () => {
-      await sendPasswordResetEmail(auth,item('email').value.trim());
-      item('status').textContent = 'Check your inbox for password reset instructions.';
-    });
-  };
-  item('continue').onclick = () => run(enter);
-  item('signout').onclick = () => run(async () => { await signOut(auth); select('client'); });
-  item('signup').onclick = () => { signup = !signup; item('status').textContent = ''; render(); };
-  for (const tab of ['client','admin']) item(tab).onclick = () => select(tab);
-  item('eye').onclick = () => {
-    const show = item('password').type === 'password';
-    item('password').type = show ? 'text' : 'password';
-    item('eye').setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-    item('eye').setAttribute('aria-pressed', String(show));
-  };
-  item('close').onclick = () => dialog.close();
-  dialog.onclose = () => { item('password').value = ''; item('password').type = 'password'; item('eye').setAttribute('aria-pressed','false'); item('eye').setAttribute('aria-label','Show password'); };
+  }
+  if (item('continue')) item('continue').onclick = () => run(enter);
+  if (item('signout')) item('signout').onclick = () => run(async () => { await signOut(auth); select('client'); });
+  for (const tab of ['client', 'admin']) {
+    if (item(tab)) item(tab).onclick = () => select(tab);
+  }
+  if (item('close')) item('close').onclick = () => dialog.close();
   window.addEventListener('studio-access', event => { select(event.detail); dialog.showModal(); });
   dashboardDialog.addEventListener('close', () => {
     if (dashboardDialog.open) return;
@@ -175,6 +180,11 @@ export function setupAccess(app) {
   window.addEventListener('focus', checkSession);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSession(); });
   onAuthStateChanged(auth, user => {
+    if (user && !isAllowedAdminUser(user)) {
+      dashboard?.close();
+      signOut(auth).catch(() => {});
+      return;
+    }
     if (dashboard && dashboard.uid !== user?.uid) dashboard.close();
     if (activityUid !== user?.uid) { activityUid = undefined; updates = []; }
     render();

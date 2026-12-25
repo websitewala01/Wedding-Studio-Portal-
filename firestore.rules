@@ -2,16 +2,18 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /admins/{uid} {
-      // A signed-in account can verify only its own membership.
-      allow get: if request.auth != null && request.auth.uid == uid;
-      // Membership is managed through trusted Firebase administrative access.
-      allow list, create, update, delete: if false;
+      // Admin access is enforced strictly by verified Google email allowlist below.
+      allow read, write: if false;
     }
 
     function studioAdmin() {
-      return request.auth != null && request.auth.token.auth_time is int
-        && request.time.toMillis() < (request.auth.token.auth_time + 86400) * 1000
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      return request.auth != null
+        && request.auth.token.auth_time is int
+        && request.time.toMillis() < (request.auth.token.auth_time + 1209600) * 1000
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() in ['signupallplatform@gmail.com'];
     }
 
     function embedOrder(value) {

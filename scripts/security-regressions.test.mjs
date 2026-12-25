@@ -62,11 +62,19 @@ test('studio-ops.html escapes interpolated fields in innerHTML', () => {
   assert.match(ops, /\$\{esc\(r\.partner\)\}/);
 });
 
-test('studio-access.source.js uses session persistence and removes signup', () => {
+test('studio-access.source.js uses 14-day local persistence and removes signup', () => {
   const sa = read('studio-access.source.js');
-  assert.match(sa, /browserSessionPersistence/);
-  assert.doesNotMatch(sa, /browserLocalPersistence/);
+  assert.match(sa, /browserLocalPersistence/);
   assert.doesNotMatch(sa, /createUserWithEmailAndPassword/);
+  const fr = read('firestore.rules');
+  assert.match(fr, /auth_time \+ 1209600/);
+  const sr = read('storage.rules');
+  assert.match(sr, /auth_time \+ 1209600/);
+  const cw = read('cloudflare-worker/src/index.js');
+  assert.match(cw, /auth_time \+ 1209600/);
+  const idx = read('dist/index.html');
+  assert.match(idx, /id="access-client-code"/);
+  assert.match(idx, /id="access-client-form"/);
 });
 
 test('index.html restricts offline sessionStorage admin flag to offline preview', () => {
@@ -77,4 +85,32 @@ test('index.html restricts offline sessionStorage admin flag to offline preview'
 test('invitation-app.js avoids wildcard postMessage on same-origin parent', () => {
   const inv = read('dist/invitation/assets/scripts/invitation-app.js');
   assert.match(inv, /location\.origin === 'null' \? '\*' : location\.origin/);
+});
+
+test('admin sign-in is strictly Google-only for signupallplatform@gmail.com across all layers', () => {
+  const sa = read('studio-access.source.js');
+  assert.match(sa, /signupallplatform@gmail\.com/);
+  assert.match(sa, /emailVerified !== true/);
+  assert.match(sa, /google\.com/);
+  assert.doesNotMatch(sa, /signInWithEmailAndPassword/);
+  assert.doesNotMatch(sa, /sendPasswordResetEmail/);
+
+  const fr = read('firestore.rules');
+  assert.match(fr, /sign_in_provider == 'google\.com'/);
+  assert.match(fr, /email_verified == true/);
+  assert.match(fr, /signupallplatform@gmail\.com/);
+
+  const sr = read('storage.rules');
+  assert.match(sr, /sign_in_provider == 'google\.com'/);
+  assert.match(sr, /email_verified == true/);
+  assert.match(sr, /signupallplatform@gmail\.com/);
+
+  const cw = read('cloudflare-worker/src/index.js');
+  assert.match(cw, /sign_in_provider === 'google\.com'/);
+  assert.match(cw, /email_verified !== true/);
+  assert.match(cw, /signupallplatform@gmail\.com/);
+
+  const idx = read('dist/index.html');
+  assert.match(idx, /id="access-google"/);
+  assert.doesNotMatch(idx, /id="access-password"/);
 });

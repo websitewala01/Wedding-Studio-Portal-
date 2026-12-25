@@ -163,7 +163,7 @@ async function verifyAdminRequest(request, env) {
   const nowSec = Math.floor(Date.now() / 1000);
   if (header.alg !== 'RS256' || typeof header.kid !== 'string' || !Number.isFinite(payload.exp) || !Number.isFinite(payload.iat) || payload.iat > nowSec + 60 || !Number.isFinite(payload.auth_time) || payload.auth_time > nowSec + 60 || typeof payload.sub !== 'string' || payload.sub.includes('/')) return null;
   if (payload.aud !== env.FIREBASE_PROJECT_ID || payload.iss !== `https://securetoken.google.com/${env.FIREBASE_PROJECT_ID}`) return null;
-  if (payload.exp <= nowSec || !payload.sub || !payload.auth_time || nowSec > payload.auth_time + 86400) return null;
+  if (payload.exp <= nowSec || !payload.sub || !payload.auth_time || nowSec > payload.auth_time + 1209600) return null;
   const keys = await getFirebaseJwks();
   if (!keys) return null;
   const jwk = keys.find(k => k.kid === header.kid);
@@ -176,8 +176,11 @@ async function verifyAdminRequest(request, env) {
   const pubKey = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
   const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', pubKey, sigBytes, new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
   if (!ok) return null;
-  const adminDoc = await fsGet(`admins/${payload.sub}`, env);
-  return adminDoc ? { uid: payload.sub, sessionEnd: (payload.auth_time + 86400) * 1000 } : null;
+  const allowedAdmins = new Set(['signupallplatform@gmail.com']);
+  const email = typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
+  const isGoogle = payload.firebase?.sign_in_provider === 'google.com';
+  if (!isGoogle || payload.email_verified !== true || !allowedAdmins.has(email)) return null;
+  return { uid: payload.sub, email, sessionEnd: (payload.auth_time + 1209600) * 1000 };
 }
 
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
@@ -223,14 +226,14 @@ export default {
         let admin;
         if (request.method === 'GET' && /\/image\//.test(url.pathname)) {
           admin = await verifySessionToken(cookies(request,'rws_gallery_admin'),env.SESSION_HMAC_SECRET);
-          if (admin?.role !== 'admin' || !await fsGet('admins/'+admin.uid,env)) admin=null;
+          if (admin?.role !== 'admin' || typeof admin.email !== 'string' || admin.email.toLowerCase() !== 'signupallplatform@gmail.com') admin=null;
         } else admin = await verifyAdminRequest(request,env);
         if (!admin) fail(403,'Sign in again as a studio admin.');
         if (url.pathname === adminPrefix && request.method === 'GET') {
           const res = await env.COORDINATOR.getByName('studio').fetch(request);
           if (!res.ok) return res;
           const out = new Response(res.body,res);
-          const token = await signSessionToken({role:'admin',uid:admin.uid,exp:Math.min(admin.sessionEnd, Date.now()+300000)},env.SESSION_HMAC_SECRET);
+          const token = await signSessionToken({role:'admin',uid:admin.uid,email:admin.email,exp:Math.min(admin.sessionEnd, Date.now()+300000)},env.SESSION_HMAC_SECRET);
           out.headers.append('Set-Cookie',cookie('rws_gallery_admin',token,adminPrefix,300,isCrossOrigin));
           return out;
         }

@@ -2390,18 +2390,15 @@ a, a:hover, a:focus, a:visited { text-decoration: none !important; }
     <h2 id="access-heading">Welcome Back</h2>
     <p class="access-sub">Sign in to Royal Wedding Studio</p>
     <div class="access-switch" role="group" aria-label="Account type"><button type="button" id="access-client" aria-pressed="true">Client</button><button type="button" id="access-admin" aria-pressed="false">Admin</button></div>
-    <form id="access-form" method="dialog">
-      <label id="access-name-row" hidden><i data-lucide="user"></i><input id="access-name" autocomplete="name" maxlength="100" placeholder="Your name" aria-label="Your name"></label>
-      <label><i data-lucide="mail"></i><input id="access-email" type="email" autocomplete="username" placeholder="Email address" aria-label="Email address" required></label>
-      <label><i data-lucide="lock"></i><input id="access-password" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required><button id="access-eye" type="button" aria-label="Show password" aria-pressed="false"><i data-lucide="eye"></i></button></label>
-      <div class="access-options"><span>Stay signed in for 24 hours</span><button type="button" id="access-reset">Forgot password?</button></div>
-      <button class="access-primary" id="access-submit">Sign in</button>
-      <div class="access-divider">or</div>
-      <button type="button" class="access-secondary" id="access-google"><b aria-hidden="true">G</b> Continue with Google</button>
-      <button type="button" id="access-signup">Create an account</button>
+    <form id="access-form" method="dialog" hidden>
+      <div class="access-options"><span>Authorized Studio Admin · Stays signed in for 14 days</span></div>
+      <button type="button" class="access-primary" id="access-google"><b aria-hidden="true">G</b> Continue with Google</button>
     </form>
     <div id="access-session" hidden><p id="access-account"></p><button class="access-primary" id="access-continue">Continue</button><button class="access-secondary" id="access-signout">Sign out</button></div>
-    <button type="button" class="access-secondary" id="open-gallery-by-code">Client Sign In</button>
+    <form id="access-client-form" method="dialog">
+      <label for="access-client-code"><i data-lucide="key-round"></i><input id="access-client-code" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="Enter access code" aria-label="Gallery access code" required></label>
+      <button type="submit" class="access-primary" id="open-gallery-by-code">Sign in</button>
+    </form>
     <p id="access-status" role="status" aria-live="polite"></p>
   </dialog>
 
@@ -4763,12 +4760,12 @@ window.addEventListener('studio-catalog',()=>{refreshReels();window.__rwsRefresh
     const clientBtn = document.getElementById('access-client');
     const adminBtn = document.getElementById('access-admin');
     const form = document.getElementById('access-form');
-    const emailInput = document.getElementById('access-email');
-    const passInput = document.getElementById('access-password');
-    const eyeBtn = document.getElementById('access-eye');
+    const googleBtn = document.getElementById('access-google');
+    const clientForm = document.getElementById('access-client-form');
+    const clientCodeInput = document.getElementById('access-client-code');
+    const statusEl = document.getElementById('access-status');
     const heading = document.getElementById('access-heading');
     const sub = dlg.querySelector('.access-sub');
-    const submitBtn = document.getElementById('access-submit');
     let currentRole = 'client';
 
     function setRole(role) {
@@ -4777,21 +4774,44 @@ window.addEventListener('studio-catalog',()=>{refreshReels();window.__rwsRefresh
       if (adminBtn) adminBtn.setAttribute('aria-pressed', String(currentRole === 'admin'));
       if (heading) heading.textContent = currentRole === 'admin' ? 'Admin Studio Access' : 'Welcome Back';
       if (sub) sub.textContent = currentRole === 'admin'
-        ? 'Sign in as Studio Admin to unlock CRM & Settings'
-        : 'Sign in to Royal Wedding Studio';
-      if (submitBtn) submitBtn.textContent = currentRole === 'admin' ? 'Sign in as Admin' : 'Sign in';
+        ? 'Sign in with your authorized Google account'
+        : 'Enter your private access code to view your gallery';
+      if (form) form.hidden = currentRole !== 'admin';
+      if (googleBtn) googleBtn.hidden = currentRole !== 'admin';
+      if (clientForm) clientForm.hidden = currentRole !== 'client';
+      if (statusEl) statusEl.textContent = '';
     }
+
+    clientForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = (clientCodeInput?.value || '').trim().toUpperCase();
+      if (!code) {
+        if (statusEl) statusEl.textContent = 'Please enter your access code.';
+        clientCodeInput?.focus();
+        return;
+      }
+      if (code === 'ROYAL26' && typeof window.royalSample === 'function') {
+        if (clientCodeInput) clientCodeInput.value = '';
+        if (dlg.open) dlg.close();
+        window.royalSample();
+        return;
+      }
+      if (window.__RWS_CLIENT_VIEW_OFFLINE__) {
+        if (statusEl) statusEl.textContent = 'Demo code: ROYAL26. Live client codes verify on your deployed website.';
+        return;
+      }
+      if (clientCodeInput) clientCodeInput.value = '';
+      if (dlg.open) dlg.close();
+      window.dispatchEvent(new CustomEvent('rws:open-client-portal', { detail: { accessCode: code } }));
+    });
+    dlg.addEventListener('close', () => {
+      if (clientCodeInput) clientCodeInput.value = '';
+    });
 
     clientBtn?.addEventListener('click', () => setRole('client'));
     adminBtn?.addEventListener('click', () => setRole('admin'));
     closeBtn?.addEventListener('click', () => { if (dlg.open) dlg.close(); });
     dlg.addEventListener('click', (e) => { if (e.target === dlg && dlg.open) dlg.close(); });
-    eyeBtn?.addEventListener('click', () => {
-      if (!passInput) return;
-      const show = passInput.type === 'password';
-      passInput.type = show ? 'text' : 'password';
-      eyeBtn.setAttribute('aria-pressed', String(show));
-    });
 
     // Always ensure studio-access opens the dialog even when Firebase is offline/stubbed
     document.getElementById('rws-admin-preview-fab')?.addEventListener('click', (e) => {
@@ -4812,10 +4832,11 @@ window.addEventListener('studio-catalog',()=>{refreshReels();window.__rwsRefresh
       }
     });
 
-    form?.addEventListener('submit',e=>{
-      if(!window.__STUDIO_PREVIEW_OFFLINE__)return;
-      e.preventDefault();e.stopImmediatePropagation();alert('Connect to Firebase to sign in.');
-    },true);
+    googleBtn?.addEventListener('click', e => {
+      if (!window.__STUDIO_PREVIEW_OFFLINE__) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (statusEl) statusEl.textContent = 'Google Sign-In requires your live Firebase domain (authorized admin: signupallplatform@gmail.com).';
+    }, true);
   })();
   </script>
 

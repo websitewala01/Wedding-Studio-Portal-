@@ -4,8 +4,11 @@ service firebase.storage {
     function studioAdmin() {
       return request.auth != null
         && request.auth.token.auth_time is int
-        && request.time.toMillis() < (request.auth.token.auth_time + 86400) * 1000
-        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+        && request.time.toMillis() < (request.auth.token.auth_time + 1209600) * 1000
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() in ['signupallplatform@gmail.com'];
     }
 
     function validPublicMedia() {

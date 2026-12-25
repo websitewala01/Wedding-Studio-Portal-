@@ -106,7 +106,8 @@ function closePortal() {
   if (location.hash === '#client-access') history.replaceState(null, '', location.pathname + location.search);
 }
 
-async function openClientPortal() {
+async function openClientPortal(event) {
+  const prefillCode = typeof event?.detail?.accessCode === "string" ? event.detail.accessCode.trim().toUpperCase() : "";
   ensureStyles();
   if (!portalEl) {
     portalEl = document.createElement('dialog');
@@ -116,6 +117,14 @@ async function openClientPortal() {
     document.body.appendChild(portalEl);portalEl.showModal();
   }
   renderPortal();
+  if (prefillCode && !unlockedGallery && portalEl) {
+    const inp = portalEl.querySelector('#rws-code-in');
+    const frm = portalEl.querySelector('#rws-auth-form');
+    if (inp && frm) {
+      inp.value = prefillCode;
+      frm.requestSubmit ? frm.requestSubmit() : frm.dispatchEvent(new Event('submit', { cancelable: true }));
+    }
+  }
   try {
     const saved=JSON.parse(sessionStorage.getItem('rws_open_gallery'));
     if(saved && /^RWS-[a-z0-9_-]+$/i.test(saved.id)) {
@@ -364,7 +373,4 @@ if (location.hash === '#client-access' || new URLSearchParams(location.search).h
   openClientPortal();
 }
 
-document.getElementById('open-gallery-by-code')?.addEventListener('click',()=>{
-  document.getElementById('studio-access')?.close();
-  window.dispatchEvent(new CustomEvent('rws:open-client-portal'));
-});
+// Client access form in #studio-access dispatches rws:open-client-portal with detail.accessCode.
