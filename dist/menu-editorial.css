@@ -1,0 +1,534 @@
+/* ============================================================================
+   ROYAL WEDDING STUDIO V2 — WARM IVORY ILLUSTRATED EDITORIAL MENU
+   Replaces old dark fullscreen menu; bound natively to Royal Flow V2 tokens
+   ============================================================================ */
+
+html:has(#mobile-drawer[open]) {
+  overflow: hidden;
+}
+
+#mobile-drawer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background:
+    radial-gradient(ellipse 76% 62% at 74% 38%, var(--ivory, #fdfff3) 0%, color-mix(in srgb, var(--sandstone, #ebe1d3) 50%, var(--ivory, #fdfff3)) 100%) !important;
+  color: var(--ink, #302522) !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 95;
+}
+
+#mobile-drawer::backdrop {
+  background: color-mix(in srgb, var(--ink, #302522) 48%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+#mobile-drawer[open] .rws-menu-shell {
+  animation: rws-menu-reveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rws-menu-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.rws-menu-shell {
+  width: min(100%, 1280px);
+  min-height: 100%;
+  margin-inline: auto;
+  padding: clamp(16px, 2.8vh, 28px) clamp(18px, 4.5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(16px, 2.6vh, 28px);
+}
+
+/* Top Bar */
+.rws-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: clamp(12px, 2vh, 20px);
+  border-bottom: 1px solid var(--line, rgba(82, 27, 43, 0.2));
+}
+
+.rws-menu-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink, #302522);
+}
+
+.rws-menu-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sandstone, #ebe1d3) 60%, var(--ivory, #fdfff3));
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.2));
+  flex-shrink: 0;
+}
+
+.rws-menu-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.rws-menu-brand-name {
+  font-family: "Instrument Serif", "Studio Hindi", "Studio Display", Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: var(--heading, var(--wine, #521b2b));
+}
+
+.rws-menu-brand-sub {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink, #302522) 60%, transparent);
+}
+
+#close-mobile-drawer.rws-menu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.24));
+  background: color-mix(in srgb, var(--ivory, #fdfff3) 84%, transparent);
+  color: var(--ink, #302522);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+
+#close-mobile-drawer.rws-menu-close:hover {
+  border-color: var(--wine, #521b2b);
+  background: var(--tint, #f4eee4);
+}
+
+#close-mobile-drawer.rws-menu-close svg {
+  transition: transform 0.28s ease;
+}
+
+#close-mobile-drawer.rws-menu-close:hover svg {
+  transform: rotate(90deg);
+}
+
+/* Main Split Grid */
+.rws-menu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 5vw, 68px);
+  align-items: center;
+  flex: 1 0 auto;
+  padding-block: clamp(8px, 1.8vh, 20px);
+}
+
+.rws-menu-kicker {
+  margin: 0 0 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wine, #521b2b);
+}
+
+/* Primary Editorial Links */
+.rws-menu-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.rws-menu-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(10px, 1.45vh, 16px) 4px;
+  border-bottom: 1px solid var(--line, rgba(82, 27, 43, 0.16));
+  text-decoration: none;
+  color: var(--ink, #302522);
+  transition: padding-inline-start 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease, border-color 0.22s ease;
+}
+
+.rws-menu-item:first-child {
+  border-top: 1px solid var(--line, rgba(82, 27, 43, 0.16));
+}
+
+.rws-menu-item-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.8vw, 22px);
+}
+
+.rws-menu-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--metal, #c5a46d);
+  min-width: 22px;
+}
+
+.rws-menu-label {
+  font-family: "Instrument Serif", "Studio Hindi", "Studio Display", Georgia, serif;
+  font-size: clamp(1.85rem, 3.5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  transition: color 0.22s ease;
+}
+
+.rws-menu-arrow {
+  width: 20px;
+  height: 20px;
+  color: var(--wine, #521b2b);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.rws-menu-item:hover,
+.rws-menu-item:focus-visible {
+  padding-inline-start: 14px;
+  color: var(--wine, #521b2b);
+  border-bottom-color: color-mix(in srgb, var(--wine, #521b2b) 42%, transparent);
+  outline: none;
+}
+
+.rws-menu-item:hover .rws-menu-label,
+.rws-menu-item:focus-visible .rws-menu-label {
+  font-style: italic;
+}
+
+.rws-menu-item:hover .rws-menu-arrow,
+.rws-menu-item:focus-visible .rws-menu-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Secondary Links Row */
+.rws-menu-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 18px;
+}
+
+.rws-menu-sec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--ink, #302522) 78%, transparent);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.rws-menu-sec-link:hover,
+.rws-menu-sec-link:focus-visible {
+  color: var(--wine, #521b2b);
+  border-bottom-color: var(--wine, #521b2b);
+  outline: none;
+}
+
+/* Right Column: Warm Ivory Illustrated Showcase Card (from Preloader) */
+.rws-menu-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rws-menu-stage-card {
+  position: relative;
+  border-radius: 28px;
+  padding: clamp(18px, 2.4vw, 28px);
+  background:
+    radial-gradient(ellipse 84% 70% at 50% 42%, var(--ivory, #fdfff3) 0%, color-mix(in srgb, var(--sandstone, #ebe1d3) 56%, var(--ivory, #fdfff3)) 100%);
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.2));
+  box-shadow: 0 22px 54px color-mix(in srgb, var(--ink, #302522) 10%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.rws-menu-stage-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 270px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.rws-menu-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rws-menu-slide.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.rws-menu-slide img {
+  max-width: 88%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 22px color-mix(in srgb, var(--ink, #302522) 16%, transparent));
+}
+
+.rws-menu-stage-meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--wine, #521b2b) 14%, transparent);
+}
+
+.rws-menu-stage-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rws-menu-stage-step {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--metal, #c5a46d);
+}
+
+.rws-menu-stage-title {
+  margin: 0;
+  font-family: "Instrument Serif", "Studio Hindi", "Studio Display", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--heading, var(--wine, #521b2b));
+}
+
+.rws-menu-stage-rail {
+  width: 100%;
+  height: 2px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--wine, #521b2b) 14%, transparent);
+  overflow: hidden;
+}
+
+.rws-menu-stage-fill {
+  height: 100%;
+  width: 20%;
+  background: var(--wine, #521b2b);
+  transition: width 0.35s ease;
+}
+
+.rws-menu-stage-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rws-menu-dot {
+  width: 22px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--wine, #521b2b) 18%, transparent);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.rws-menu-dot.is-active {
+  width: 34px;
+  background: var(--wine, #521b2b);
+}
+
+/* Primary CTA below Showcase Card */
+.rws-menu-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#mobile-drawer .studio-chrome-cta.rws-menu-book-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  border: 0;
+  background: var(--wine, #521b2b);
+  color: var(--ivory, #fdfff3);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+#mobile-drawer .studio-chrome-cta.rws-menu-book-cta:hover {
+  background: var(--ink, #302522);
+  transform: translateY(-1px);
+}
+
+.rws-menu-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ink, #302522) 72%, transparent);
+}
+
+/* Bottom Preferences & Access Strip */
+.rws-menu-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding-top: clamp(12px, 2vh, 18px);
+  border-top: 1px solid var(--line, rgba(82, 27, 43, 0.2));
+}
+
+.rws-menu-tools,
+.rws-menu-access {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#mobile-drawer .rws-menu-pill,
+#mobile-drawer .utility,
+#mobile-drawer .language-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 9999px;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.22));
+  background: color-mix(in srgb, var(--ivory, #fdfff3) 82%, transparent);
+  color: var(--ink, #302522);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#mobile-drawer .utility:hover,
+#mobile-drawer .language-picker:hover {
+  border-color: var(--wine, #521b2b);
+  background: var(--tint, #f4eee4);
+}
+
+#mobile-drawer .language-picker select {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+#mobile-drawer .utility svg,
+#mobile-drawer .language-picker svg {
+  width: 14px;
+  height: 14px;
+  color: var(--wine, #521b2b);
+}
+
+#mobile-drawer .rws-menu-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--wine, #521b2b);
+  background: transparent;
+  color: var(--wine, #521b2b);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#mobile-drawer .rws-menu-signin-btn:hover {
+  background: var(--wine, #521b2b);
+  color: var(--ivory, #fdfff3);
+}
+
+/* Responsive Mobile Stacking */
+@media (max-width: 900px) {
+  .rws-menu-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .rws-menu-stage-frame {
+    max-height: 210px;
+  }
+  .rws-menu-label {
+    font-size: clamp(1.65rem, 7vw, 2.3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mobile-drawer[open] .rws-menu-shell,
+  .rws-menu-slide,
+  .rws-menu-item,
+  .rws-menu-arrow,
+  .rws-menu-stage-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}

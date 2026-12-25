@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+
+test('firestore.rules restricts inquiries create and siteContent shape', () => {
+  const rules = read('firestore.rules');
+  assert.match(rules, /request\.resource\.data\.createdAt == request\.time/);
+  assert.match(rules, /refId\.matches\('\^RWS-\[0-9\]\{4\}-\[0-9\]\{4\}\$'\)/);
+  assert.doesNotMatch(
+    rules.match(/match \/inquiries\/\{inquiryId\} \{[\s\S]*?\n    \}/)[0],
+    /'adminNotes'/
+  );
+  assert.match(rules, /request\.resource\.data\.size\(\) <= 20/);
+});
+
+test('firebase.json sets security headers and ignores launch-readiness.html', () => {
+  const fb = JSON.parse(read('firebase.json'));
+  assert.ok(fb.hosting.ignore.includes('admin/launch-readiness.html'));
+  const globalHeaders = fb.hosting.headers.find(h => h.source === '**');
+  assert.ok(globalHeaders, 'missing global ** headers rule');
+  const keys = globalHeaders.headers.map(h => h.key.toLowerCase());
+  for (const required of [
+    'strict-transport-security',
+    'x-content-type-options',
+    'x-frame-options',
+    'referrer-policy',
+    'permissions-policy',
+    'content-security-policy'
+  ]) {
+    assert.ok(keys.includes(required), `missing header: ${required}`);
+  }
+  const adminHeaders = fb.hosting.headers.find(h => h.source === '/admin/**');
+  assert.ok(adminHeaders, 'missing /admin/** headers');
+  assert.ok(adminHeaders.headers.some(h => h.key === 'X-Robots-Tag'));
+});
+
+test('cloudflare-worker minimizes /api/health, caches JWKS, bypasses read lock, and fixes logout cookie', () => {
+  const w = read('cloudflare-worker/src/index.js');
+  assert.match(w, /let cachedJwks =/);
+  assert.match(w, /function decodeB64UrlJson/);
+  assert.doesNotMatch(w, /secretsConfigured:/);
+  assert.doesNotMatch(w, /allowedOriginsCount:/);
+  assert.match(w, /cookie\(SESSION_COOKIE_NAME,'','\/api\/gallery\/'\+gid,0,crossOrigin\)/);
+  assert.match(w, /request\.method === 'GET' && \/\^\\\/api/);
+});
+
+test('site-cms-runtime validates URLs and rejects javascript: links', () => {
+  const cms = read('dist/site-cms-runtime.js');
+  assert.match(cms, /function safeUrl\(/);
+  assert.match(cms, /u\.protocol !== 'https:'/);
+  assert.match(cms, /safeUrl\(c\.aboutFooter\.instagramUrl, \['instagram\.com'\]\)/);
+  assert.match(cms, /safeUrl\(c\.aboutFooter\.youtubeUrl, \['youtube\.com', 'youtu\.be'\]\)/);
+});
+
+test('studio-ops.html escapes interpolated fields in innerHTML', () => {
+  const ops = read('dist/admin/studio-ops.html');
+  assert.match(ops, /function esc\(s\)/);
+  assert.match(ops, /\$\{esc\(p\.couple\)\}/);
+  assert.match(ops, /\$\{esc\(c\.member\)\}/);
+  assert.match(ops, /\$\{esc\(r\.partner\)\}/);
+});
+
+test('studio-access.source.js uses session persistence and removes signup', () => {
+  const sa = read('studio-access.source.js');
+  assert.match(sa, /browserSessionPersistence/);
+  assert.doesNotMatch(sa, /browserLocalPersistence/);
+  assert.doesNotMatch(sa, /createUserWithEmailAndPassword/);
+});
+
+test('index.html restricts offline sessionStorage admin flag to offline preview', () => {
+  const idx = read('dist/index.html');
+  assert.match(idx, /window\.__STUDIO_PREVIEW_OFFLINE__ === true &&/);
+});
+
+test('invitation-app.js avoids wildcard postMessage on same-origin parent', () => {
+  const inv = read('dist/invitation/assets/scripts/invitation-app.js');
+  assert.match(inv, /location\.origin === 'null' \? '\*' : location\.origin/);
+});

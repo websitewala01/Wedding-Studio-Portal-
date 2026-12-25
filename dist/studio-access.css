@@ -1,0 +1,37 @@
+#studio-access {
+  margin:auto;width:min(384px,calc(100vw - 32px));max-height:90dvh;overflow:auto;
+  border:1px solid color-mix(in srgb,var(--gold) 36%,transparent);border-radius:18px;
+  padding:26px;color:var(--paper);font:14px/1.5 system-ui,sans-serif;
+  background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--gold) 15%,transparent),transparent 65%),rgb(var(--rgb-carbon));
+  box-shadow:0 24px 90px #0008,inset 0 1px 0 color-mix(in srgb,var(--paper) 15%,transparent);
+}
+#studio-access::backdrop {background:color-mix(in srgb,var(--night) 76%,transparent);backdrop-filter:blur(9px)}
+#studio-access button {cursor:pointer}
+#studio-access :focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+#access-close {position:absolute;top:9px;right:13px;width:32px;font-size:23px}
+.access-seal {margin:auto;width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:italic 26px Georgia,serif}
+#access-heading {margin:10px 0 2px;text-align:center;font:32px/1.1 var(--type,Georgia)}
+.access-sub,.access-divider,#access-account {text-align:center}
+.access-sub,.access-options,#access-signup,#access-status {font-size:12px}
+.access-switch {display:flex;gap:4px;padding:4px;margin:20px 0 14px;border-radius:10px;background:var(--dark)}
+.access-switch button {flex:1;padding:6px;border-radius:7px}
+.access-switch [aria-pressed=true],.access-primary {background:var(--gold);color:var(--dark)}
+#studio-access [hidden] {display:none!important}
+#access-form>label {display:flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--paper) 16%,transparent);background:color-mix(in srgb,var(--paper) 5%,transparent);padding:0 11px;border-radius:9px;margin:10px 0}
+#access-form>label:focus-within {border-color:var(--gold)}
+#access-form svg {width:16px;height:16px;flex:none;color:var(--gold)}
+#access-form>label input {width:100%;min-width:0;height:42px;background:transparent;color:var(--paper);outline:0}
+#open-gallery-by-code { margin-top: 10px; background: var(--gold); color: var(--dark); border: 0; }
+#access-form input::placeholder {color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.access-options {display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:6px}
+.access-options input {accent-color:var(--gold);vertical-align:middle}
+.access-primary,.access-secondary {width:100%;min-height:41px;border-radius:8px;font-weight:600}
+.access-secondary {border:1px solid color-mix(in srgb,var(--paper) 25%,transparent)}
+.access-secondary b {margin-right:6px;color:var(--gold)}
+.access-divider {display:flex;align-items:center;gap:10px;margin:10px 0;font-size:12px}
+.access-divider::before,.access-divider::after {content:"";height:1px;flex:1;background:color-mix(in srgb,var(--paper) 18%,transparent)}
+#access-signup {display:block;margin:13px auto 0;text-decoration:underline;text-underline-offset:3px}
+#access-account {overflow-wrap:anywhere;margin-bottom:12px}
+#access-signout {margin-top:8px}
+#access-status:not(:empty) {margin-top:12px;color:var(--gold)}
+#studio-access button:disabled {opacity:.6;cursor:wait}

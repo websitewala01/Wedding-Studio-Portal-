@@ -1,0 +1,58 @@
+@property --wine{syntax:"<color>";inherits:true;initial-value:#521b2b}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#302522}
+@property --sandstone{syntax:"<color>";inherits:true;initial-value:#ebe1d3}
+@property --metal{syntax:"<color>";inherits:true;initial-value:#c5a46d}
+:root[data-palette]{
+ --ivory:#fdfff3;--heading:var(--wine);--paper:var(--ink);--gold:var(--heading);
+ --line:color-mix(in srgb,var(--wine) 23%,transparent);
+ --ivory-line:var(--line);--tint:color-mix(in srgb,var(--sandstone) 48%,var(--ivory));
+ --ivory-shadow:0 15px 38px color-mix(in srgb,var(--ink) 11%,transparent);
+ --highlight:color-mix(in srgb,var(--metal) 74%,var(--ivory));
+ --ivory-wash:linear-gradient(125deg,var(--ivory),var(--tint));accent-color:var(--wine)
+}
+:root[data-palette=heritage]{--heading:var(--ink);--highlight:var(--ivory)}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-palette]{transition:--wine .8s ease,--sandstone .8s ease,--ink .5s ease,--metal .6s ease}
+ #palette-options button{transition:background-color .25s,border-color .25s}
+ #palette-panel[open]{animation:palette-in .24s ease-out}
+ @keyframes palette-in{from{opacity:0;transform:translateY(-7px)}}
+}
+[data-palette] body{color:var(--ink)}
+[data-palette] #home-view #films{--gold:var(--highlight);--ivory-line:color-mix(in srgb,var(--metal) 50%,transparent)}
+[data-palette] #home-view #films :is(.text-champagne,.film-category){color:var(--highlight)}
+[data-palette] #home-view #films .film-grid-card{background:color-mix(in srgb,var(--wine) 66%,black);border-color:var(--ivory-line);box-shadow:var(--ivory-shadow)}
+[data-palette] #home-view #packages-grid .tilt-card{background:var(--tint);border-color:var(--line)}
+[data-palette] #home-view #packages-grid .tilt-card.bg-obsidian{background:var(--sandstone);border-color:var(--wine)}
+[data-palette] #home-view #booking-form :is(input,select,textarea){background:var(--tint);color:var(--ink)}
+[data-palette] #home-view #booking-form input::placeholder,[data-palette] #home-view #booking-form textarea::placeholder{color:var(--ink);opacity:.75}
+[data-palette] #home-view .bg-champagne:hover{background:var(--ink)}
+[data-palette] #studio-footer .studio-footer-invitation{--chrome-accent:var(--metal);--chrome-ink:var(--ivory);--chrome-surface:var(--ink)}
+[data-palette] #main-pill-nav.scrolled{border-color:var(--line);box-shadow:var(--ivory-shadow)}
+[data-palette] ::-webkit-scrollbar-thumb{background:var(--wine)}
+[data-palette] main:has(#headline){background:radial-gradient(ellipse at 0 92%,color-mix(in srgb,var(--sandstone) 64%,transparent),transparent 51%),radial-gradient(ellipse at 100% 5%,var(--tint),transparent 44%),var(--ivory)}
+[data-palette] #headline,[data-palette] .actions #work{color:var(--heading)}
+[data-palette] #headline .invite-caption{color:color-mix(in srgb,var(--ink) 68%,var(--metal))}
+[data-palette] .actions #book{background:var(--wine)}
+[data-palette] .actions #book:hover{background:var(--ink)}
+[data-palette] .actions #work:hover{background:var(--sandstone)}
+#palette-open{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;border-radius:50%;background:transparent;border:0;padding:0}
+#palette-open span,#theme-toggle .theme-dot{width:23px;height:23px;border-radius:50%;background:conic-gradient(from -40deg,var(--wine) 0 38%,var(--metal) 38% 66%,var(--sandstone) 66%);box-shadow:0 0 0 2px var(--ivory),0 0 0 3px var(--line)}
+#palette-open:hover{background:var(--tint)}
+#palette-panel{position:fixed;inset:clamp(12px,9vh,92px) clamp(10px,4vw,80px) auto auto;margin:0;width:min(380px,calc(100% - 20px));max-width:none;max-height:86dvh;overflow:auto;padding:clamp(12px,3vw,22px);background:var(--ivory);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 72px #21191829;font:15px/1.25 system-ui,sans-serif}
+#palette-panel::backdrop{background:#18110d10}
+#palette-panel button{cursor:pointer;color:inherit}
+#palette-panel button:focus-visible,#palette-open:focus-visible{outline:2px solid var(--heading);outline-offset:2px}
+.palette-head,.palette-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#palette-title{font:normal 30px/1.15 var(--type);color:var(--heading);margin:0}
+#palette-close{font:26px/1 system-ui;width:44px;height:44px;border-radius:50%;background:var(--tint)}
+#palette-options{display:grid;gap:4px;margin:16px 0}
+#palette-options button{display:grid;grid-template-columns:auto 1fr 16px;align-items:center;gap:12px;min-height:56px;text-align:left;border:1px solid transparent;border-radius:12px;padding:8px 10px;font:500 14px/1.3 system-ui}
+#palette-options button:hover{background:var(--tint)}
+#palette-options button[aria-pressed=true]{background:var(--tint);border-color:var(--line)}
+#palette-options button[aria-pressed=true]::after{content:'✓';font-size:17px;color:var(--heading)}
+#palette-options span{display:flex;padding-left:4px}
+#palette-options i{border-radius:50%;width:clamp(16px,5vw,22px);aspect-ratio:1;box-shadow:inset 0 0 0 1px #0001,0 0 0 1px var(--ivory);margin-left:-4px}
+.palette-foot{border-top:1px solid var(--line);padding-top:14px}
+#palette-state{font-size:13px}
+#palette-panel #palette-done{border-radius:30px;background:var(--wine);color:var(--ivory);padding:0 22px;min-height:44px}
+@media(max-width:550px){#palette-panel{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;max-height:74dvh}#palette-options button{min-height:48px}#palette-options{margin:10px 0}#main-pill-nav #studio-brand-name{font-size:clamp(12px,3.65vw,17px)}}

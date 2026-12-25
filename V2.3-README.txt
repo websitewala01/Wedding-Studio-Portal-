@@ -1,0 +1,8 @@
+Royal Wedding Studio V2.3
+Use python3 preview.py to serve dist locally. Deploy only dist, including the nested folders.
+Open /about/, /about/#equipment, /packages/ and /faq/.
+The six portraits are illustrative stock images. See PORTRAIT-SOURCES.txt.
+To change portraits, open /admin/site-cms.html and choose 8. About & Footer.
+Upload portraits and enter names. Save locally to preview in this browser.
+For a public update, export team.json with the complete team, replace dist/crew/team.json and redeploy dist. Check in a fresh browser profile.
+The supplied Site CMS is browser-local. It is not a cloud admin publishing endpoint.

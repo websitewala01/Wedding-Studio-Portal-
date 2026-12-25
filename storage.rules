@@ -1,0 +1,43 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function studioAdmin() {
+      return request.auth != null
+        && request.auth.token.auth_time is int
+        && request.time.toMillis() < (request.auth.token.auth_time + 86400) * 1000
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    function validPublicMedia() {
+      return request.resource.size <= 15 * 1024 * 1024
+        && request.resource.contentType.matches('^(image/(webp|jpeg|png|svg\\+xml)|video/mp4|audio/mpeg)$');
+    }
+
+    // Public website media uploaded from Admin Dashboard (hero, gallery, crew, logo, reels)
+    match /site/{allPaths=**} {
+      allow read: if true;
+      allow write: if studioAdmin() && validPublicMedia();
+      allow delete: if studioAdmin();
+    }
+
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if studioAdmin() && validPublicMedia();
+      allow delete: if studioAdmin();
+    }
+
+    // Private Admin & Client Gallery assets (Admin-only direct access)
+    match /admin/{allPaths=**} {
+      allow read, write, delete: if studioAdmin();
+    }
+
+    match /clientGalleries/{galleryId}/{allPaths=**} {
+      allow read, write, delete: if studioAdmin();
+    }
+
+    // Deny everything else by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

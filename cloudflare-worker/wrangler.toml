@@ -1,0 +1,37 @@
+name = "royal-wedding-studio-gallery-api"
+main = "src/index.js"
+compatibility_date = "2025-02-01"
+
+# Private Cloudflare R2 bucket for watermarked client previews & thumbnails ONLY.
+# Never expose this bucket via public r2.dev URLs or custom public domains.
+[[r2_buckets]]
+binding = "GALLERY_R2"
+bucket_name = "royal-wedding-studio-private-previews"
+
+[[durable_objects.bindings]]
+name = "COORDINATOR"
+class_name = "GalleryCoordinator"
+
+[[migrations]]
+tag = "gallery-v1"
+new_sqlite_classes = ["GalleryCoordinator"]
+
+[vars]
+FIREBASE_PROJECT_ID = "wedding-studio-portal"
+# Clean Firebase Hosting template (works immediately without a custom domain).
+# When you connect a custom domain later, simply append it comma-separated:
+# ALLOWED_ORIGINS = "https://wedding-studio-portal.web.app,https://wedding-studio-portal.firebaseapp.com,https://your-custom-domain.com"
+ALLOWED_ORIGINS = "https://wedding-studio-portal.web.app,https://wedding-studio-portal.firebaseapp.com"
+DEFAULT_STORAGE_BUDGET_BYTES = "9000000000"
+MAX_PREVIEW_UPLOAD_BYTES = "4194304"
+
+# Optional local/staging environment for testing before production cutover:
+[env.staging.vars]
+FIREBASE_PROJECT_ID = "wedding-studio-portal"
+ALLOWED_ORIGINS = "https://wedding-studio-portal.web.app,https://wedding-studio-portal.firebaseapp.com,http://127.0.0.1:8000,http://localhost:8000"
+DEFAULT_STORAGE_BUDGET_BYTES = "9000000000"
+MAX_PREVIEW_UPLOAD_BYTES = "4194304"
+
+# Configure these secrets via `wrangler secret put <NAME>`:
+# - SESSION_HMAC_SECRET       (64-byte random hex string for signing gallery-scoped HTTP-only cookies)
+# - FIREBASE_SERVICE_ACCOUNT  (JSON string of Firebase Service Account with Firestore access)

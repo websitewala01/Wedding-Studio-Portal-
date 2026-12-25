@@ -1,0 +1,27 @@
+Royal Wedding Studio V2.7 | Full source and ready-to-host website
+
+Extract the entire ZIP first. To view the full site locally, run python3 preview.py or py preview.py on Windows. The printed localhost address serves dist/ with all assets. For static hosting use dist/ only. A ZIP viewer or a single HTML file cannot run all modules.
+The six chapter covers, local film posters and fonts are bundled. All 20 invitations include local template art. The original YouTube and Instagram videos remain hosted by their providers. Cloud accounts, saved data and external uploads are separate from these site files.
+Crew updates are explained in V2.3-README.txt. The checksum list covers dist/ only.
+
+
+For static hosting, upload the contents of dist/ with index.html at the site root. For a repository import, set the publish directory to dist and skip the build. Keep the rest of the source private. The compiled site is included.
+
+For a local preview, extract the whole archive and run python3 preview.py (Windows: py preview.py). Open the localhost URL printed in your terminal. Press Ctrl+C to stop. Opening index.html directly as a file can block browser modules.
+
+Verify the gallery, scroll from Albums to Films, then switch colours using the circle beside Menu. All seven curves use wave-transitions.js and wave-transitions.css. Theme choices use palettes.js and palettes.css. Keep folder names and case intact.
+
+Firebase authentication requires an authorized domain. External media and remote data require their original services. This repository backup does not contain external accounts, user uploads from cloud storage, private credentials or database snapshots. Refer to README.md and GALLERY-PREVIEW.md for integrations.
+
+V2.7 release
+Try Sample Gallery or Enter Access Code with ROYAL26. Guest QR sample code is DEMO26. Both are demonstrations. Never put private photos in the public demo. Custom microsites and uploads stay in the local browser. Real guest storage and server-side access verification require the studio backend.
+In the authenticated dashboard open FAQ & reel library for questions and default reels. Cloud saves require Firebase sign-in, authorized domain and the included Firestore rules. Existing separately uploaded videos remain in Video Management. Invitation settings are local to the browser.
+Invitation and guest QR links use https://wedding-studio-portal.web.app (configured in dist/public-origin.js) and carry readable event details and the host number in the URL fragment. Anyone with the link can read them. Personal images are excluded. Export a PDF to include photos. Regenerate links and QR after changing domains.
+Use dist/audio/bg-music.mp3 for the soundtrack. Autoplay may require a tap. Embedded video services may not report playback events. Tap Music to resume after leaving an external reel.
+
+Deploy dist/ to Firebase Hosting before sharing the new links. Previously issued links keep their old domain. Regenerate them after deployment.
+
+Auto Move in Admin Dashboard > Client Galleries > Finalized Selections
+See GALLERY-PREVIEW.md, step 4. Keep the original folder tree unchanged. Close photo editors and sync tools before moving. Start with a backup. Old download scripts do not update automatically. Download a fresh file after Final Submit. A reopened selection needs a fresh download.
+The name, relative path, file extension and SHA-256 must match the uploaded original. A JPEG preview cannot select a RAW with a matching stem. Existing files are never replaced. If a run stops, successful moves remain in the destination. A repeat run skips them. Use Copy verified originals for a copy instead.
+Tests run in Linux with Bash. Native Windows and macOS runs remain unverified. With Node 24 available, run node --test scripts/auto-move.test.mjs on either platform. It generates isolated fixture files under the OS temporary directory, runs the actual local platform script and checks the result. No client gallery or live account is needed. The symlink fixture runs on Unix only. The Windows script expects Windows PowerShell 5.1 and the Mac script expects Bash and shasum.

@@ -1,0 +1,93 @@
+/* Polaroid Line Carousel Modal — Royal Wedding Studio (21st.dev faithful port) */
+#rws-polaroid-modal {
+  position: fixed; inset: 0; z-index: 120;
+  display: none; flex-direction: column;
+  background: #f4eee4; color: #2b211d;
+  opacity: 0; transition: opacity .28s ease;
+}
+#rws-polaroid-modal.is-open { display: flex; opacity: 1; }
+.pl-modal-head {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: clamp(16px, 3vw, 28px) clamp(18px, 4vw, 56px);
+  pointer-events: none;
+}
+.pl-modal-badge {
+  pointer-events: auto;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.pl-modal-kicker {
+  font: 600 10px/1.2 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .24em; text-transform: uppercase; color: #7a2d3e;
+}
+.pl-modal-heading {
+  font: 400 clamp(22px, 3vw, 34px)/1.1 'Instrument Serif', Georgia, serif;
+  color: #2b211d; margin: 0;
+}
+.pl-modal-close {
+  pointer-events: auto;
+  appearance: none; border: 1px solid rgba(43,33,29,.22);
+  background: rgba(253,255,243,.86); backdrop-filter: blur(8px);
+  color: #2b211d; border-radius: 999px; padding: 10px 18px;
+  font: 600 11px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .16em; text-transform: uppercase;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.pl-modal-close:hover { background: #521b2b; color: #fdfff3; border-color: #521b2b; }
+
+.pl-root {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  background: var(--pl-bg, #f4eee4); color: var(--pl-ink, #2b211d);
+  user-select: none; -webkit-user-select: none; touch-action: pan-y;
+  outline: none; cursor: grab;
+  --pl-muted: color-mix(in srgb, var(--pl-ink, #2b211d) 58%, transparent);
+  --pl-line: color-mix(in srgb, var(--pl-ink, #2b211d) 20%, transparent);
+}
+.pl-root[data-drag='1'] { cursor: grabbing; }
+.pl-string { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.pl-card {
+  position: absolute; left: 0; top: 0; width: var(--pl-cw, 300px);
+  transform-origin: 50% 0; will-change: transform; cursor: inherit;
+}
+.pl-print {
+  margin-top: 10px; background: #fbfaf7; padding: 10px 10px 0;
+  box-shadow: 0 2px 4px rgba(48,37,34,.12), 0 22px 36px -16px rgba(48,37,34,.36);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+.pl-card[data-on='0'] .pl-print { transform: scale(.9); filter: saturate(.72) brightness(.96); }
+.pl-shot { position: relative; aspect-ratio: 1; overflow: hidden; background: #dfd7cb; }
+.pl-shot img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; pointer-events: none; }
+.pl-note {
+  height: 48px; display: flex; align-items: center; justify-content: center; padding: 0 8px;
+  font: italic 400 16px/1.1 'Instrument Serif', Georgia, serif; color: #3b3833;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pl-peg {
+  position: absolute; left: 50%; top: 0; width: 10px; height: 26px; margin-left: -5px; border-radius: 2px;
+  background: linear-gradient(90deg, #c9a67a, #e3c9a1 45%, #b8915f);
+  box-shadow: 0 2px 3px rgba(0,0,0,.25);
+}
+.pl-peg::after {
+  content: ''; position: absolute; left: 4px; top: 8px; width: 2px; height: 7px;
+  background: rgba(80,60,30,.45); border-radius: 1px;
+}
+.pl-bar {
+  position: absolute; left: clamp(16px,4vw,56px); right: clamp(16px,4vw,56px); bottom: clamp(20px,4vh,40px);
+  display: flex; align-items: center; gap: clamp(12px,2vw,24px); cursor: default; z-index: 15;
+}
+.pl-cap { flex: 1; min-width: 0; overflow: hidden; padding-bottom: .15em; }
+.pl-cap > * { display: block; animation: pl-in .55s cubic-bezier(.2,.8,.2,1) both; }
+.pl-title { font: 500 clamp(20px,2.4vw,28px)/1.15 'Instrument Serif', Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-sub { margin-top: 4px; font: 400 13px/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--pl-muted); }
+.pl-count { font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; color: var(--pl-muted); white-space: nowrap; }
+.pl-count b { color: var(--pl-ink); font-weight: 600; }
+.pl-btn {
+  appearance: none; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--pl-line); background: rgba(253,255,243,.7);
+  color: inherit; display: grid; place-items: center; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.pl-btn:hover { background: #521b2b; color: #fdfff3; border-color: #521b2b; }
+@keyframes pl-in { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pl-cap > * { animation: none; } .pl-print { transition: none; } }

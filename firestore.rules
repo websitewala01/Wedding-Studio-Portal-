@@ -1,0 +1,245 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /admins/{uid} {
+      // A signed-in account can verify only its own membership.
+      allow get: if request.auth != null && request.auth.uid == uid;
+      // Membership is managed through trusted Firebase administrative access.
+      allow list, create, update, delete: if false;
+    }
+
+    function studioAdmin() {
+      return request.auth != null && request.auth.token.auth_time is int
+        && request.time.toMillis() < (request.auth.token.auth_time + 86400) * 1000
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function embedOrder(value) {
+      return value is int && value >= 0 && value <= 9999;
+    }
+
+    function embedPlacements(p) {
+      return p is map && p.size() > 0 && p.keys().hasOnly([
+          'wedding-day', 'pre-wedding', 'haldi', 'sangeet', 'films', 'featured',
+          'reels', 'freelance-vehicle', 'freelance-property', 'freelance-events'
+        ])
+        && embedOrder(p.get('wedding-day', 0))
+        && embedOrder(p.get('pre-wedding', 0))
+        && embedOrder(p.get('haldi', 0))
+        && embedOrder(p.get('sangeet', 0))
+        && embedOrder(p.get('films', 0))
+        && embedOrder(p.get('featured', 0))
+        && embedOrder(p.get('reels', 0))
+        && embedOrder(p.get('freelance-vehicle', 0))
+        && embedOrder(p.get('freelance-property', 0))
+        && embedOrder(p.get('freelance-events', 0));
+    }
+
+    function validEmbed(data) {
+      let fields = ['provider', 'mediaId', 'portrait', 'title', 'description', 'placements', 'published', 'updatedAt'];
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 140
+        && data.description is string && data.description.size() <= 900
+        && data.portrait is bool && data.published is bool
+        && data.updatedAt == request.time && embedPlacements(data.placements)
+        && data.mediaId is string
+        && ((data.provider == 'youtube' && !data.portrait && data.mediaId.matches('^[a-zA-Z0-9_-]{11}$')
+             && data.placements.keys().hasOnly(['films', 'featured', 'wedding-day', 'pre-wedding', 'haldi', 'sangeet']))
+         || (data.provider == 'instagram' && data.portrait && data.mediaId.matches('^[a-zA-Z0-9_-]{5,30}$')
+             && data.placements.keys().hasOnly(['reels', 'freelance-vehicle', 'freelance-property', 'freelance-events'])
+             && (!data.published || data.placements.keys().hasAll(['reels']))));
+    }
+
+    match /videoEmbeds/{videoId} {
+      allow get: if studioAdmin() || resource.data.published == true;
+      allow list: if studioAdmin() || (request.query.limit <= 200 && resource.data.published == true);
+      allow create, update: if studioAdmin() && validEmbed(request.resource.data);
+      allow delete: if studioAdmin();
+    }
+
+    // Studio Logo (supports PNG, JPEG, WebP data URIs up to 500 KB)
+    match /siteSettings/studioLogo {
+      allow get: if true;
+      allow create, update: if studioAdmin()
+        && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 500000
+        && request.resource.data.data.matches('^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$');
+      allow delete: if studioAdmin();
+    }
+
+    // Royal Flow V2 Theme Palette
+    match /siteSettings/themePalette {
+      allow get: if true;
+      allow create, update: if studioAdmin()
+        && request.resource.data.keys().hasOnly(['primary', 'removed', 'updatedAt'])
+        && request.resource.data.primary in ['royal', 'botanical', 'heritage', 'blush', 'palace']
+        && request.resource.data.removed is list
+        && !(request.resource.data.primary in request.resource.data.removed)
+        && request.resource.data.removed.hasOnly(['royal', 'botanical', 'heritage', 'blush', 'palace']);
+      allow delete: if studioAdmin();
+    }
+
+    function socialLink(value, hosts) {
+      return value is string && value.size() <= 400
+        && (value == '' || value.matches('^https://(' + hosts + ')/[!-~]+$'));
+    }
+
+    // Full Website CMS Content (Brand, Hero, Gallery, Albums, Films/Editorial, Packages, Selection, Booking, About/Footer, Crew, Media, FAQ, Reels, Invitation)
+    match /siteSettings/siteContent {
+      allow get: if true;
+      allow create, update: if studioAdmin()
+        && request.resource.data is map
+        && request.resource.data.size() <= 20
+        && request.resource.data.keys().hasOnly([
+          'brand', 'hero', 'gallery', 'albums', 'films',
+          'packages', 'selection', 'booking', 'aboutFooter', 'media',
+          'faq', 'reels', 'crew', 'invitation', 'updatedAt'
+        ]);
+      allow delete: if studioAdmin();
+    }
+
+    // Hero Editor Settings (center title, multilingual lines, custom hero photos)
+    match /siteSettings/heroSettings {
+      allow get: if true;
+      allow create, update: if studioAdmin()
+        && request.resource.data is map
+        && request.resource.data.keys().hasOnly(['center', 'lines', 'photos', 'updatedAt']);
+      allow delete: if studioAdmin();
+    }
+
+    // Invitation Studio Settings
+    match /siteSettings/invitationSettings {
+      allow get: if true;
+      allow create, update, delete: if studioAdmin();
+    }
+
+    // Editable Studio Booking & WhatsApp Contact Settings (managed in Admin Dashboard)
+    match /siteSettings/bookingContact {
+      allow get: if true;
+      allow create, update: if studioAdmin()
+        && request.resource.data.keys().hasOnly(['whatsappNumber', 'studioCity', 'whatsappMessagePrefix', 'whatsappEnabled', 'updatedAt'])
+        && request.resource.data.whatsappNumber is string && request.resource.data.whatsappNumber.size() <= 15
+        && (request.resource.data.whatsappNumber == '' || request.resource.data.whatsappNumber.matches('^[0-9]{8,15}$'))
+        && request.resource.data.studioCity is string && request.resource.data.studioCity.size() <= 100
+        && request.resource.data.whatsappMessagePrefix is string && request.resource.data.whatsappMessagePrefix.size() <= 240
+        && request.resource.data.whatsappEnabled is bool;
+      allow delete: if studioAdmin();
+    }
+
+    // Social Links
+    match /siteSettings/socialLinks {
+      allow get: if true;
+      allow create, update: if studioAdmin()
+        && request.resource.data.keys().hasOnly(['instagram', 'youtube', 'facebook', 'whatsapp', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && socialLink(request.resource.data.instagram, '(www[.])?instagram[.]com')
+        && socialLink(request.resource.data.youtube, '((www|m)[.])?youtube[.]com|youtu[.]be')
+        && socialLink(request.resource.data.facebook, '((www|m)[.])?facebook[.]com|(www[.])?fb[.]com')
+        && socialLink(request.resource.data.whatsapp, 'wa[.]me|(api|chat)[.]whatsapp[.]com');
+      allow delete: if studioAdmin();
+    }
+
+    // Studio Operations Dashboard (Projects, Crew/Staff, Referrals — Admin-only)
+    match /studioOps/{docId} {
+      allow read, write: if studioAdmin();
+    }
+
+    // Persistent Booking Inquiries (Public write-only with strict validation; Admin-only CRM reads/updates)
+    match /inquiries/{inquiryId} {
+      allow create: if request.resource.data.keys().hasAll(['refId', 'name', 'phone', 'eventDate', 'packageName', 'status', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['refId', 'name', 'phone', 'eventDate', 'packageName', 'notes', 'source', 'status', 'createdAt'])
+        && request.resource.data.refId is string && request.resource.data.refId.matches('^RWS-[0-9]{4}-[0-9]{4}$')
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 120
+        && request.resource.data.phone is string && request.resource.data.phone.size() >= 6 && request.resource.data.phone.size() <= 30
+        && request.resource.data.eventDate is string && request.resource.data.eventDate.size() <= 20
+        && request.resource.data.packageName is string && request.resource.data.packageName.size() <= 120
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && (!('source' in request.resource.data) || (request.resource.data.source is string && request.resource.data.source.size() <= 40))
+        && (!('notes' in request.resource.data) || (request.resource.data.notes is string && request.resource.data.notes.size() <= 1000));
+      allow get, list, update, delete: if studioAdmin();
+    }
+
+    // Keep historical video metadata and audit logs private.
+    match /videoManagement/{document=**} {
+      allow read, write: if false;
+    }
+    match /videoAuditLogs/{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // PRIVATE CLIENT GALLERY & ALBUM SELECTION SYSTEM
+    // All client access goes exclusively through the authenticated Cloudflare
+    // Worker backend using gallery-scoped HTTP-only session cookies.
+    // Direct public Firestore access to client galleries is strictly denied.
+    // =========================================================================
+    function validGalleryStatus(status) {
+      return status in ['draft', 'awaiting_selection', 'in_progress', 'finalized', 'expired', 'revoked'];
+    }
+
+    function validGalleryDoc(data) {
+      return data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && validGalleryStatus(data.status)
+        && data.selectionMode in ['total', 'category']
+        && data.selectionRule in ['exact', 'max']
+        && data.selectionLimit is int && data.selectionLimit >= 1 && data.selectionLimit <= 5000
+        && !('accessCode' in data)
+        && !('accessCodeHash' in data)
+        && !('accessCodeSalt' in data);
+    }
+
+    match /clientGalleries/{galleryId} {
+      allow get, list: if studioAdmin();
+      allow create, update: if studioAdmin() && validGalleryDoc(request.resource.data);
+      allow delete: if studioAdmin();
+
+      match /categories/{categoryId} {
+        allow read, write: if studioAdmin();
+      }
+      match /photos/{photoId} {
+        allow read, write: if studioAdmin();
+      }
+      match /selections/{selectionId} {
+        allow read, write: if studioAdmin();
+      }
+      match /finalized/{recordId} {
+        allow read: if studioAdmin();
+        // Immutable finalized records are written atomically by the backend Worker.
+        allow write: if false;
+      }
+    }
+
+    // Salted PBKDF2 access code hashes & credential versions:
+    // Strictly inaccessible from any client or browser SDK (backend Worker only).
+    match /clientGallerySecrets/{galleryId} {
+      allow read, write: if false;
+    }
+
+
+    // Secure Couple Drive Vault (Private! Public read strictly denied; Worker verifies Family Access Code server-side)
+    match /coupleDriveVault/{slug} {
+      allow read, write: if studioAdmin();
+    }
+
+    // Short Invitation Links (Public create with strict size cap; public get by random short ID; admin delete)
+    match /shortInvites/{inviteId} {
+      allow get: if true;
+      allow list: if studioAdmin();
+      allow create: if inviteId.matches('^[a-zA-Z0-9]{6,12}$')
+        && request.resource.data is map
+        && request.resource.data.size() <= 15
+        && request.resource.data.keys().hasAll(['payload', 'createdAt'])
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() <= 12000;
+      allow update, delete: if studioAdmin();
+    }
+
+    // Combined studio storage budget & usage telemetry (Video Management + Client Galleries)
+    match /studioStorage/{docId} {
+      allow read, write: if studioAdmin();
+    }
+  }
+}

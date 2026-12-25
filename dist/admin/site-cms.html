@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="royal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Content CMS — Royal Wedding Studio</title>
+  <link rel="stylesheet" href="../palettes.css" />
+  <script src="../palettes.js"></script>
+  <script src="../site-cms-runtime.js"></script>
+  <style>
+    :root {
+      --cms-bg: var(--ivory, #fdfff3);
+      --cms-surface: var(--tint, #f4eee4);
+      --cms-border: var(--line, rgba(82, 27, 43, 0.2));
+      --cms-ink: var(--ink, #302522);
+      --cms-accent: var(--wine, #521b2b);
+      --cms-metal: var(--metal, #c5a46d);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--cms-bg);
+      color: var(--cms-ink);
+      line-height: 1.5;
+    }
+    .cms-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .cms-sidebar {
+      border-right: 1px solid var(--cms-border);
+      background: var(--cms-surface);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .cms-brand {
+      padding: 4px 10px 16px;
+      border-bottom: 1px solid var(--cms-border);
+      margin-bottom: 10px;
+    }
+    .cms-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cms-accent);
+      margin: 0 0 4px;
+    }
+    .cms-brand h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+    .cms-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--cms-ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .cms-tab-btn:hover {
+      background: color-mix(in srgb, var(--cms-bg) 75%, transparent);
+    }
+    .cms-tab-btn.is-active {
+      background: var(--cms-accent);
+      color: var(--cms-bg);
+      font-weight: 600;
+    }
+    .cms-sidebar-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--cms-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cms-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--cms-border);
+      background: var(--cms-bg);
+      color: var(--cms-ink);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cms-link-btn:hover { border-color: var(--cms-accent); }
+
+    .cms-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .cms-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px clamp(18px, 4vw, 40px);
+      background: color-mix(in srgb, var(--cms-bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cms-border);
+    }
+    .cms-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .cms-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2f855a;
+    }
+    .cms-dot.is-dirty { background: var(--cms-metal); }
+    .cms-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cms-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--cms-border);
+      background: var(--cms-bg);
+      color: var(--cms-ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cms-btn:hover { border-color: var(--cms-accent); }
+    .cms-btn-primary {
+      background: var(--cms-accent);
+      color: var(--cms-bg);
+      border-color: var(--cms-accent);
+    }
+    .cms-btn-primary:hover {
+      background: var(--cms-ink);
+      border-color: var(--cms-ink);
+    }
+    .cms-btn-danger {
+      color: #9b1c1c;
+      border-color: rgba(155, 28, 28, 0.35);
+    }
+
+    .cms-content {
+      padding: clamp(20px, 4vw, 40px);
+      max-width: 920px;
+      width: 100%;
+    }
+    .cms-panel { display: none; }
+    .cms-panel.is-active { display: block; }
+    .cms-panel h2 {
+      margin: 0 0 6px;
+      font-family: Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: var(--cms-accent);
+    }
+    .cms-panel-lead {
+      margin: 0 0 24px;
+      font-size: 0.9rem;
+      opacity: 0.78;
+    }
+    .cms-card {
+      background: var(--cms-surface);
+      border: 1px solid var(--cms-border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .cms-card h3 {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cms-accent);
+    }
+    .cms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cms-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .cms-field.span-2 { grid-column: 1 / -1; }
+    .cms-field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+    .cms-field input,
+    .cms-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--cms-border);
+      background: var(--cms-bg);
+      color: var(--cms-ink);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .cms-field input:focus,
+    .cms-field textarea:focus {
+      outline: none;
+      border-color: var(--cms-accent);
+    }
+    .cms-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cms-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--cms-border);
+      background: var(--cms-bg);
+    }
+    .cms-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--cms-ink);
+      color: var(--cms-bg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .cms-toast.is-show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .cms-shell { grid-template-columns: 1fr; }
+      .cms-sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--cms-border);
+      }
+      .cms-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cms-shell">
+    <aside class="cms-sidebar" aria-label="CMS sections">
+      <div class="cms-brand">
+        <p class="cms-kicker">English Content CMS</p>
+        <h1>Royal Wedding Studio</h1>
+      </div>
+      <button type="button" class="cms-tab-btn is-active" data-tab="brand">1. Brand &amp; Navbar</button>
+      <button type="button" class="cms-tab-btn" data-tab="hero">2. Hero Section</button>
+      <button type="button" class="cms-tab-btn" data-tab="gallery">3. Photography &amp; Album</button>
+      <button type="button" class="cms-tab-btn" data-tab="films">4. Films &amp; Reels</button>
+      <button type="button" class="cms-tab-btn" data-tab="packages">5. Packages &amp; Pricing</button>
+      <button type="button" class="cms-tab-btn" data-tab="selection">6. Selection &amp; Freelance</button>
+      <button type="button" class="cms-tab-btn" data-tab="booking">7. Booking &amp; Drawer</button>
+      <button type="button" class="cms-tab-btn" data-tab="about">8. About &amp; Footer</button>
+      <button type="button" class="cms-tab-btn" data-tab="media">9. Media &amp; Backup</button>
+
+      <div class="cms-sidebar-foot">
+        <a href="../index.html" target="_blank" rel="noopener" class="cms-link-btn">Open Live Website ↗</a>
+        <a href="dashboard.html" class="cms-link-btn">← Back to Admin Dashboard</a>
+      </div>
+    </aside>
+
+    <main class="cms-main">
+      <header class="cms-topbar">
+        <div class="cms-status">
+          <span id="cms-status-dot" class="cms-dot"></span>
+          <span id="cms-status-text">All changes saved</span>
+        </div>
+        <div class="cms-actions">
+          <button type="button" id="cms-export-btn" class="cms-btn">Export JSON</button>
+          <button type="button" id="cms-import-btn" class="cms-btn">Import JSON</button>
+          <input type="file" id="cms-import-file" accept="application/json" hidden />
+          <button type="button" id="cms-reset-btn" class="cms-btn cms-btn-danger">Reset Defaults</button>
+          <button type="button" id="cms-save-btn" class="cms-btn cms-btn-primary">Save &amp; Publish Changes</button>
+        </div>
+      </header>
+
+      <form id="cms-form" class="cms-content">
+        <!-- 1. BRAND & NAVBAR -->
+        <section class="cms-panel is-active" data-panel="brand">
+          <h2>Brand &amp; Navbar</h2>
+          <p class="cms-panel-lead">Update your studio brand name, navbar availability status pill, booking button text, and logo across the website.</p>
+          <div class="cms-card">
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-studioName">Studio Name</label>
+                <input id="f-studioName" data-path="brand.studioName" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-availabilityText">Navbar Scrolled Status Pill</label>
+                <input id="f-availabilityText" data-path="brand.availabilityText" type="text" placeholder="Booking 2026–27" />
+              </div>
+              <div class="cms-field">
+                <label for="f-bookCtaLabel">Navbar Book CTA Label</label>
+                <input id="f-bookCtaLabel" data-path="brand.bookCtaLabel" type="text" placeholder="Book a date" />
+              </div>
+              <div class="cms-field">
+                <label for="f-logoUrl">Custom Logo URL (Optional)</label>
+                <input id="f-logoUrl" data-path="brand.logoUrl" type="text" placeholder="Leave blank for default studio mark" />
+              </div>
+            </div>
+            <div class="cms-upload-row">
+              <img id="prev-logoUrl" class="cms-thumb" src="../studio-mark.svg" alt="Logo preview" />
+              <label class="cms-btn" style="cursor:pointer;">
+                Upload Logo Image
+                <input type="file" accept="image/*" data-upload-target="brand.logoUrl" data-preview="prev-logoUrl" hidden />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. HERO -->
+        <section class="cms-panel" data-panel="hero">
+          <h2>Hero Section (Style B)</h2>
+          <p class="cms-panel-lead">Edit your main opening eyebrow, headline, tagline, and hero action buttons.</p>
+          <div class="cms-card">
+            <div class="cms-grid">
+              <div class="cms-field span-2">
+                <label for="f-heroEyebrow">Hero Eyebrow</label>
+                <input id="f-heroEyebrow" data-path="hero.eyebrow" type="text" />
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-heroHeadline">Main Hero Headline</label>
+                <input id="f-heroHeadline" data-path="hero.headline" type="text" />
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-heroTagline">Hero Tagline</label>
+                <input id="f-heroTagline" data-path="hero.tagline" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-heroPrimaryCta">Primary Button Label</label>
+                <input id="f-heroPrimaryCta" data-path="hero.primaryCta" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-heroSecondaryCta">Secondary Button Label</label>
+                <input id="f-heroSecondaryCta" data-path="hero.secondaryCta" type="text" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PHOTOGRAPHY & ALBUM -->
+        <section class="cms-panel" data-panel="gallery">
+          <h2>Photography Gallery &amp; 3D Album</h2>
+          <p class="cms-panel-lead">Customize the Four Days gallery headings, ceremony card titles, and 3D Wedding Album introduction.</p>
+          <div class="cms-card">
+            <h3>Photography Gallery</h3>
+            <div class="cms-grid">
+              <div class="cms-field span-2">
+                <label for="f-galHeading">Gallery Heading</label>
+                <input id="f-galHeading" data-path="gallery.heading" type="text" />
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-galHint">Gallery Helper Text</label>
+                <input id="f-galHint" data-path="gallery.hint" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-ritual1">Card 1 Title</label>
+                <input id="f-ritual1" data-path="gallery.ritual1" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-ritual2">Card 2 Title</label>
+                <input id="f-ritual2" data-path="gallery.ritual2" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-ritual3">Card 3 Title</label>
+                <input id="f-ritual3" data-path="gallery.ritual3" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-ritual4">Card 4 Title</label>
+                <input id="f-ritual4" data-path="gallery.ritual4" type="text" />
+              </div>
+            </div>
+          </div>
+          <div class="cms-card">
+            <h3>3D Wedding Album</h3>
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-albKicker">Album Kicker</label>
+                <input id="f-albKicker" data-path="albums.kicker" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-albHeading">Album Heading</label>
+                <input id="f-albHeading" data-path="albums.heading" type="text" />
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-albSub">Album Subtitle</label>
+                <textarea id="f-albSub" data-path="albums.subtitle" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. FILMS & REELS -->
+        <section class="cms-panel" data-panel="films">
+          <h2>Wedding Films &amp; Reels</h2>
+          <p class="cms-panel-lead">Edit section copy for Wedding Films and Wedding Reels. Manage actual YouTube/Instagram links in the Admin Dashboard Video/Reels tabs.</p>
+          <div class="cms-card">
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-filmsKicker">Films Kicker</label>
+                <input id="f-filmsKicker" data-path="films.kicker" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-filmsHeading">Films Heading</label>
+                <input id="f-filmsHeading" data-path="films.heading" type="text" />
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-filmsSub">Films Subtitle</label>
+                <textarea id="f-filmsSub" data-path="films.subtitle" rows="2"></textarea>
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-reelsHeading">Wedding Reels Sub-Heading</label>
+                <input id="f-reelsHeading" data-path="films.reelsHeading" type="text" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PACKAGES & PRICING -->
+        <section class="cms-panel" data-panel="packages">
+          <h2>Wedding Packages &amp; Pricing</h2>
+          <p class="cms-panel-lead">Update package names, prices (INR), and summaries. Changes sync automatically to the package cards and booking dropdowns.</p>
+          <div class="cms-card">
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-pkgKicker">Section Kicker</label>
+                <input id="f-pkgKicker" data-path="packages.kicker" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-pkgHeading">Section Heading</label>
+                <input id="f-pkgHeading" data-path="packages.heading" type="text" />
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-pkgSub">Section Subtitle</label>
+                <input id="f-pkgSub" data-path="packages.subtitle" type="text" />
+              </div>
+            </div>
+          </div>
+          <div id="cms-tiers-container"></div>
+        </section>
+
+        <!-- 6. SELECTION & FREELANCE -->
+        <section class="cms-panel" data-panel="selection">
+          <h2>Photo Selection &amp; Freelance Reels</h2>
+          <p class="cms-panel-lead">Edit headings for the Album Photo Selection demo and Freelance Reels category tabs.</p>
+          <div class="cms-card">
+            <h3>Photo Selection</h3>
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-selKicker">Selection Kicker</label>
+                <input id="f-selKicker" data-path="selection.kicker" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-selHeading">Selection Heading</label>
+                <input id="f-selHeading" data-path="selection.heading" type="text" />
+              </div>
+            </div>
+          </div>
+          <div class="cms-card">
+            <h3>Freelance Reels</h3>
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-flKicker">Freelance Kicker</label>
+                <input id="f-flKicker" data-path="selection.freelanceKicker" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-flHeading">Freelance Heading</label>
+                <input id="f-flHeading" data-path="selection.freelanceHeading" type="text" />
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-tab1">Tab 1 Label</label>
+                <input id="f-tab1" data-path="selection.tab1" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-tab2">Tab 2 Label</label>
+                <input id="f-tab2" data-path="selection.tab2" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-tab3">Tab 3 Label</label>
+                <input id="f-tab3" data-path="selection.tab3" type="text" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. BOOKING & DRAWER -->
+        <section class="cms-panel" data-panel="booking">
+          <h2>Booking Section &amp; Enquiry Drawer</h2>
+          <p class="cms-panel-lead">Edit the main Booking section copy and the slide-over Quick Enquiry drawer opened from the navbar.</p>
+          <div class="cms-card">
+            <h3>Main Booking Section</h3>
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-bkKicker">Booking Kicker</label>
+                <input id="f-bkKicker" data-path="booking.kicker" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-bkHeading">Booking Heading</label>
+                <input id="f-bkHeading" data-path="booking.heading" type="text" />
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-bkLead">Booking Lead Copy</label>
+                <textarea id="f-bkLead" data-path="booking.lead" rows="2"></textarea>
+              </div>
+              <div class="cms-field">
+                <label for="f-bkLoc">Studio Location Line</label>
+                <input id="f-bkLoc" data-path="booking.locationLine" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-bkDest">Destination Line</label>
+                <input id="f-bkDest" data-path="booking.destinationLine" type="text" />
+              </div>
+            </div>
+          </div>
+          <div class="cms-card">
+            <h3>Slide-Over Enquiry Drawer</h3>
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-drKicker">Drawer Kicker</label>
+                <input id="f-drKicker" data-path="booking.drawerKicker" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-drTitle">Drawer Title</label>
+                <input id="f-drTitle" data-path="booking.drawerTitle" type="text" />
+              </div>
+              <div class="cms-field span-2">
+                <label for="f-drLead">Drawer Lead Copy</label>
+                <textarea id="f-drLead" data-path="booking.drawerLead" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ABOUT & FOOTER -->
+        <section class="cms-panel" data-panel="about">
+          <h2>About Page &amp; Footer</h2>
+          <p class="cms-panel-lead">Update About Us headlines, studio location, footer invitation text, and social links.</p>
+          <div class="cms-card">
+            <h3>About Page</h3>
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-abHeadline">About Hero Headline</label>
+                <input id="f-abHeadline" data-path="aboutFooter.aboutHeadline" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-abLocation">Studio City / Address</label>
+                <input id="f-abLocation" data-path="aboutFooter.aboutLocation" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-abCrew">Crew Heading</label>
+                <input id="f-abCrew" data-path="aboutFooter.crewHeading" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-abGear">Gear Heading</label>
+                <input id="f-abGear" data-path="aboutFooter.gearHeading" type="text" />
+              </div>
+            </div>
+          </div>
+          <div class="cms-card">
+            <h3>Crew portraits</h3><p>Save for this browser. To update all visitors, export team.json, replace dist/crew/team.json and redeploy.</p><div class="cms-grid"><div class="cms-field"><label for="crew1">Lead Candid Photographer</label><input id="crew1" type="text" maxlength="60" data-path="aboutFooter.name1" placeholder="Name (optional)"><div class="cms-upload-row"><img class="cms-thumb" alt="Portrait 1" id="portrait1" src="../crew/1.webp"><label class="cms-btn" style="cursor:pointer">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" data-upload-target="aboutFooter.photo1" data-preview="portrait1" hidden></label><button type="button" class="cms-btn" data-restore="1">Reset</button></div></div><div class="cms-field"><label for="crew2">Lead Wedding Cinematographer</label><input id="crew2" type="text" maxlength="60" data-path="aboutFooter.name2" placeholder="Name (optional)"><div class="cms-upload-row"><img class="cms-thumb" alt="Portrait 2" id="portrait2" src="../crew/2.webp"><label class="cms-btn" style="cursor:pointer">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" data-upload-target="aboutFooter.photo2" data-preview="portrait2" hidden></label><button type="button" class="cms-btn" data-restore="2">Reset</button></div></div><div class="cms-field"><label for="crew3">Traditional Photographer</label><input id="crew3" type="text" maxlength="60" data-path="aboutFooter.name3" placeholder="Name (optional)"><div class="cms-upload-row"><img class="cms-thumb" alt="Portrait 3" id="portrait3" src="../crew/3.webp"><label class="cms-btn" style="cursor:pointer">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" data-upload-target="aboutFooter.photo3" data-preview="portrait3" hidden></label><button type="button" class="cms-btn" data-restore="3">Reset</button></div></div><div class="cms-field"><label for="crew4">Aerial &amp; Drone Pilot</label><input id="crew4" type="text" maxlength="60" data-path="aboutFooter.name4" placeholder="Name (optional)"><div class="cms-upload-row"><img class="cms-thumb" alt="Portrait 4" id="portrait4" src="../crew/4.webp"><label class="cms-btn" style="cursor:pointer">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" data-upload-target="aboutFooter.photo4" data-preview="portrait4" hidden></label><button type="button" class="cms-btn" data-restore="4">Reset</button></div></div><div class="cms-field"><label for="crew5">Reels &amp; Freelance Creator</label><input id="crew5" type="text" maxlength="60" data-path="aboutFooter.name5" placeholder="Name (optional)"><div class="cms-upload-row"><img class="cms-thumb" alt="Portrait 5" id="portrait5" src="../crew/5.webp"><label class="cms-btn" style="cursor:pointer">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" data-upload-target="aboutFooter.photo5" data-preview="portrait5" hidden></label><button type="button" class="cms-btn" data-restore="5">Reset</button></div></div><div class="cms-field"><label for="crew6">Album Designer &amp; Colorist</label><input id="crew6" type="text" maxlength="60" data-path="aboutFooter.name6" placeholder="Name (optional)"><div class="cms-upload-row"><img class="cms-thumb" alt="Portrait 6" id="portrait6" src="../crew/6.webp"><label class="cms-btn" style="cursor:pointer">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" data-upload-target="aboutFooter.photo6" data-preview="portrait6" hidden></label><button type="button" class="cms-btn" data-restore="6">Reset</button></div></div></div><button id="exportCrew" class="cms-btn" type="button">Export team.json</button></div><div class="cms-card"><h3>Footer &amp; Social Links</h3>
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-ftKicker">Footer Kicker</label>
+                <input id="f-ftKicker" data-path="aboutFooter.footerKicker" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-ftHeadline">Footer Headline</label>
+                <input id="f-ftHeadline" data-path="aboutFooter.footerHeadline" type="text" />
+              </div>
+              <div class="cms-field">
+                <label for="f-igUrl">Instagram Profile URL</label>
+                <input id="f-igUrl" data-path="aboutFooter.instagramUrl" type="url" placeholder="https://instagram.com/..." />
+              </div>
+              <div class="cms-field">
+                <label for="f-ytUrl">YouTube Channel URL</label>
+                <input id="f-ytUrl" data-path="aboutFooter.youtubeUrl" type="url" placeholder="https://youtube.com/..." />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. MEDIA & BACKUP -->
+        <section class="cms-panel" data-panel="media">
+          <h2>Gallery Cover Media &amp; Backup</h2>
+          <p class="cms-panel-lead">Upload replacement cover images for the 4 main wedding ceremony cards (automatically compressed to lightweight WebP), or paste direct image URLs.</p>
+          <div class="cms-card">
+            <h3>Ceremony Cover Photos</h3>
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label for="f-haldiImg">Haldi Cover Image URL</label>
+                <input id="f-haldiImg" data-path="media.haldiImg" type="text" placeholder="Leave blank for default" />
+                <div class="cms-upload-row">
+                  <img id="prev-haldiImg" class="cms-thumb" src="../ritual-haldi.webp" alt="Haldi preview" />
+                  <label class="cms-btn" style="cursor:pointer;">Upload Photo<input type="file" accept="image/*" data-upload-target="media.haldiImg" data-preview="prev-haldiImg" hidden /></label>
+                </div>
+              </div>
+              <div class="cms-field">
+                <label for="f-mehendiImg">Mehendi Cover Image URL</label>
+                <input id="f-mehendiImg" data-path="media.mehendiImg" type="text" placeholder="Leave blank for default" />
+                <div class="cms-upload-row">
+                  <img id="prev-mehendiImg" class="cms-thumb" src="../ritual-mehendi.webp" alt="Mehendi preview" />
+                  <label class="cms-btn" style="cursor:pointer;">Upload Photo<input type="file" accept="image/*" data-upload-target="media.mehendiImg" data-preview="prev-mehendiImg" hidden /></label>
+                </div>
+              </div>
+              <div class="cms-field">
+                <label for="f-sangeetImg">Sangeet Cover Image URL</label>
+                <input id="f-sangeetImg" data-path="media.sangeetImg" type="text" placeholder="Leave blank for default" />
+                <div class="cms-upload-row">
+                  <img id="prev-sangeetImg" class="cms-thumb" src="../ritual-sangeet.webp" alt="Sangeet preview" />
+                  <label class="cms-btn" style="cursor:pointer;">Upload Photo<input type="file" accept="image/*" data-upload-target="media.sangeetImg" data-preview="prev-sangeetImg" hidden /></label>
+                </div>
+              </div>
+              <div class="cms-field">
+                <label for="f-weddingImg">Wedding Cover Image URL</label>
+                <input id="f-weddingImg" data-path="media.weddingImg" type="text" placeholder="Leave blank for default" />
+                <div class="cms-upload-row">
+                  <img id="prev-weddingImg" class="cms-thumb" src="../ritual-wedding.webp" alt="Wedding preview" />
+                  <label class="cms-btn" style="cursor:pointer;">Upload Photo<input type="file" accept="image/*" data-upload-target="media.weddingImg" data-preview="prev-weddingImg" hidden /></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <div id="cms-toast" class="cms-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const cms = window.RWSSiteCMS;
+      if (!cms) return;
+
+      let state = cms.load();
+      let dirty = false;
+
+      const statusDot = document.getElementById('cms-status-dot');
+      const statusText = document.getElementById('cms-status-text');
+      const toastEl = document.getElementById('cms-toast');
+      const tiersContainer = document.getElementById('cms-tiers-container');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('is-show'), 2800);
+      }
+
+      function setDirty(isDirty) {
+        dirty = isDirty;
+        statusDot.classList.toggle('is-dirty', isDirty);
+        statusText.textContent = isDirty ? 'Unsaved changes' : 'All changes saved';
+      }
+
+      function getPath(obj, path) {
+        return path.split('.').reduce((acc, k) => (acc ? acc[k] : undefined), obj);
+      }
+      function setPath(obj, path, val) {
+        const parts = path.split('.');
+        let cur = obj;
+        for (let i = 0; i < parts.length - 1; i++) {
+          cur = cur[parts[i]];
+        }
+        cur[parts[parts.length - 1]] = val;
+      }
+
+      function renderTierCards() {
+        tiersContainer.innerHTML = '';
+        state.packages.tiers.forEach((tier, idx) => {
+          const card = document.createElement('div');
+          card.className = 'cms-card';
+          card.innerHTML = `
+            <h3>Package Tier ${idx + 1}</h3>
+            <div class="cms-grid">
+              <div class="cms-field">
+                <label>Package Name</label>
+                <input type="text" data-tier-idx="${idx}" data-tier-key="name" value="${(tier.name || '').replace(/"/g, '&quot;')}" />
+              </div>
+              <div class="cms-field">
+                <label>Price (INR)</label>
+                <input type="text" data-tier-idx="${idx}" data-tier-key="price" value="${(tier.price || '').replace(/"/g, '&quot;')}" />
+              </div>
+              <div class="cms-field span-2">
+                <label>Short Summary</label>
+                <input type="text" data-tier-idx="${idx}" data-tier-key="summary" value="${(tier.summary || '').replace(/"/g, '&quot;')}" />
+              </div>
+            </div>
+          `;
+          tiersContainer.appendChild(card);
+        });
+        tiersContainer.querySelectorAll('input[data-tier-idx]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const i = Number(inp.dataset.tierIdx);
+            state.packages.tiers[i][inp.dataset.tierKey] = inp.value;
+            setDirty(true);
+          });
+        });
+      }
+
+      document.getElementById('exportCrew').onclick=()=>{
+        const crew={};
+        for(let i=1;i<=6;i++)for(const field of ['photo','name'])crew[field+i]=state.aboutFooter[field+i]||'';
+        const a=document.createElement('a');
+        a.download='team.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(crew)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+      };
+      document.querySelectorAll('[data-restore]').forEach(btn=>btn.onclick=()=>{
+        const i=btn.dataset.restore;state.aboutFooter['photo'+i]='';state.aboutFooter['name'+i]='';
+        document.querySelector('[data-preview="portrait'+i+'"]').value='';
+        populateForm();setDirty(true);
+      });
+      function populateForm() {
+        for(let i=1;i<=6;i++)document.getElementById('portrait'+i).src=state.aboutFooter['photo'+i]||'../crew/'+i+'.webp';
+
+        document.querySelectorAll('[data-path]').forEach(el => {
+          const v = getPath(state, el.dataset.path);
+          el.value = typeof v === 'string' ? v : '';
+        });
+        if (state.brand.logoUrl) document.getElementById('prev-logoUrl').src = state.brand.logoUrl;
+        if (state.media.haldiImg) document.getElementById('prev-haldiImg').src = state.media.haldiImg;
+        if (state.media.mehendiImg) document.getElementById('prev-mehendiImg').src = state.media.mehendiImg;
+        if (state.media.sangeetImg) document.getElementById('prev-sangeetImg').src = state.media.sangeetImg;
+        if (state.media.weddingImg) document.getElementById('prev-weddingImg').src = state.media.weddingImg;
+        renderTierCards();
+      }
+
+      document.querySelectorAll('[data-path]').forEach(el => {
+        el.addEventListener('input', () => {
+          setPath(state, el.dataset.path, el.value);
+          setDirty(true);
+        });
+      });
+
+      // Tab navigation
+      document.querySelectorAll('.cms-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.cms-tab-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+          document.querySelectorAll('.cms-panel').forEach(p => p.classList.toggle('is-active', p.dataset.panel === target));
+        });
+      });
+
+      // Image upload -> compressed WebP Data URL
+      function compressImage(file, maxW = 900) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = reject;
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/webp', 0.78));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      document.querySelectorAll('input[data-upload-target]').forEach(fileInput => {
+        fileInput.addEventListener('change', async () => {
+          const file = fileInput.files?.[0];
+          if (!file) return;
+          try {
+            const maxW = fileInput.dataset.uploadTarget.startsWith('aboutFooter.') ? 600 : fileInput.dataset.uploadTarget === 'brand.logoUrl' ? 320 : 960;
+            const dataUrl = await compressImage(file, maxW);
+            setPath(state, fileInput.dataset.uploadTarget, dataUrl);
+            const pathInput = document.querySelector(`[data-path="${fileInput.dataset.uploadTarget}"]`);
+            if (pathInput) pathInput.value = dataUrl;
+            const prev = document.getElementById(fileInput.dataset.preview);
+            if (prev) prev.src = dataUrl;
+            setDirty(true);
+            showToast('Image uploaded. Click Save & Publish to apply.');
+          } catch {
+            showToast('Could not read that image file.');
+          }
+        });
+      });
+
+      // Save & Publish
+      document.getElementById('cms-save-btn').addEventListener('click', () => {
+        state = cms.save(state);
+        setDirty(false);
+        showToast('Saved in this browser. Export team.json for site-wide crew updates.');
+      });
+
+      // Reset Defaults
+      document.getElementById('cms-reset-btn').addEventListener('click', () => {
+        if (!confirm('Reset all CMS overrides back to the built-in default website text and images?')) return;
+        state = cms.reset();
+        populateForm();
+        setDirty(false);
+        showToast('Reset to default website content.');
+      });
+
+      // Export JSON
+      document.getElementById('cms-export-btn').addEventListener('click', () => {
+        const blob = new Blob([cms.exportJSON()], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'royal-wedding-studio-cms-backup.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('CMS backup exported.');
+      });
+
+      // Import JSON
+      const importFile = document.getElementById('cms-import-file');
+      document.getElementById('cms-import-btn').addEventListener('click', () => importFile.click());
+      importFile.addEventListener('change', async () => {
+        const file = importFile.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          state = cms.importJSON(text);
+          populateForm();
+          setDirty(false);
+          showToast('CMS backup imported and published!');
+        } catch {
+          showToast('Invalid JSON backup file.');
+        }
+        importFile.value = '';
+      });
+
+      populateForm();
+    })();
+  </script>
+</body>
+</html>

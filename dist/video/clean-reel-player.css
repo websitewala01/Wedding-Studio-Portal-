@@ -1,0 +1,422 @@
+/* ============================================================================
+   ROYAL WEDDING STUDIO — CLEAN 9:16 INSTAGRAM REEL & NATIVE HTML5 VIDEO PLAYER
+   Royal Flow V2 Native (--ivory, --sandstone, --wine, --ink, --metal)
+   ============================================================================ */
+
+#wedding-reels-grid.rws-clean-reels-track,
+#fl-reel-player.rws-clean-reels-track {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(242px, 274px);
+  grid-template-columns: none !important;
+  gap: clamp(1rem, 2vw, 1.45rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding: 6px 2px 16px;
+}
+
+@media (max-width: 680px) {
+  #wedding-reels-grid.rws-clean-reels-track,
+  #fl-reel-player.rws-clean-reels-track {
+    grid-auto-columns: minmax(76vw, 290px);
+  }
+}
+
+.rws-reel-entry {
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+/* Luxury 9:16 Vertical Editorial Frame */
+.rws-reel-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  background: #0d0b0a;
+  border: 1px solid color-mix(in srgb, var(--metal, #c5a46d) 30%, transparent);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.rws-reel-frame:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--metal, #c5a46d) 62%, transparent);
+}
+
+/* MODE A: Official Instagram Embed with Clean 9:16 Visual Cropping */
+.rws-reel-ig-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d0b0a;
+}
+
+.rws-reel-ig-stage {
+  position: absolute;
+  left: 0;
+  top: -11%;
+  width: 100%;
+  height: 132%;
+  transform-origin: center center;
+  transform: translate(var(--rws-crop-x, 0%), var(--rws-crop-y, -6.5%)) scale(var(--rws-crop-zoom, 1.24));
+  transition: transform 0.25s ease;
+}
+
+.rws-reel-ig-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0d0b0a;
+}
+
+.rws-reel-ext-link {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: rgba(18, 14, 13, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--metal, #c5a46d) 38%, transparent);
+  color: var(--ivory, #fdfff3);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.22s ease, background-color 0.2s ease;
+}
+
+.rws-reel-frame:hover .rws-reel-ext-link,
+.rws-reel-ext-link:focus-visible {
+  opacity: 1;
+}
+
+.rws-reel-ext-link:hover {
+  background: var(--wine, #521b2b);
+}
+
+/* MODE B: Native HTML5 Custom Video Player */
+.rws-reel-html5-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0d0b0a;
+  cursor: pointer;
+}
+
+.rws-reel-html5-wrap video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rws-html5-center-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--metal, #c5a46d) 70%, transparent);
+  background: rgba(20, 14, 13, 0.64);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ivory, #fdfff3);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, background-color 0.2s ease;
+}
+
+.rws-html5-center-play:hover {
+  transform: scale(1.08);
+  background: var(--wine, #521b2b);
+}
+
+.rws-reel-html5-wrap.is-playing .rws-html5-center-play {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+.rws-html5-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 28px 12px 11px;
+  background: linear-gradient(to top, rgba(12, 9, 8, 0.86) 0%, rgba(12, 9, 8, 0.35) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0.96;
+  transition: opacity 0.25s ease;
+}
+
+.rws-reel-html5-wrap.is-playing:not(:hover) .rws-html5-controls {
+  opacity: 0.25;
+}
+
+.rws-html5-progress {
+  position: relative;
+  height: 4px;
+  width: 100%;
+  border-radius: 9999px;
+  background: rgba(253, 255, 243, 0.24);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.rws-html5-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--metal, #c5a46d);
+  transition: width 0.08s linear;
+}
+
+.rws-html5-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rws-html5-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rws-html5-ctrl-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 255, 243, 0.22);
+  background: rgba(18, 14, 13, 0.55);
+  color: var(--ivory, #fdfff3);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rws-html5-ctrl-btn:hover {
+  background: var(--wine, #521b2b);
+  border-color: var(--metal, #c5a46d);
+}
+
+.rws-html5-time {
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(253, 255, 243, 0.8);
+  letter-spacing: 0.03em;
+}
+
+/* Editorial Caption Below Card */
+.rws-reel-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 2px;
+}
+
+.rws-reel-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ivory, #fdfff3);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.rws-reel-badge {
+  flex-shrink: 0;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--metal, #c5a46d) 36%, transparent);
+  color: var(--highlight, var(--metal, #c5a46d));
+}
+
+/* ============================================================================
+   ADMIN REEL MANAGER PREVIEW DRAWER (Admin-Only Crop & URL Management)
+   ============================================================================ */
+.rws-admin-reel-fab {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--metal, #c5a46d) 55%, transparent);
+  background: var(--ink, #302522);
+  color: var(--ivory, #fdfff3);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.2s ease;
+}
+
+.rws-admin-reel-fab:hover {
+  transform: translateY(-2px);
+  background: var(--wine, #521b2b);
+}
+
+.rws-admin-reel-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 125;
+  background: rgba(18, 13, 12, 0.56);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.rws-admin-reel-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rws-admin-reel-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 130;
+  width: min(680px, 100vw);
+  background: var(--ivory, #fdfff3);
+  color: var(--ink, #302522);
+  border-right: 1px solid var(--line, rgba(82, 27, 43, 0.2));
+  box-shadow: 24px 0 64px rgba(0, 0, 0, 0.28);
+  transform: translateX(-100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+}
+
+.rws-admin-reel-drawer.is-open {
+  transform: translateX(0);
+}
+
+.rws-admin-reel-inner {
+  padding: clamp(20px, 3.5vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rws-admin-reel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line, rgba(82, 27, 43, 0.18));
+}
+
+.rws-admin-reel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(175px, 210px);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .rws-admin-reel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rws-crop-panel {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--tint, #f4eee4);
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.18));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rws-crop-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.74rem;
+}
+
+.rws-crop-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.rws-admin-reel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.rws-admin-reel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--tint, #f4eee4);
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.16));
+  font-size: 0.8rem;
+}
+
+.rws-admin-reel-row button {
+  padding: 5px 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.25));
+  background: var(--ivory, #fdfff3);
+  color: var(--ink, #302522);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rws-admin-reel-row button:hover {
+  border-color: var(--wine, #521b2b);
+  color: var(--wine, #521b2b);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rws-reel-frame,
+  .rws-admin-reel-drawer,
+  .rws-admin-reel-scrim {
+    transition: none !important;
+  }
+}

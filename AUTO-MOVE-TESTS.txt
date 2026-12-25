@@ -1,0 +1,32 @@
+V2.7 Linux test run. Native Windows and macOS still require verification.
+✔ final submission overrides live edits and matches exact paths (107.013331ms)
+✔ special characters, non-Latin folders, single uploads and duplicate selections (108.771611ms)
+✔ existing targets, changed files and missing originals never stop other moves (70.183366ms)
+✔ rejects traversal, reserved files, mismatches and absent hashes (2.138468ms)
+✔ source and output links cannot redirect the move (13.683678ms)
+✔ Windows and Mac export all 500 selections with no shell expansion (56.335899ms)
+✔ moves 500 real fixture files into event folders without touching same-name companions (22373.248916ms)
+✔ firestore.rules restricts inquiries create and siteContent shape (3.311831ms)
+✔ firebase.json sets security headers and ignores launch-readiness.html (1.621054ms)
+✔ cloudflare-worker minimizes /api/health, caches JWKS, bypasses read lock, and fixes logout cookie (0.490895ms)
+✔ site-cms-runtime validates URLs and rejects javascript: links (0.585633ms)
+✔ studio-ops.html escapes interpolated fields in innerHTML (0.684189ms)
+✔ studio-access.source.js uses session persistence and removes signup (0.760252ms)
+✔ index.html restricts offline sessionStorage admin flag to offline preview (0.766434ms)
+✔ invitation-app.js avoids wildcard postMessage on same-origin parent (0.598748ms)
+✔ the original authentication time anchors a fixed 24-hour window (2.279284ms)
+✔ normalizes YouTube watch, short and share URLs plus Instagram Reel URLs (2.727879ms)
+✔ rejects arbitrary iframe src, unrelated hosts and malformed IDs (3.926537ms)
+✔ the two editors only accept their matching video provider (0.389243ms)
+✔ public catalogue shows only published entries in the correct sections (4.384049ms)
+✔ a Reel mounts an in-page player without granting outside navigation (1.043807ms)
+✔ Wedding Reels cards only mount Instagram players and keep them mounted on refresh (4.850698ms)
+✔ freelance-only entries satisfy stored Instagram placement shape without appearing in Wedding Reels (1.36422ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22929.833351

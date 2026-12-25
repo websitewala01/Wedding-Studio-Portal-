@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="royal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Wedding Studio V2 — Phase 5 Launch Readiness Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script>
+(() => {
+  try { window.localStorage; } catch {
+    const m = new Map();
+    Object.defineProperty(window, 'localStorage', { value: { getItem: k => m.get(k) ?? null, setItem: (k,v) => m.set(k, String(v)), removeItem: k => m.delete(k) } });
+  }
+})();
+</script>
+<style>
+  :root, :root[data-palette="royal"] {
+    --ivory: #FDFFF3; --sandstone: #EBE1D3; --wine: #521B2B; --ink: #302522; --metal: #C5A46D;
+  }
+  :root[data-palette="botanical"] {
+    --ivory: #FDFFF3; --sandstone: #C8CEBA; --wine: #394536; --ink: #292D27; --metal: #B69A68;
+  }
+  :root[data-palette="heritage"] {
+    --ivory: #FDFFF3; --sandstone: #E9DED0; --wine: #896B59; --ink: #352723; --metal: #BA9B72;
+  }
+  :root[data-palette="blush"] {
+    --ivory: #FDFFF3; --sandstone: #F3E5DF; --wine: #652C3C; --ink: #392A28; --metal: #C99C9A;
+  }
+  :root[data-palette="palace"] {
+    --ivory: #FDFFF3; --sandstone: #E6E5DF; --wine: #172738; --ink: #202327; --metal: #C4A263;
+  }
+
+  :root {
+    --line: color-mix(in srgb, var(--wine) 18%, transparent);
+    --line-strong: color-mix(in srgb, var(--wine) 36%, transparent);
+    --tint: color-mix(in srgb, var(--sandstone) 44%, var(--ivory));
+    --muted: color-mix(in srgb, var(--ink) 66%, transparent);
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --ok: #2B6B46;
+    --ok-bg: #E8F2EC;
+    --warn: #8E5611;
+    --warn-bg: #FBF1E1;
+    --danger: #9B2C2C;
+    --danger-bg: #FBEAEA;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.3s ease;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+    padding: 13px clamp(16px, 3.5vw, 44px);
+    background: color-mix(in srgb, var(--ivory) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand-group { display: flex; align-items: center; gap: 12px; }
+  .brand-dot {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    display: grid; place-items: center;
+    background: var(--tint);
+    font-family: var(--serif); font-size: 1.05rem; color: var(--wine);
+  }
+  .brand-title { font-family: var(--serif); font-size: 1.35rem; line-height: 1; color: var(--wine); }
+  .brand-sub { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .preview-badge {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--tint); border: 1px solid var(--line-strong); color: var(--wine);
+  }
+  .palettes { display: flex; align-items: center; gap: 6px; }
+  .pal-btn {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid transparent; padding: 0; cursor: pointer;
+    box-shadow: 0 0 0 1px var(--line-strong);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .pal-btn:hover { transform: scale(1.1); }
+  .pal-btn[aria-pressed="true"] { border-color: var(--ivory); box-shadow: 0 0 0 2px var(--wine); }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(22px, 3.8vw, 44px) clamp(16px, 3.5vw, 40px) 64px;
+  }
+
+  /* Editorial Header */
+  .hero-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 24px; align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker {
+    margin: 0 0 8px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--wine);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+    line-height: 0.95; letter-spacing: -0.015em;
+    color: var(--wine);
+  }
+  h1 em { font-style: italic; }
+  .lead {
+    margin: 12px 0 0; font-size: 0.92rem; line-height: 1.58; color: var(--muted); max-width: 60ch;
+  }
+
+  .readiness-card {
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+  .readiness-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .readiness-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .readiness-pct { font-family: var(--serif); font-size: 2.35rem; line-height: 1; color: var(--wine); }
+  .bar-track {
+    height: 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--wine) 12%, transparent);
+    overflow: hidden; margin: 12px 0 8px;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 999px;
+    background: var(--wine);
+    transition: width 0.35s ease;
+  }
+  .readiness-meta { font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin: 22px 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tab-btn {
+    padding: 9px 16px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent; color: var(--ink);
+    font: 600 0.8rem/1 var(--sans);
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .tab-btn:hover { background: var(--tint); border-color: var(--line-strong); }
+  .tab-btn.active { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.24s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Summary Metric Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px; margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px 16px;
+  }
+  .kpi-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .kpi-val { font-family: var(--serif); font-size: 2rem; line-height: 1.05; color: var(--wine); margin-top: 6px; }
+  .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+
+  /* Audit Table */
+  .card {
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.05; color: var(--wine);
+  }
+  .card h2 em { font-style: italic; }
+  .card-sub { margin: 0 0 16px; font-size: 0.84rem; color: var(--muted); }
+
+  .audit-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  .audit-table th {
+    text-align: left; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--line-strong);
+  }
+  .audit-table td {
+    padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45;
+  }
+  .audit-table tr:last-child td { border-bottom: 0; }
+  .code-pill {
+    font-family: var(--mono); font-size: 0.75rem;
+    padding: 2px 6px; border-radius: 6px;
+    background: var(--tint); border: 1px solid var(--line); color: var(--ink);
+  }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.71rem; font-weight: 700; letter-spacing: 0.04em;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .st-ok { background: var(--ok-bg); color: var(--ok); }
+  .st-warn { background: var(--warn-bg); color: var(--warn); }
+  .st-fix { background: var(--danger-bg); color: var(--danger); }
+
+  /* Checklist */
+  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filter-chip {
+    padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+    border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .filter-chip.active { background: var(--sandstone); border-color: var(--wine); color: var(--wine); }
+
+  .chk-list { display: flex; flex-direction: column; gap: 8px; }
+  .chk-item {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start;
+    padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--ivory);
+    cursor: pointer; transition: background-color 0.2s, border-color 0.2s;
+  }
+  .chk-item:hover { background: var(--tint); }
+  .chk-item.done { background: color-mix(in srgb, var(--sandstone) 32%, var(--ivory)); opacity: 0.85; }
+  .chk-item.done .chk-title { text-decoration: line-through; }
+  .chk-item input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--wine); cursor: pointer; }
+  .chk-title { font-weight: 600; font-size: 0.87rem; color: var(--ink); }
+  .chk-desc { font-size: 0.79rem; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .chk-cat {
+    font-size: 0.67rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; background: var(--tint); color: var(--wine); white-space: nowrap;
+  }
+
+  /* Generator Grid */
+  .gen-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 18px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .field label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .field input {
+    width: 100%; padding: 10px 12px; border-radius: 11px;
+    border: 1px solid var(--line-strong); background: var(--tint);
+    color: var(--ink); font: 500 0.86rem var(--sans);
+  }
+  .field input:focus { outline: none; border-color: var(--wine); background: var(--ivory); }
+
+  .snippet-box {
+    margin-bottom: 14px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  }
+  .snippet-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; background: var(--tint); border-bottom: 1px solid var(--line);
+    font-size: 0.74rem; font-weight: 700; color: var(--wine);
+  }
+  .copy-btn {
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--ivory); color: var(--wine); font: 600 0.7rem var(--sans); cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--wine); color: var(--ivory); }
+  pre.code {
+    margin: 0; padding: 12px; overflow-x: auto;
+    background: #231D1B; color: #F7F1E6;
+    font: 400 0.76rem/1.55 var(--mono);
+  }
+  .diff-old { color: #FCA5A5; background: rgba(239, 68, 68, 0.14); display: block; margin: 0 -12px; padding: 0 12px; }
+  .diff-new { color: #86EFAC; background: rgba(34, 197, 94, 0.14); display: block; margin: 0 -12px; padding: 0 12px; }
+
+  .rollback-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+  }
+  .rb-card {
+    padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--tint);
+  }
+  .rb-ver { font-family: var(--mono); font-size: 0.76rem; font-weight: 700; color: var(--wine); }
+  .rb-desc { font-size: 0.77rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+    background: var(--ink); color: var(--ivory);
+    padding: 10px 18px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    .hero-band, .gen-grid { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .audit-table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-group">
+    <div class="brand-dot">R</div>
+    <div>
+      <div class="brand-title">Royal Wedding Studio</div>
+      <div class="brand-sub">Phase 5 · Launch Readiness Console</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="preview-badge">Stage 2 Temporary Preview</span>
+    <div class="palettes" aria-label="Royal Flow V2 themes">
+      <button type="button" class="pal-btn" data-p="royal" title="Royal Romance" style="background:linear-gradient(135deg,#521B2B 55%,#C5A46D 55%)" aria-pressed="true"></button>
+      <button type="button" class="pal-btn" data-p="botanical" title="Botanical Elegance" style="background:linear-gradient(135deg,#394536 55%,#B69A68 55%)" aria-pressed="false"></button>
+      <button type="button" class="pal-btn" data-p="heritage" title="Old Money" style="background:linear-gradient(135deg,#896B59 55%,#BA9B72 55%)" aria-pressed="false"></button>
+      <button type="button" class="pal-btn" data-p="blush" title="Blush Romance" style="background:linear-gradient(135deg,#652C3C 55%,#C99C9A 55%)" aria-pressed="false"></button>
+      <button type="button" class="pal-btn" data-p="palace" title="Midnight Palace" style="background:linear-gradient(135deg,#172738 55%,#C4A263 55%)" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero-band">
+    <div>
+      <p class="kicker">Phase 5 · Production Launch &amp; Go-Live Hardening</p>
+      <h1>Ready for your <em>live debut.</em></h1>
+      <p class="lead">
+        A verified pre-flight console built directly from your Phase 4 codebase. Review live audit findings, tick off launch blockers, preview the exact <span class="code-pill">firebase-init.source.js</span> Royal Flow V2 theme patch, and generate production-ready config files before permanent integration.
+      </p>
+    </div>
+    <div class="readiness-card">
+      <div class="readiness-top">
+        <span class="readiness-label">Pre-Flight Checklist</span>
+        <span id="pct-text" class="readiness-pct">0%</span>
+      </div>
+      <div class="bar-track"><div id="pct-bar" class="bar-fill" style="width:0%"></div></div>
+      <div class="readiness-meta">
+        <span id="done-count">0 of 12 complete</span>
+        <span>Saved locally</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="audit">1. Verified Repo Audit</button>
+    <button type="button" class="tab-btn" data-tab="checklist">2. Go-Live Checklist</button>
+    <button type="button" class="tab-btn" data-tab="generators">3. Production Config Generator</button>
+    <button type="button" class="tab-btn" data-tab="diff">4. Theme Key &amp; Font Patch</button>
+    <button type="button" class="tab-btn" data-tab="rollback">5. Rollback Map (11 Snapshots)</button>
+  </nav>
+
+  <!-- TAB 1: AUDIT -->
+  <section id="tab-audit" class="panel active">
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-label">JS Syntax Audit</div>
+        <div class="kpi-val">11 / 11</div>
+        <div class="kpi-sub">Core modules passed node --check</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">SHA-256 Integrity</div>
+        <div class="kpi-val">Verified</div>
+        <div class="kpi-sub">SHA256SUMS.txt clean pass</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Rollback Safety</div>
+        <div class="kpi-val">11</div>
+        <div class="kpi-sub">Snapshots V15 → Phase 4</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Launch Fixes Needed</div>
+        <div class="kpi-val">4</div>
+        <div class="kpi-sub">Config, placeholders &amp; fonts</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Live Cross-Module <em>Hardening Audit</em></h2>
+      <p class="card-sub">Every row below was measured directly against your current Phase 4 repository — zero assumptions.</p>
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>File / Area</th>
+            <th>Finding</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Legacy Theme Key</strong></td>
+            <td><span class="code-pill">firebase-init.source.js</span></td>
+            <td>Defaults <span class="code-pill">siteSettings/themePalette</span> to <span class="code-pill">'marigold'</span> and writes to <span class="code-pill">rws-theme-config</span> instead of Royal Flow V2 (<span class="code-pill">'royal'</span> / <span class="code-pill">royal-flow.palette.v2</span>). Also bundled in <span class="code-pill">dist/studio-firebase.js</span>.</td>
+            <td><span class="status-pill st-fix">Fix in Phase 5</span></td>
+          </tr>
+          <tr>
+            <td><strong>Firestore Rules</strong></td>
+            <td><span class="code-pill">firestore.rules</span></td>
+            <td>Already updated during Phase 1A with Royal Flow V2 palette keys, <span class="code-pill">bookingContact</span>, and validated public <span class="code-pill">inquiries</span> create rule.</td>
+            <td><span class="status-pill st-ok">Verified Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>SEO Domain Placeholders</strong></td>
+            <td><span class="code-pill">dist/robots.txt</span><br><span class="code-pill">dist/sitemap.xml</span></td>
+            <td>Both still reference <span class="code-pill">https://your-domain.com/</span> and sitemap directive in <span class="code-pill">robots.txt</span> is commented out.</td>
+            <td><span class="status-pill st-warn">Needs Live Domain</span></td>
+          </tr>
+          <tr>
+            <td><strong>Studio Location Text</strong></td>
+            <td><span class="code-pill">dist/index.html</span></td>
+            <td>About page still contains placeholder string <span class="code-pill">Your City, Rajasthan, India</span>.</td>
+            <td><span class="status-pill st-warn">Needs Real City</span></td>
+          </tr>
+          <tr>
+            <td><strong>Client Gallery Mode</strong></td>
+            <td><span class="code-pill">dist/index.html</span></td>
+            <td><span class="code-pill">gallery-service="device"</span> is active (safe offline default until Cloudflare R2 Worker secrets &amp; <span class="code-pill">ALLOWED_ORIGINS</span> are deployed).</td>
+            <td><span class="status-pill st-warn">Safe Default</span></td>
+          </tr>
+          <tr>
+            <td><strong>Instrument Serif Font</strong></td>
+            <td><span class="code-pill">dist/index.html</span></td>
+            <td>Loaded via Google Fonts CDN. Local fonts in <span class="code-pill">dist/</span> are <span class="code-pill">display-Regular.ttf</span>, <span class="code-pill">display-Italic.ttf</span>, and <span class="code-pill">hindi.ttf</span>. Upload WOFF2 files (or enable offline fetch) to self-host.</td>
+            <td><span class="status-pill st-warn">CDN Only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Background Music</strong></td>
+            <td><span class="code-pill">dist/index.html</span></td>
+            <td><span class="code-pill">&lt;audio preload="none" id="ambience"&gt;</span> with zero <span class="code-pill">autoplay</span> attribute. Disabled as requested.</td>
+            <td><span class="status-pill st-ok">Verified Off</span></td>
+          </tr>
+          <tr>
+            <td><strong>Core JS Modules</strong></td>
+            <td>11 JS files in <span class="code-pill">dist/</span></td>
+            <td>All passed <span class="code-pill">node --check</span> cleanly: CRM, Phase 1B, Phase 1C, Phase 3, Feathers, Palettes, Languages, Wedding, Waves, Style B Hero, Gallery Store.</td>
+            <td><span class="status-pill st-ok">11/11 Passed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: CHECKLIST -->
+  <section id="tab-checklist" class="panel">
+    <div class="card">
+      <h2>Production Go-Live <em>Pre-Flight Checklist</em></h2>
+      <p class="card-sub">Interactive launch checklist persisted in your browser (<span class="code-pill">rws.phase5.preflight.v1</span>). Filter by workstream and mark items as you complete them.</p>
+      <div class="filter-row" id="chk-filters">
+        <button type="button" class="filter-chip active" data-cat="all">All (12)</button>
+        <button type="button" class="filter-chip" data-cat="Branding">Branding &amp; SEO</button>
+        <button type="button" class="filter-chip" data-cat="Firebase">Firebase &amp; Rules</button>
+        <button type="button" class="filter-chip" data-cat="Gallery">Cloudflare R2</button>
+        <button type="button" class="filter-chip" data-cat="QA">Performance &amp; QA</button>
+      </div>
+      <div class="chk-list" id="chk-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: GENERATORS -->
+  <section id="tab-generators" class="panel">
+    <div class="card">
+      <h2>Production Config <em>Generator</em></h2>
+      <p class="card-sub">Enter your real launch details below — every snippet updates live with one-click copy.</p>
+      <div class="gen-grid">
+        <div>
+          <div class="field">
+            <label for="cfg-domain">Live Production Domain</label>
+            <input id="cfg-domain" type="text" value="https://royalweddingstudio.in" placeholder="https://yourdomain.com">
+          </div>
+          <div class="field">
+            <label for="cfg-city">Studio City &amp; State</label>
+            <input id="cfg-city" type="text" value="Jaipur, Rajasthan, India" placeholder="Your City, Rajasthan, India">
+          </div>
+          <div class="field">
+            <label for="cfg-wa">WhatsApp Business Number (with country code)</label>
+            <input id="cfg-wa" type="text" value="+919800000000" placeholder="+91XXXXXXXXXX">
+          </div>
+          <div class="field">
+            <label for="cfg-worker">Cloudflare Worker Gallery URL (optional)</label>
+            <input id="cfg-worker" type="text" value="https://rws-gallery.your-subdomain.workers.dev" placeholder="https://...workers.dev">
+          </div>
+        </div>
+        <div>
+          <div class="snippet-box">
+            <div class="snippet-head"><span>dist/robots.txt</span><button type="button" class="copy-btn" data-copy="out-robots">Copy</button></div>
+            <pre class="code" id="out-robots"></pre>
+          </div>
+          <div class="snippet-box">
+            <div class="snippet-head"><span>dist/sitemap.xml</span><button type="button" class="copy-btn" data-copy="out-sitemap">Copy</button></div>
+            <pre class="code" id="out-sitemap"></pre>
+          </div>
+          <div class="snippet-box">
+            <div class="snippet-head"><span>cloudflare-worker/wrangler.toml snippet</span><button type="button" class="copy-btn" data-copy="out-wrangler">Copy</button></div>
+            <pre class="code" id="out-wrangler"></pre>
+          </div>
+          <div class="snippet-box">
+            <div class="snippet-head"><span>Booking Contact Config (Admin / Phase 1A)</span><button type="button" class="copy-btn" data-copy="out-contact">Copy</button></div>
+            <pre class="code" id="out-contact"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DIFF -->
+  <section id="tab-diff" class="panel">
+    <div class="card">
+      <h2>Legacy Theme Key Alignment — <em>firebase-init.source.js</em></h2>
+      <p class="card-sub">Aligns Firestore's default palette and localStorage key with Royal Flow V2 so cloud settings never overwrite a user's selected theme with legacy <span class="code-pill">'marigold'</span>.</p>
+      <div class="snippet-box">
+        <div class="snippet-head"><span>Exact Phase 5 Diff (firebase-init.source.js lines 31–34)</span><button type="button" class="copy-btn" data-copy="out-diff">Copy Patch</button></div>
+        <pre class="code" id="out-diff"><span class="diff-old">- window.studioThemes={async read(){return (await themeGet(themeRef)).data()||{primary:'marigold',removed:[]}},async save(config){await themeSet(themeRef,config);applyPalette(config)}};</span>
+<span class="diff-old">- function applyPalette(config){localStorage.setItem('rws-theme-config',JSON.stringify(config));window.dispatchEvent(new Event('rws-theme-config-updated'))}</span>
+<span class="diff-new">+ const V2_PALETTES = ['royal','botanical','heritage','blush','palace'];</span>
+<span class="diff-new">+ const normalizePalette = k => V2_PALETTES.includes(k) ? k : 'royal';</span>
+<span class="diff-new">+ window.studioThemes={async read(){const d=(await themeGet(themeRef)).data();return d||{primary:'royal',removed:[]}},async save(config){await themeSet(themeRef,config);applyPalette(config)}};</span>
+<span class="diff-new">+ function applyPalette(config){const key=normalizePalette(config?.primary);localStorage.setItem('royal-flow.palette.v2',key);localStorage.setItem('rws-theme-config',JSON.stringify({...config,primary:key}));window.dispatchEvent(new Event('rws-theme-config-updated'))}</span></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Instrument Serif <em>Self-Hosting Readiness</em></h2>
+      <p class="card-sub">Currently loaded from Google Fonts CDN. To make typography 100% offline-resilient with zero external DNS delay, place the two WOFF2 files in <span class="code-pill">dist/fonts/</span> and swap the CDN link for this <span class="code-pill">@font-face</span> block (keeping <span class="code-pill">Studio Hindi</span> fallback untouched).</p>
+      <div class="snippet-box">
+        <div class="snippet-head"><span>Self-Hosted @font-face Block (Optional for Permanent Phase 5)</span><button type="button" class="copy-btn" data-copy="out-font">Copy CSS</button></div>
+        <pre class="code" id="out-font">@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument-serif-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument-serif-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: ROLLBACK -->
+  <section id="tab-rollback" class="panel">
+    <div class="card">
+      <h2>Verified <em>Rollback Snapshot Map</em></h2>
+      <p class="card-sub">All 11 incremental rollback snapshots remain intact inside your repository alongside <span class="code-pill">ROLLBACK-*.md</span> guides.</p>
+      <div class="rollback-grid">
+        <div class="rb-card"><div class="rb-ver">rollback-pre-phase4</div><div class="rb-desc">Pre Studio Business OS (`dashboard.html`)</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-pre-phase3</div><div class="rb-desc">Pre Couple Microsite &amp; Guest QR Gallery</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-pre-phase2</div><div class="rb-desc">Pre Live Client Gallery Store &amp; Worker</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-pre-phase1c</div><div class="rb-desc">Pre Local SEO, FAQ &amp; Robots/Sitemap</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-pre-phase1b</div><div class="rb-desc">Pre Availability Calendar &amp; Quote Builder</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-pre-phase1a</div><div class="rb-desc">Pre Booking CRM, WhatsApp &amp; Rules</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-pre-feathers</div><div class="rb-desc">Pre Ambient Falling Feathers</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-pre-instrument-serif</div><div class="rb-desc">Pre Instrument Serif Headings</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-v17</div><div class="rb-desc">Pre V17 Final Polish Snapshot</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-v16</div><div class="rb-desc">Pre 3-Zone Morphing Navbar &amp; Drawer</div></div>
+        <div class="rb-card"><div class="rb-ver">rollback-v15</div><div class="rb-desc">Pre Style B 10-Chapter Hero (Three.js kept)</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const PALETTE_KEY = 'royal-flow.palette.v2';
+  const CHECKLIST_KEY = 'rws.phase5.preflight.v1';
+
+  // Theme switcher
+  const palBtns = document.querySelectorAll('.pal-btn');
+  function setPalette(key) {
+    document.documentElement.dataset.palette = key;
+    palBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === key)));
+    try { localStorage.setItem(PALETTE_KEY, key); } catch {}
+  }
+  try {
+    const saved = localStorage.getItem(PALETTE_KEY);
+    if (saved && ['royal','botanical','heritage','blush','palace'].includes(saved)) setPalette(saved);
+  } catch {}
+  palBtns.forEach(b => b.addEventListener('click', () => setPalette(b.dataset.p)));
+
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + btn.dataset.tab));
+    });
+  });
+
+  // Toast helper
+  const toastEl = document.getElementById('toast');
+  let toastTimer = 0;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  // Copy buttons
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const target = document.getElementById(btn.dataset.copy);
+      if (!target) return;
+      const text = target.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Copied to clipboard');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Copied to clipboard');
+      }
+    });
+  });
+
+  // Go-Live Checklist
+  const ITEMS = [
+    { id: 'c1', cat: 'Branding', title: 'Replace "Your City, Rajasthan, India" placeholder', desc: 'Update studio location text inside dist/index.html (About section) and Admin bookingContact.' },
+    { id: 'c2', cat: 'Branding', title: 'Connect custom production domain', desc: 'Update dist/robots.txt (uncomment Sitemap URL) and dist/sitemap.xml with your real HTTPS domain.' },
+    { id: 'c3', cat: 'Branding', title: 'Set real WhatsApp Business number & email', desc: 'Update rws.bookingContact.v1 / Firestore siteSettings/bookingContact so Phase 1A/1B WhatsApp handoffs route to you.' },
+    { id: 'c4', cat: 'Firebase', title: 'Align firebase-init.source.js to Royal Flow V2 keys', desc: 'Replace legacy marigold default with royal and sync royal-flow.palette.v2 (diff ready in Tab 4).' },
+    { id: 'c5', cat: 'Firebase', title: 'Deploy updated firestore.rules', desc: 'Run firebase deploy --only firestore:rules after confirming admins/{uid} document exists for your owner account.' },
+    { id: 'c6', cat: 'Firebase', title: 'Verify Firebase Auth authorized domains', desc: 'Add your custom production domain inside Firebase Console → Authentication → Settings → Authorized domains.' },
+    { id: 'c7', cat: 'Gallery', title: 'Provision Cloudflare R2 bucket & Worker secrets', desc: 'Follow GALLERY-DEPLOY-GUIDE.md to set R2 credentials and deploy cloudflare-worker/.' },
+    { id: 'c8', cat: 'Gallery', title: 'Set ALLOWED_ORIGINS in wrangler.toml', desc: 'Restrict Worker CORS to your exact production domain before switching off device mode.' },
+    { id: 'c9', cat: 'Gallery', title: 'Flip gallery-service from "device" to live Worker', desc: 'Only after staging upload, selection, and download tests pass end-to-end.' },
+    { id: 'c10', cat: 'QA', title: 'Self-host Instrument Serif WOFF2 (optional)', desc: 'Drop Regular & Italic WOFF2 into dist/fonts/ for zero-latency offline typography resilience.' },
+    { id: 'c11', cat: 'QA', title: 'Mobile & Desktop smoke test across all 5 palettes', desc: 'Check Style B hero scroll, morphing navbar hover/compact, Enquiry Drawer, Quote Builder, and Hindi/Hinglish toggle.' },
+    { id: 'c12', cat: 'QA', title: 'Verify music remains off & run final SHA256 check', desc: 'Confirm <audio preload="none"> never autoplays and sha256sum -c SHA256SUMS.txt passes 100%.' }
+  ];
+
+  let doneMap = {};
+  try { doneMap = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}') || {}; } catch {}
+  let activeCat = 'all';
+
+  const listEl = document.getElementById('chk-list');
+  const pctText = document.getElementById('pct-text');
+  const pctBar = document.getElementById('pct-bar');
+  const doneCount = document.getElementById('done-count');
+
+  function updateProgress() {
+    const done = ITEMS.filter(i => doneMap[i.id]).length;
+    const pct = Math.round((done / ITEMS.length) * 100);
+    pctText.textContent = pct + '%';
+    pctBar.style.width = pct + '%';
+    doneCount.textContent = `${done} of ${ITEMS.length} complete`;
+  }
+
+  function renderChecklist() {
+    const visible = activeCat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === activeCat);
+    listEl.innerHTML = visible.map(item => `
+      <label class="chk-item ${doneMap[item.id] ? 'done' : ''}">
+        <input type="checkbox" data-id="${item.id}" ${doneMap[item.id] ? 'checked' : ''}>
+        <div>
+          <div class="chk-title">${item.title}</div>
+          <div class="chk-desc">${item.desc}</div>
+        </div>
+        <span class="chk-cat">${item.cat}</span>
+      </label>
+    `).join('');
+    listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        doneMap[cb.dataset.id] = cb.checked;
+        try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(doneMap)); } catch {}
+        cb.closest('.chk-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+    updateProgress();
+  }
+
+  document.querySelectorAll('#chk-filters .filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      activeCat = chip.dataset.cat;
+      document.querySelectorAll('#chk-filters .filter-chip').forEach(c => c.classList.toggle('active', c === chip));
+      renderChecklist();
+    });
+  });
+  renderChecklist();
+
+  // Live Config Generators
+  const cfgDomain = document.getElementById('cfg-domain');
+  const cfgCity = document.getElementById('cfg-city');
+  const cfgWa = document.getElementById('cfg-wa');
+  const cfgWorker = document.getElementById('cfg-worker');
+
+  function cleanDomain(v) {
+    let d = (v || '').trim().replace(/\/+$/, '');
+    if (d && !/^https?:\/\//i.test(d)) d = 'https://' + d;
+    return d || 'https://your-domain.com';
+  }
+
+  function renderConfigs() {
+    const domain = cleanDomain(cfgDomain.value);
+    const city = (cfgCity.value || '').trim() || 'Your City, Rajasthan, India';
+    const wa = (cfgWa.value || '').trim().replace(/[^\d+]/g, '') || '+910000000000';
+    const worker = cleanDomain(cfgWorker.value);
+
+    document.getElementById('out-robots').textContent =
+`# Royal Wedding Studio — Production Crawl Rules
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /gallery/
+
+Sitemap: ${domain}/sitemap.xml`;
+
+    document.getElementById('out-sitemap').textContent =
+`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${domain}/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`;
+
+    document.getElementById('out-wrangler').textContent =
+`[vars]
+ALLOWED_ORIGINS = "${domain}"
+# Gallery endpoint: ${worker}`;
+
+    document.getElementById('out-contact').textContent =
+`{
+  "studioCity": "${city}",
+  "whatsappNumber": "${wa}",
+  "websiteUrl": "${domain}"
+}`;
+  }
+
+  [cfgDomain, cfgCity, cfgWa, cfgWorker].forEach(inp => inp.addEventListener('input', renderConfigs));
+  renderConfigs();
+})();
+</script>
+</body>
+</html>
