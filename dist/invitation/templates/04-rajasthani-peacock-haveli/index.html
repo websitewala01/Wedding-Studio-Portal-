@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rahul &amp; Priya — Royal Rajasthani Peacock Haveli Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tpl-rajasthani-haveli {
+      --rh-peacock-gate: url("assets/peacock-gate.webp");
+    }
+  </style>
+</head>
+<body id="rajasthani-haveli-root" class="tpl-rajasthani-haveli is-locked">
+
+  <!-- Opening Stage: Jaipur Peacock Gate -->
+  <div id="rh-opening-stage" class="rh-opening-stage" role="dialog" aria-modal="true" aria-label="Royal Rajasthani Wedding Gate">
+    <div class="rh-stage-frame">
+      <button id="rh-gate-trigger" class="rh-gate-trigger" type="button" aria-label="Tap to open royal peacock gate">
+        <span class="rh-gate-bg" aria-hidden="true"></span>
+        <span class="rh-gate-glow" aria-hidden="true"></span>
+        <span class="rh-gate-caption">
+          <span class="rh-gate-sub">The Wedding Of</span>
+          <span id="rh-gate-names" class="rh-gate-names">Rahul &amp; Priya</span>
+          <span class="rh-gate-cta">Tap Gate to Enter</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Audio Toggle -->
+  <button id="rh-audio-btn" class="rh-audio-btn" type="button" aria-label="Toggle wedding music" aria-pressed="false"></button>
+
+  <!-- Main Invitation Shell -->
+  <main class="rh-shell">
+
+    <!-- 1. Golden Sunrise Rajasthani Palace Hero -->
+    <section class="rh-hero">
+      <img class="rh-hero-img" src="assets/sunrise-palace.webp" alt="Grand Rajasthani heritage palace at golden sunrise" />
+      <div class="rh-hero-overlay">
+        <p id="rh-hero-kicker" class="rh-hero-kicker">Shubh Vivah</p>
+        <h1 class="rh-hero-names">
+          <span id="rh-hero-groom">RAHUL</span>
+          <span class="rh-hero-amp">&amp;</span>
+          <span id="rh-hero-bride">PRIYA</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- 2. Opening Marigold Jharokha Date Card -->
+    <section class="rh-section rh-reveal">
+      <div id="rh-jharokha-date" class="rh-jharokha-date">
+        <div class="rh-jharokha-inner">
+          <span class="rh-shutter-l" aria-hidden="true"></span>
+          <span class="rh-shutter-r" aria-hidden="true"></span>
+          <p id="rh-jharokha-date-txt" class="rh-jharokha-date-txt"></p>
+          <p id="rh-jharokha-venue-txt" class="rh-jharokha-venue-txt"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 4 Colorful Mughal Arch Countdown -->
+    <section class="rh-section rh-reveal" style="padding-top: 12px;">
+      <p class="rh-script-sub">Together with their families</p>
+      <p style="max-width: 390px; margin: 0 auto 20px; color: var(--rh-ink-muted); font-size: 16.5px;">
+        Request the honour of your presence to celebrate the union of two souls and the joining of two families.
+      </p>
+      <p class="rh-script-sub" style="font-size: 24px;">Counting the moments</p>
+      <div class="rh-arch-grid">
+        <div class="rh-arch-card rh-arch-1"><span id="rh-cd-d" class="rh-arch-num">00</span><span class="rh-arch-lbl">Days</span></div>
+        <div class="rh-arch-card rh-arch-2"><span id="rh-cd-h" class="rh-arch-num">00</span><span class="rh-arch-lbl">Hours</span></div>
+        <div class="rh-arch-card rh-arch-3"><span id="rh-cd-m" class="rh-arch-num">00</span><span class="rh-arch-lbl">Minutes</span></div>
+        <div class="rh-arch-card rh-arch-4"><span id="rh-cd-s" class="rh-arch-num">00</span><span class="rh-arch-lbl">Seconds</span></div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Save-the-Date Scratch Card -->
+    <section class="rh-section rh-reveal">
+      <div class="rh-scratch-box">
+        <h2 class="rh-heading" style="font-size: 22px; margin-bottom: 4px;">Save the Date</h2>
+        <p style="margin: 0; font-size: 13px; color: var(--rh-ink-muted); font-family: var(--rh-font-sans);">Scratch the royal card below to reveal</p>
+        <div class="rh-scratch-wrap">
+          <p style="font-family: var(--rh-font-script); font-size: 26px; color: var(--rh-crimson); margin: 0;">We're Getting Married!</p>
+          <p id="rh-scratch-date" style="font-size: 20px; font-weight: 700; margin: 2px 0; color: var(--rh-ink);"></p>
+          <p id="rh-scratch-time" style="font-family: var(--rh-font-sans); font-size: 12px; color: var(--rh-ink-muted); margin: 0;"></p>
+          <canvas id="rh-scratch-canvas" class="rh-scratch-canvas" aria-label="Scratch to reveal wedding date"></canvas>
+        </div>
+        <button id="rh-scratch-reset" type="button" class="rh-reset-btn">Reset Scratch</button>
+      </div>
+    </section>
+
+    <!-- 5. The Royal Couple Dual Jharokhas -->
+    <section class="rh-section rh-reveal">
+      <p class="rh-script-sub">With the blessings of our elders</p>
+      <h2 class="rh-heading">The Royal Couple</h2>
+      <div class="rh-couple-grid">
+        <article class="rh-couple-card rh-card-groom">
+          <div class="rh-portrait-frame"><img src="assets/groom-portrait.webp" alt="Royal Groom Portrait" loading="lazy" /></div>
+          <div class="rh-couple-info">
+            <p class="rh-couple-role">The Groom</p>
+            <h3 id="rh-groom-full" class="rh-couple-name"></h3>
+            <p id="rh-groom-parents" class="rh-couple-parents"></p>
+          </div>
+        </article>
+        <article class="rh-couple-card rh-card-bride">
+          <div class="rh-portrait-frame"><img src="assets/bride-portrait.webp" alt="Royal Bride Portrait" loading="lazy" /></div>
+          <div class="rh-couple-info">
+            <p class="rh-couple-role">The Bride</p>
+            <h3 id="rh-bride-full" class="rh-couple-name"></h3>
+            <p id="rh-bride-parents" class="rh-couple-parents"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Our Family -->
+    <section class="rh-section rh-reveal">
+      <p class="rh-script-sub">With love and blessings</p>
+      <h2 class="rh-heading">Our Family</h2>
+      <div class="rh-family-cols">
+        <div class="rh-fam-box rh-fam-groom">
+          <h3 class="rh-fam-heading">The Groom's Family</h3>
+          <div id="rh-fam-groom-list"></div>
+        </div>
+        <div class="rh-fam-box rh-fam-bride">
+          <h3 class="rh-fam-heading">The Bride's Family</h3>
+          <div id="rh-fam-bride-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. The Royal Festivities (5 Unrolling Crimson Scrolls) -->
+    <section class="rh-section">
+      <p class="rh-script-sub">5 days of celebration</p>
+      <h2 class="rh-heading">The Royal Festivities</h2>
+      <div id="rh-scrolls-list" class="rh-scrolls-list"></div>
+    </section>
+
+    <!-- 8. Royal Gallery (3D Gold-Framed Carousel) -->
+    <section class="rh-section rh-reveal">
+      <p class="rh-script-sub">Moments to treasure</p>
+      <h2 class="rh-heading">Royal Gallery</h2>
+      <div class="rh-gallery-stage">
+        <div class="rh-gold-frame">
+          <img id="rh-gal-img" src="assets/gallery-mandap.webp" alt="Royal Palace Gallery" loading="lazy" />
+        </div>
+        <p id="rh-gal-caption" class="rh-gal-caption">The Wedding Mandap</p>
+        <div class="rh-gal-controls">
+          <button id="rh-gal-prev" type="button" class="rh-gal-btn" aria-label="Previous photo">&#8249;</button>
+          <button id="rh-gal-next" type="button" class="rh-gal-btn" aria-label="Next photo">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. The Venue -->
+    <section class="rh-section rh-reveal">
+      <p class="rh-script-sub">Where hearts unite</p>
+      <h2 class="rh-heading">The Venue</h2>
+      <div class="rh-crimson-card">
+        <div class="rh-venue-grid">
+          <div>
+            <p style="font-family: var(--rh-font-script); font-size: 24px; color: var(--rh-gold-bright); margin: 0 0 4px;">Join us at</p>
+            <h3 id="rh-venue-name" style="font-size: 24px; margin: 0 0 10px; letter-spacing: 0.05em;"></h3>
+            <p id="rh-venue-addr" style="font-family: var(--rh-font-sans); font-size: 12.5px; opacity: 0.9; margin: 0 0 8px;"></p>
+            <p style="font-family: var(--rh-font-sans); font-size: 12.5px; margin: 0 0 16px;">
+              <strong id="rh-venue-date"></strong><br /><span id="rh-venue-time"></span>
+            </p>
+            <a id="rh-map-btn" class="rh-gold-btn" href="#" target="_blank" rel="noopener noreferrer">Get Directions &#8594;</a>
+          </div>
+          <iframe id="rh-map-iframe" class="rh-map-iframe" title="Wedding Venue Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. RSVP -->
+    <section class="rh-section rh-reveal">
+      <p class="rh-script-sub">Kindly respond</p>
+      <h2 class="rh-heading">RSVP</h2>
+      <div class="rh-crimson-card" style="max-width: 440px;">
+        <form id="rh-rsvp-form">
+          <div class="rh-rsvp-toggle">
+            <button id="rh-opt-accept" type="button" class="rh-rsvp-opt is-selected">Joyfully Accept</button>
+            <button id="rh-opt-decline" type="button" class="rh-rsvp-opt">Regretfully Decline</button>
+          </div>
+          <input id="rh-rsvp-name" class="rh-input-dark" type="text" placeholder="Your Full Name *" required />
+          <input id="rh-rsvp-guests" class="rh-input-dark" type="number" min="1" max="15" value="2" placeholder="Number of Guests" />
+          <button type="submit" class="rh-gold-btn" style="width: 100%;">Submit RSVP</button>
+          <p id="rh-rsvp-status" style="display:none; margin:12px 0 0; font-family: var(--rh-font-sans); font-size: 12.5px; color: var(--rh-gold-bright); text-align:center;"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 11. Live Wishes Wall -->
+    <section class="rh-section rh-reveal">
+      <p class="rh-script-sub">Blessings &amp; love</p>
+      <h2 class="rh-heading">Wishes Wall</h2>
+      <div id="rh-wishes-grid" class="rh-wishes-grid"></div>
+      <form id="rh-wish-form" class="rh-wish-form">
+        <input id="rh-wish-author" class="rh-input-light" type="text" placeholder="Your Name (e.g. Sharma Family)" required />
+        <textarea id="rh-wish-text" class="rh-input-light" rows="2" placeholder="Leave a warm wish for the couple..." required></textarea>
+        <button type="submit" class="rh-gold-btn" style="justify-self: center;">Leave a Wish</button>
+      </form>
+    </section>
+
+    <!-- 12. Closing + Rajasthani Desert Village Panorama + Blended RWS Promo Footer -->
+    <section style="padding-top: 24px; text-align: center;">
+      <p class="rh-script-sub" style="font-size: 26px;">We await your gracious presence</p>
+      <p id="rh-closing-names" style="font-size: 30px; font-weight: 700; letter-spacing: 0.14em; color: var(--rh-crimson); margin: 4px 0 8px;">RAHUL &amp; PRIYA</p>
+      <img class="rh-desert-img" src="assets/desert-panorama.webp" alt="Rajasthani desert village and decorated royal camel panorama" loading="lazy" />
+
+      <footer class="rws-promo-strip">
+        <span class="rws-promo-kicker">Crafted with Love by</span>
+        <p class="rws-promo-brand">Royal Wedding Studio</p>
+        <p class="rws-promo-desc">Luxury Wedding Photography, Cinematic Films &amp; Free Digital Invitations</p>
+        <div class="rws-promo-actions">
+          <a class="rws-promo-cta" href="https://wedding-studio-portal.web.app" target="_blank" rel="noopener noreferrer">Visit Royal Wedding Studio &#8599;</a>
+          <a class="rws-promo-cta rws-promo-cta-ghost" href="https://wedding-studio-portal.web.app/invitation/" target="_blank" rel="noopener noreferrer">Create Free Invite</a>
+        </div>
+        <button id="rh-replay-btn" type="button" class="rh-replay-btn">Replay Royal Gate &#8634;</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="../../assets/config/invitation-config.js"></script>
+  <script src="../../assets/scripts/rws-3d-bridge.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+@font-face { font-family: AromeTrial; src: url(arome.otf) format("opentype"); font-display: swap; }
+@font-face { font-family: QaisarTrial; src: url(qaisar.otf) format("opentype"); font-display: swap; }
+#films h2, #albums h2, #photos-heading, #films h2 span, #albums h2 span, #photos-heading em {
+  font-family: AromeTrial, serif; font-weight: 400; font-style: normal; line-height: 1.15;
+}
+#album-couple, h1[data-gallery-couple] { font-family: QaisarTrial, serif; font-weight: 400; }
+#album-couple { text-align: center; font-size: clamp(1.9rem, 4vw, 3.5rem); margin: 0 0 1rem; }
+#trial-brand { display: grid; justify-items: center; gap: .35rem; }
+#trial-brand strong { font: 400 clamp(3rem, min(16vw, 12vh), 7rem)/1 AromeTrial, serif; }
+#trial-brand small { font: 500 .82rem/1.4 sans-serif; letter-spacing: .28em; }
+#trial-brand + #headline { display: none; }

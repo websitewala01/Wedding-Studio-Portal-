@@ -1,0 +1,137 @@
+:root[data-theme=ivory]{
+ --ivory:#fdfff3;--sandstone:#ebe1d3;--wine:#521b2b;--ink:#302522;--metal:#c5a46d;
+ --rgb-obsidian:253 255 243;--rgb-carbon:250 246 236;--rgb-porcelain:48 37 34;
+ --rgb-champagne:82 27 43;--scene:var(--ivory);--night:var(--sandstone);--glint:var(--wine);
+ --ivory-shadow:0 14px 42px #92755222;
+ --crest:clamp(48px,min(11vw,16svh),170px)
+}
+#music-toggle{display:none!important}
+[data-theme=ivory] #home-view::before{display:none}
+[data-theme=ivory] #hero.kit-scene::after,[data-theme=ivory] #hero.kit-scene::before{opacity:0}
+[data-theme=ivory] #home-view :is(.story-stage,.story-track,.story-gallery,.collection-hint,#extra-collections,#select-photos){background:var(--sandstone)}
+[data-theme=ivory] .collection-hint{margin:0;padding-block:1rem;color:var(--wine)}
+[data-theme=ivory] #extra-collections{padding-bottom:calc(var(--crest) + 1.5rem)}
+[data-theme=ivory] #home-view :is(#albums,#packages,#freelance,#book){background:var(--ivory)}
+[data-theme=ivory] #home-view > :is(section,footer){border-top:0}
+[data-theme=ivory] #home-view :is(#albums,#packages,#select-photos,#book,#films){padding-bottom:calc(var(--crest) + clamp(64px,7vw,108px))}
+[data-theme=ivory] #home-view :is(#albums,#packages,#select-photos,#freelance,#book,.story-gallery) h2{color:var(--wine)}
+[data-theme=ivory] #home-view #films{background:var(--wine);color:var(--ivory);--rgb-porcelain:253 255 243;--rgb-champagne:197 164 109;--paper:var(--ivory);--gold:var(--metal);--ivory-line:#c5a46d66}
+[data-theme=ivory] #films :is(h2,h3,p){color:var(--ivory)}
+[data-theme=ivory] #films :is(.text-champagne,.film-category){color:var(--metal)}
+[data-theme=ivory] #films .film-grid-card{background:#391420;border-color:#c5a46d66;box-shadow:0 14px 38px #25031136}
+[data-theme=ivory] #studio-footer{--chrome-ink:var(--ivory);--chrome-accent:var(--metal);--chrome-surface:var(--ink);background:var(--ink)}
+[data-theme=ivory] #main-pill-nav.scrolled{background:#fdfff3f2}
+[data-theme=ivory] #home-view .bg-champagne{background:var(--wine);color:var(--ivory)}
+.flow-edge{display:none;position:relative;height:0;z-index:3;pointer-events:none}
+[data-theme=ivory] .flow-edge{display:block}
+.flow-edge svg{display:block;width:100%;height:var(--crest);position:absolute;bottom:-1px;fill:var(--incoming)}
+.flow-edge:first-of-type svg{height:min(var(--crest),10svh)}
+@media(prefers-reduced-motion:reduce){.flow-edge svg{height:calc(var(--crest)*.5)}}
+
+/* Smooth alternating wave sections after Hero + strict color matching */
+[data-theme=ivory] #home-view :is(.story-stage,.story-track,.story-gallery,.collection-hint,#extra-collections,#select-photos,#couple-microsite,#faq){background:var(--sandstone)!important}
+[data-theme=ivory] #home-view :is(#albums,#packages,#freelance,#book,#studio-footer){background:var(--ivory)!important}
+[data-theme=ivory] #home-view #films{background:var(--wine)!important}
+[data-theme=ivory] #home-view :is(#albums,#packages,#select-photos,#freelance,#couple-microsite,#book,#faq,#films){
+  position:relative; z-index:2;
+  padding-bottom:calc(var(--crest) + clamp(56px,6vw,96px));
+}
+[data-theme=ivory] #home-view > section > *, [data-theme=ivory] #home-view > footer > * { position:relative; z-index:4; }
+[data-theme=ivory] .flow-edge { z-index: 3; overflow: visible; }
+[data-theme=ivory] .flow-edge svg { bottom: -2px; height: clamp(44px, min(10vw, 13svh), 132px); }
+[data-theme=ivory] #studio-footer.rws-editorial-footer { background: var(--ivory) !important; color: var(--ink) !important; }
+
+/* Keep collection-hint cleanly above wave edge without altering wave animation */
+[data-theme=ivory] .collection-hint, .collection-hint { position: relative; z-index: 6; }
+
+/* === RULE #1: ALL WAVE BACKGROUNDS ALWAYS BELOW CONTENT (NEVER OVER HERO OR SECTION CONTENT) === */
+[data-theme=ivory] #hero.style-b-hero {
+  position: relative;
+  z-index: 6 !important;
+}
+/* Do not let any wave rise up over the Hero section */
+[data-theme=ivory] #hero + .flow-edge {
+  z-index: 1 !important;
+  pointer-events: none;
+}
+/* Every wave divider sits strictly below section content */
+[data-theme=ivory] .flow-edge {
+  position: relative;
+  z-index: 2 !important;
+  overflow: visible;
+  pointer-events: none;
+}
+[data-theme=ivory] .flow-edge svg {
+  bottom: -2px;
+  height: clamp(54px, min(11vw, 14svh), 140px);
+  z-index: 1;
+}
+/* All section content stays strictly ABOVE every wave background */
+[data-theme=ivory] #home-view > section > *,
+[data-theme=ivory] #home-view > footer > *,
+[data-theme=ivory] .story-stage,
+[data-theme=ivory] .story-gallery {
+  position: relative;
+  z-index: 5;
+}
+/* Fix flat seam above "Your Wedding Album" (#albums): keep sandstone behind, wave in middle, hint text on top */
+[data-theme=ivory] .collection-hint {
+  position: relative;
+  z-index: 5 !important;
+  background: var(--sandstone) !important;
+  padding-bottom: 1.25rem !important;
+}
+[data-theme=ivory] #extra-collections {
+  display: block !important;
+  position: relative;
+  z-index: 1 !important;
+  background: var(--sandstone) !important;
+  min-height: clamp(68px, min(12vw, 15svh), 152px) !important;
+  padding-bottom: 0 !important;
+}
+[data-theme=ivory] #albums {
+  position: relative;
+  z-index: 3 !important;
+}
+[data-theme=ivory] #albums > * {
+  position: relative;
+  z-index: 5 !important;
+}
+
+/* === FIX: Visible waves for Hero -> Six Chapters & Wedding Album -> Burgundy Films (Rule #1 preserved) === */
+[data-theme=ivory] #hero.style-b-hero {
+  position: relative;
+  z-index: auto !important;
+  padding-bottom: clamp(58px, 10svh, 120px) !important;
+}
+[data-theme=ivory] #hero.style-b-hero > * {
+  position: relative;
+  z-index: 5;
+}
+[data-theme=ivory] #home-view > section,
+[data-theme=ivory] #home-view :is(#albums, #packages, #select-photos, #freelance, #couple-microsite, #book, #faq, #films) {
+  z-index: auto !important;
+}
+[data-theme=ivory] #hero + .flow-edge,
+[data-theme=ivory] #albums + .flow-edge,
+[data-theme=ivory] .flow-edge {
+  position: relative;
+  z-index: 2 !important;
+  overflow: visible !important;
+  pointer-events: none;
+}
+[data-theme=ivory] .flow-edge svg {
+  bottom: -2px;
+  height: clamp(52px, min(11vw, 14svh), 136px);
+  z-index: 1;
+}
+[data-theme=ivory] #home-view > section > *,
+[data-theme=ivory] #home-view > footer > *,
+[data-theme=ivory] #albums > *,
+[data-theme=ivory] #films > *,
+[data-theme=ivory] .story-stage,
+[data-theme=ivory] .story-gallery,
+[data-theme=ivory] .collection-hint {
+  position: relative;
+  z-index: 5 !important;
+}

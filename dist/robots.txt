@@ -1,0 +1,8 @@
+# Royal Wedding Studio — Crawl & Indexing Rules
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /gallery/
+
+# Update the URL below with your live production domain before deploying:
+# Sitemap: https://your-domain.com/sitemap.xml

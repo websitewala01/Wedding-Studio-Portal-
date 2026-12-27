@@ -1,0 +1,81 @@
+:root[data-theme="ivory"] {
+  color-scheme: light;
+  --rgb-obsidian: 247 238 226;
+  --rgb-carbon: 255 248 239;
+  --rgb-graphite: 238 224 214;
+  --rgb-porcelain: 65 42 43;
+  --rgb-champagne: 127 67 81;
+  --rgb-bronze: 119 77 46;
+  --rgb-sand: 255 242 226;
+  --rgb-ash: 111 83 76;
+  --scene: #f7eee2;
+  --night: #f4e7dc;
+  --glint: #8a4c5b;
+  --ivory-line: #865a4d48;
+  --ivory-shadow: 0 16px 42px #64433014;
+  --ivory-wash: radial-gradient(ellipse at 88% 0%, #dbacaa36, transparent 62%),
+    radial-gradient(ellipse at 0% 100%, #dfc09a34, transparent 58%), var(--dark);
+}
+
+[data-theme="ivory"] body { background: var(--dark); }
+[data-theme="ivory"] #home-view::before,[data-theme="rose"] #home-view::before { content:'';width:clamp(95px,15vw,225px);height:38vh;background:url('wedding-hero/assets/garden-rose.webp') center/contain no-repeat; position:fixed; inset:28% auto auto -3%; z-index:2; pointer-events:none; color:color-mix(in srgb,var(--glint) 32%,transparent); opacity:.18; font-size:clamp(32px,7vw,90px); letter-spacing:clamp(24px,8vw,110px); animation:rws-rose-drift 28s ease-in-out infinite alternate; filter:blur(.2px); }
+@keyframes rws-rose-drift { from { transform:translate3d(-1vw,0,0) rotate(-3deg); } to { transform:translate3d(2vw,7vh,0) rotate(4deg); } }
+[data-theme="ivory"] :is(.story-gallery, #albums, #packages, #select-photos, #book, #about-page) {
+  background: var(--ivory-wash);
+  color: var(--paper);
+}
+[data-theme="ivory"] :is(#films, #freelance) {
+  background: rgb(var(--rgb-carbon));
+  color: var(--paper);
+}
+[data-theme="ivory"] .function-heading h2 { color: var(--paper); }
+[data-theme="ivory"] .story-cue::after { border-color: var(--glint); }
+[data-theme="ivory"] :is(#main-pill-nav.scrolled, #theme-list) {
+  background: #fff8efd9;
+  border-color: var(--ivory-line);
+  box-shadow: var(--ivory-shadow);
+}
+[data-theme="ivory"] #mobile-drawer #theme-list { left: 0; right: auto; }
+[data-theme="ivory"] #mobile-drawer :is(.language-picker, .language-picker select) { color: var(--paper); }
+[data-theme="ivory"] #mobile-drawer .language-picker select { border-color: var(--ivory-line); }
+[data-theme="ivory"] #theme-list button:is([aria-pressed="true"], :hover) {
+  background: #8a4c5b16;
+  color: var(--gold);
+}
+
+[data-theme="ivory"] :is(#home-view, #about-page, #mobile-drawer, #photo-lightbox, #main-pill-nav)
+  :is([class*="border-white/"], [class*="border-obsidian/"]) { border-color: var(--ivory-line); }
+[data-theme="ivory"] #packages .text-obsidian:not(.bg-champagne),
+[data-theme="ivory"] #packages [class*="text-obsidian/"] { color: var(--paper); }
+[data-theme="ivory"] #packages .parallax-word { opacity: .022; }
+[data-theme="ivory"] #packages-grid .tilt-card { box-shadow: var(--ivory-shadow); background: rgb(var(--rgb-carbon)); }
+[data-theme="ivory"] #packages-grid .tilt-card.bg-obsidian { background: #f3e2df; border-color: #ae7989; }
+[data-theme="ivory"] #packages-grid button.bg-obsidian:hover { background: #ead5ce; }
+[data-theme="ivory"] #albums [data-cursor="FLIP"] { box-shadow: var(--ivory-shadow); }
+[data-theme="ivory"] :is(#home-view, #mobile-drawer, #photo-lightbox) .bg-champagne {
+  color: #fff9f0;
+}
+[data-theme="ivory"] :is(#home-view, #mobile-drawer, #photo-lightbox) .bg-champagne:is(:hover, :focus-visible) {
+  background-color: #642c3a;
+  color: #fff9f0;
+}
+
+[data-theme="ivory"] .film-grid-card {
+  background: rgb(var(--rgb-carbon));
+  border-color: var(--ivory-line);
+  box-shadow: var(--ivory-shadow);
+}
+[data-theme="ivory"] .film-meta .film-category { color: var(--gold); }
+[data-theme="ivory"] :is(#wedding-reels-grid, #fl-reel-player) .reel-card-inline { border-color: var(--ivory-line); }
+[data-theme="ivory"] .expand-tile .from-obsidian\/80 { --tw-gradient-from: #24141acf; }
+[data-theme="ivory"] .expand-tile > div:last-child .text-porcelain { color: #fff9f0; }
+[data-theme="ivory"] .expand-tile .photo-heart-btn.bg-obsidian\/60 { background: #2e1827a8; color: #fff9f0; }
+[data-theme="ivory"] #booking-form :is(input, textarea, select) { background-color: #fffbf5; }
+[data-theme="ivory"] #booking-form :is(input, textarea)::placeholder { color: #795e57; }
+[data-theme="ivory"] #booking-form :is(input, textarea, select):focus { border-color: var(--gold); }
+[data-theme="ivory"] #studio-access::backdrop { background: #38242d80; }
+[data-theme="ivory"] #sphere-root { --overlay-blur-color: #f4e7dc !important; }
+[data-theme="ivory"] ::-webkit-scrollbar-track { background: var(--dark); }
+[data-theme="ivory"] ::-webkit-scrollbar-thumb { background: #a26876; }
+
+@media(prefers-reduced-motion:reduce){html[data-theme] #home-view::before{animation:none}}

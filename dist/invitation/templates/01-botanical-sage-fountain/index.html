@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aarav &amp; Meera — Botanical Sage Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tpl-botanical-sage {
+      --bs-door-desktop: url("assets/door-desktop.webp");
+      --bs-door-mobile: url("assets/door-mobile.webp");
+      --bs-curtain-img: url("assets/curtain-pleat.webp");
+    }
+  </style>
+</head>
+<body id="botanical-sage-root" class="tpl-botanical-sage is-locked">
+
+  <!-- Opening Stage: Sage Botanical Double Doors + Champagne Pleated Silk Curtains -->
+  <div id="bs-opening-stage" class="bs-opening-stage" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="bs-curtain-layer" aria-hidden="true">
+      <div class="bs-curtain-panel bs-curtain-left"></div>
+      <div class="bs-curtain-panel bs-curtain-right"></div>
+    </div>
+    <button id="bs-door-trigger" class="bs-door-layer" type="button" aria-label="Tap to open wedding invitation">
+      <span class="bs-door-half bs-door-left" aria-hidden="true"></span>
+      <span class="bs-door-half bs-door-right" aria-hidden="true"></span>
+      <span class="bs-tap-hint" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Floating Music Toggle -->
+  <button id="bs-audio-btn" class="bs-audio-btn" type="button" aria-label="Toggle wedding music" aria-pressed="false"></button>
+
+  <!-- Main Invitation Shell -->
+  <main class="bs-invite-shell">
+
+    <!-- 1. Hero Section -->
+    <section id="bs-hero" class="bs-hero">
+      <img class="bs-hero-valance" src="assets/hero-valance.webp" alt="" aria-hidden="true" />
+
+      <div class="bs-hero-content">
+        <span class="bs-mini-heart" aria-hidden="true">&#9829;</span>
+        <p id="bs-kicker" class="bs-hero-kicker">We're getting married</p>
+
+        <h1 id="bs-groom-name" class="bs-couple-name">Aarav</h1>
+        <p class="bs-person-meta">
+          <span id="bs-groom-parents"></span><br />
+          <strong id="bs-groom-cred"></strong><br />
+          <span id="bs-groom-prof"></span>
+        </p>
+
+        <div class="bs-ampersand" aria-hidden="true">&amp;</div>
+
+        <h2 id="bs-bride-name" class="bs-couple-name">Meera</h2>
+        <p class="bs-person-meta">
+          <span id="bs-bride-parents"></span><br />
+          <strong id="bs-bride-cred"></strong><br />
+          <span id="bs-bride-prof"></span>
+        </p>
+      </div>
+
+      <img class="bs-hero-fountain" src="assets/hero-fountain.webp" alt="Botanical wedding garden and stone fountain" />
+    </section>
+
+    <!-- 2. Welcome Blessing -->
+    <section class="bs-section bs-reveal">
+      <p id="bs-welcome-text" class="bs-welcome-text"></p>
+      <div class="bs-divider" aria-hidden="true"><span>&#9829;</span></div>
+    </section>
+
+    <!-- 3. Interactive Scratch to Reveal Heart -->
+    <section class="bs-section bs-scratch-section bs-reveal">
+      <canvas id="bs-confetti-canvas" class="bs-confetti-canvas" aria-hidden="true"></canvas>
+      <h2 id="bs-scratch-title" class="bs-section-title">Scratch to Reveal</h2>
+
+      <div class="bs-scratch-stage">
+        <div class="bs-heart-underlay">
+          <svg class="bs-heart-outline-svg" viewBox="0 0 264 244" fill="none" aria-hidden="true">
+            <path d="M132 61 C132 36, 90 10, 53 20 C5 34, 5 107, 47 151 C84 188, 121 212, 132 229 C143 212, 180 188, 217 151 C259 107, 259 34, 211 20 C174 10, 132 36, 132 61 Z"
+                  stroke="#b89454" stroke-width="1.4" stroke-dasharray="4 3" fill="rgba(250,247,240,0.6)" />
+          </svg>
+          <p class="bs-date-kicker">Save the date</p>
+          <p id="bs-reveal-date" class="bs-date-main"></p>
+          <p id="bs-reveal-day" class="bs-date-sub"></p>
+        </div>
+        <canvas id="bs-scratch-canvas" class="bs-scratch-canvas" aria-label="Scratch heart to reveal wedding date"></canvas>
+      </div>
+
+      <p id="bs-scratch-caption" class="bs-scratch-caption">Rub the glitter heart with your finger or cursor</p>
+
+      <button id="bs-save-date-btn" type="button" class="bs-btn-sage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        Save the Date
+      </button>
+
+      <button id="bs-reveal-fallback" type="button" class="bs-reveal-fallback">or tap here to reveal</button>
+    </section>
+
+    <!-- 4. Couple Photo Carousel -->
+    <section class="bs-section bs-reveal" style="padding-top: 12px;">
+      <div class="bs-divider" style="margin-bottom: 28px;" aria-hidden="true"><span>&#10022;</span></div>
+      <div class="bs-gallery-wrap">
+        <div id="bs-gallery-track" class="bs-gallery-track"></div>
+        <button id="bs-gallery-prev" class="bs-gallery-nav bs-gallery-prev" type="button" aria-label="Previous photo">&#8249;</button>
+        <button id="bs-gallery-next" class="bs-gallery-nav bs-gallery-next" type="button" aria-label="Next photo">&#8250;</button>
+      </div>
+      <div id="bs-gallery-dots" class="bs-gallery-dots"></div>
+    </section>
+
+    <!-- 5. Live Countdown -->
+    <section class="bs-section bs-reveal">
+      <h2 class="bs-section-title">Counting Down to Forever</h2>
+      <div class="bs-countdown-grid">
+        <div class="bs-count-card">
+          <span id="bs-cd-days" class="bs-count-num">00</span>
+          <span class="bs-count-label">Days</span>
+        </div>
+        <div class="bs-count-card">
+          <span id="bs-cd-hours" class="bs-count-num">00</span>
+          <span class="bs-count-label">Hours</span>
+        </div>
+        <div class="bs-count-card">
+          <span id="bs-cd-mins" class="bs-count-num">00</span>
+          <span class="bs-count-label">Minutes</span>
+        </div>
+        <div class="bs-count-card">
+          <span id="bs-cd-secs" class="bs-count-num">00</span>
+          <span class="bs-count-label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Program Timeline -->
+    <section class="bs-section bs-reveal">
+      <svg class="bs-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <polyline points="12 7 12 12 15.5 14"></polyline>
+      </svg>
+      <h2 class="bs-section-title">Program Timeline</h2>
+      <div id="bs-timeline-list" class="bs-timeline"></div>
+    </section>
+
+    <!-- 7. Venue & Map -->
+    <section class="bs-section bs-reveal">
+      <div class="bs-divider" style="margin-bottom: 26px;" aria-hidden="true"><span>&#9829;</span></div>
+      <svg class="bs-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      <h2 class="bs-section-title">Venue</h2>
+      <h3 id="bs-venue-name" class="bs-venue-name"></h3>
+      <p id="bs-venue-addr" class="bs-venue-addr"></p>
+      <div class="bs-map-box">
+        <iframe id="bs-map-frame" class="bs-map-frame" title="Wedding Venue Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a id="bs-map-link" class="bs-btn-dark" href="#" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+    </section>
+
+    <!-- 8. Dress Code -->
+    <section class="bs-section bs-reveal">
+      <svg class="bs-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 6a2 2 0 1 0-2-2"></path>
+        <path d="M12 6v2l8.5 5.5a1.5 1.5 0 0 1-.8 2.8H4.3a1.5 1.5 0 0 1-.8-2.8L12 8"></path>
+      </svg>
+      <h2 class="bs-section-title">Dress Code</h2>
+      <div class="bs-subblock">
+        <h3 class="bs-subblock-title">Women</h3>
+        <p id="bs-dress-women" class="bs-subblock-text"></p>
+      </div>
+      <div class="bs-divider" style="margin: 18px auto;" aria-hidden="true"><span>&#9829;</span></div>
+      <div class="bs-subblock">
+        <h3 class="bs-subblock-title">Men</h3>
+        <p id="bs-dress-men" class="bs-subblock-text"></p>
+      </div>
+    </section>
+
+    <!-- 9. Pre-Wedding Events -->
+    <section class="bs-section bs-reveal">
+      <svg class="bs-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8L12 3z"></path>
+      </svg>
+      <h2 class="bs-section-title">Pre-Wedding Events</h2>
+      <div id="bs-prewedding-list"></div>
+    </section>
+
+    <!-- 10. Transportation, Accommodation & Gifts -->
+    <section class="bs-section bs-reveal">
+      <div class="bs-divider" style="margin-bottom: 26px;" aria-hidden="true"><span>&#10022;</span></div>
+
+      <div class="bs-subblock" style="margin-bottom: 32px;">
+        <svg class="bs-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="11" rx="2"></rect>
+          <path d="M3 12h18"></path>
+          <circle cx="7.5" cy="17.5" r="1.5"></circle>
+          <circle cx="16.5" cy="17.5" r="1.5"></circle>
+        </svg>
+        <h2 class="bs-section-title" style="font-size: 36px; margin-bottom: 10px;">Transportation</h2>
+        <p id="bs-transport-text" class="bs-subblock-text"></p>
+      </div>
+
+      <div class="bs-subblock" style="margin-bottom: 32px;">
+        <svg class="bs-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"></path>
+          <path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"></path>
+          <path d="M3 16h18"></path>
+        </svg>
+        <h2 class="bs-section-title" style="font-size: 36px; margin-bottom: 10px;">Accommodation</h2>
+        <p id="bs-accom-text" class="bs-subblock-text"></p>
+      </div>
+
+      <div class="bs-subblock">
+        <svg class="bs-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+        <h2 class="bs-section-title" style="font-size: 36px; margin-bottom: 10px;">Gifts</h2>
+        <p id="bs-gifts-text" class="bs-subblock-text"></p>
+      </div>
+    </section>
+
+    <!-- 11. Interactive RSVP -->
+    <section class="bs-section bs-reveal">
+      <div class="bs-divider" style="margin-bottom: 26px;" aria-hidden="true"><span>&#9829;</span></div>
+      <svg class="bs-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+        <polyline points="2 7 12 13 22 7"></polyline>
+      </svg>
+      <h2 class="bs-section-title">RSVP</h2>
+
+      <form id="bs-rsvp-form" class="bs-rsvp-form">
+        <div class="bs-field">
+          <label class="bs-label" for="bs-rsvp-name">Full Name *</label>
+          <input id="bs-rsvp-name" class="bs-input" type="text" placeholder="Your full name" required />
+        </div>
+        <div class="bs-field">
+          <label class="bs-label" for="bs-rsvp-email">Email *</label>
+          <input id="bs-rsvp-email" class="bs-input" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="bs-field">
+          <label class="bs-label" for="bs-rsvp-attending">Will you be attending? *</label>
+          <select id="bs-rsvp-attending" class="bs-select" required>
+            <option value="">Select</option>
+            <option value="Joyfully Accepts">Joyfully Accepts</option>
+            <option value="Regretfully Declines">Regretfully Declines</option>
+          </select>
+        </div>
+        <div class="bs-field">
+          <label class="bs-label" for="bs-rsvp-msg">Your Message</label>
+          <textarea id="bs-rsvp-msg" class="bs-textarea" placeholder="Send your warm wishes..."></textarea>
+        </div>
+        <div class="bs-rsvp-actions">
+          <button type="submit" class="bs-btn-sage" style="width: 100%;">Confirm RSVP</button>
+        </div>
+        <div id="bs-rsvp-status" class="bs-rsvp-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bs-footer">
+      <p id="bs-footer-monogram" class="bs-footer-monogram">Aarav &amp; Meera</p>
+      <p class="bs-footer-note">With Love &amp; Blessings</p>
+      <button id="bs-replay-btn" type="button" class="bs-replay-btn">Replay Opening &#8634;</button>
+    
+      <div class="rws-promo-strip">
+        <span class="rws-promo-kicker">Crafted with Love by</span>
+        <p class="rws-promo-brand">Royal Wedding Studio</p>
+        <p class="rws-promo-desc">Luxury Wedding Photography, Cinematic Films &amp; Free Digital Invitations</p>
+        <div class="rws-promo-actions">
+          <a class="rws-promo-cta" href="https://wedding-studio-portal.web.app" target="_blank" rel="noopener noreferrer">Visit Royal Wedding Studio &#8599;</a>
+          <a class="rws-promo-cta rws-promo-cta-ghost" href="https://wedding-studio-portal.web.app/invitation/" target="_blank" rel="noopener noreferrer">Create Free Invite</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="../../assets/config/invitation-config.js"></script>
+  <script src="../../assets/scripts/rws-3d-bridge.js" defer></script>
+</body>
+</html>

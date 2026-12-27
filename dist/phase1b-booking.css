@@ -1,0 +1,463 @@
+/* ============================================================================
+   ROYAL WEDDING STUDIO — PHASE 1B
+   Interactive Package Builder + Live Availability Calendar (Royal Flow V2)
+   ============================================================================ */
+
+.rws-p1b-builder {
+  margin-top: clamp(2.25rem, 5vw, 3.75rem);
+  border-radius: 1.75rem;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.22));
+  background: var(--ivory, #fdfff3);
+  color: var(--ink, #302522);
+  padding: clamp(1.4rem, 3.2vw, 2.75rem);
+  box-shadow: var(--ivory-shadow, 0 15px 38px rgba(48, 37, 34, 0.08));
+}
+
+.rws-p1b-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line, rgba(82, 27, 43, 0.18));
+}
+
+.rws-p1b-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wine, #521b2b);
+}
+
+.rws-p1b-title {
+  margin: 0;
+  font-family: var(--type, "Instrument Serif", Georgia, serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  color: var(--heading, var(--wine, #521b2b));
+}
+
+.rws-p1b-title em {
+  font-style: italic;
+}
+
+.rws-p1b-sub {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink, #302522) 74%, transparent);
+}
+
+.rws-p1b-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: 1.6rem;
+  align-items: start;
+}
+
+.rws-p1b-step-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink, #302522) 70%, transparent);
+}
+
+.rws-p1b-base-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.rws-p1b-base-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.2));
+  background: var(--tint, #f4eee4);
+  color: var(--ink, #302522);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.rws-p1b-base-btn:hover {
+  border-color: var(--wine, #521b2b);
+  transform: translateY(-1px);
+}
+
+.rws-p1b-base-btn[aria-pressed="true"] {
+  background: var(--wine, #521b2b);
+  border-color: var(--wine, #521b2b);
+  color: var(--ivory, #fdfff3);
+}
+
+.rws-p1b-base-name {
+  font-family: var(--type, "Instrument Serif", Georgia, serif);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.rws-p1b-base-price {
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.86;
+}
+
+.rws-p1b-addons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.rws-p1b-addon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.82rem 0.95rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.18));
+  background: transparent;
+  color: var(--ink, #302522);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rws-p1b-addon:hover {
+  border-color: var(--wine, #521b2b);
+  background: color-mix(in srgb, var(--tint, #f4eee4) 60%, transparent);
+}
+
+.rws-p1b-addon[aria-pressed="true"] {
+  border-color: var(--wine, #521b2b);
+  background: var(--sandstone, #ebe1d3);
+}
+
+.rws-p1b-addon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.rws-p1b-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--wine, #521b2b) 45%, transparent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.rws-p1b-addon[aria-pressed="true"] .rws-p1b-check {
+  background: var(--wine, #521b2b);
+  border-color: var(--wine, #521b2b);
+  color: var(--ivory, #fdfff3);
+}
+
+.rws-p1b-addon-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.rws-p1b-addon-price {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--wine, #521b2b);
+}
+
+/* Summary Card */
+.rws-p1b-summary {
+  border-radius: 1.35rem;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.2));
+  background: var(--tint, #f4eee4);
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rws-p1b-sum-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+}
+
+.rws-p1b-sum-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rws-p1b-sum-total {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line, rgba(82, 27, 43, 0.2));
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rws-p1b-sum-total span:first-child {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.rws-p1b-total-val {
+  font-family: var(--type, "Instrument Serif", Georgia, serif);
+  font-size: 2.15rem;
+  line-height: 1;
+  color: var(--heading, var(--wine, #521b2b));
+}
+
+.rws-p1b-sum-note {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  opacity: 0.72;
+}
+
+.rws-p1b-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.rws-p1b-btn-primary,
+.rws-p1b-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.85rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rws-p1b-btn-primary {
+  border: 0;
+  background: var(--wine, #521b2b);
+  color: var(--ivory, #fdfff3);
+}
+
+.rws-p1b-btn-primary:hover {
+  background: var(--ink, #302522);
+  transform: translateY(-1px);
+}
+
+.rws-p1b-btn-secondary {
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.28));
+  background: var(--ivory, #fdfff3);
+  color: var(--ink, #302522);
+}
+
+.rws-p1b-btn-secondary:hover {
+  border-color: var(--wine, #521b2b);
+}
+
+/* ============================================================================
+   LIVE AVAILABILITY CALENDAR (Inside #book)
+   ============================================================================ */
+
+.rws-avail-cal {
+  margin-top: 1.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.2));
+  background: var(--ivory, #fdfff3);
+  color: var(--ink, #302522);
+  padding: 1.1rem 1.15rem;
+}
+
+.rws-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.rws-cal-month {
+  font-family: var(--type, "Instrument Serif", Georgia, serif);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--heading, var(--wine, #521b2b));
+}
+
+.rws-cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rws-cal-nav button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.22));
+  background: transparent;
+  color: var(--ink, #302522);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.rws-cal-nav button:hover {
+  border-color: var(--wine, #521b2b);
+  background: var(--tint, #f4eee4);
+}
+
+.rws-cal-weekdays,
+.rws-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+
+.rws-cal-weekdays span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.58;
+  padding-bottom: 4px;
+}
+
+.rws-cal-day {
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink, #302522);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.rws-cal-day:hover:not(:disabled) {
+  border-color: var(--wine, #521b2b);
+  background: var(--tint, #f4eee4);
+}
+
+.rws-cal-day.is-past {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.rws-cal-day.is-selected {
+  background: var(--wine, #521b2b) !important;
+  color: var(--ivory, #fdfff3) !important;
+  border-color: var(--wine, #521b2b) !important;
+  font-weight: 700;
+}
+
+.rws-cal-day.is-held {
+  background: color-mix(in srgb, var(--metal, #c5a46d) 24%, transparent);
+  border-color: color-mix(in srgb, var(--metal, #c5a46d) 65%, transparent);
+}
+
+.rws-cal-day.is-booked {
+  background: color-mix(in srgb, var(--ink, #302522) 10%, transparent);
+  color: color-mix(in srgb, var(--ink, #302522) 45%, transparent);
+  text-decoration: line-through;
+}
+
+.rws-cal-legend {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line, rgba(82, 27, 43, 0.14));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+}
+
+.rws-cal-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rws-cal-dot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.8;
+}
+
+.rws-cal-dot-item i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.rws-cal-status-msg {
+  margin: 0.55rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--wine, #521b2b);
+  min-height: 1.15em;
+}
+
+.rws-cal-admin-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--wine, #521b2b);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+@media (max-width: 920px) {
+  .rws-p1b-grid {
+    grid-template-columns: 1fr;
+  }
+  .rws-p1b-base-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .rws-p1b-addons {
+    grid-template-columns: 1fr;
+  }
+}

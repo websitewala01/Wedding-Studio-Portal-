@@ -1,0 +1,768 @@
+html, body { overflow-x: clip !important; }
+/* Royal Wedding Studio — Style B Miniature Celebration World Hero (Phase 2: 2.5D Articulated Character Motion)
+   Integrates with Royal Flow V2 CSS variables (--ivory, --sandstone, --wine, --ink, --metal)
+   and preserves all 7 downstream dynamic SVG wave transitions. */
+
+#hero.style-b-hero {
+  position: relative;
+  height: auto !important;
+  min-height: 100svh;
+  max-height: none !important;
+  overflow: visible !important;
+  background: var(--ivory, #FDFFF3);
+  color: var(--ink, #302522);
+  isolation: isolate;
+  padding: 0;
+}
+
+#hero.style-b-hero::before,
+#hero.style-b-hero::after {
+  display: none !important;
+}
+
+/* Desktop scroll-scrubbed track; collapses cleanly on mobile & reduced motion */
+.sb-scroll-track {
+  position: relative;
+  width: 100%;
+  height: 480vh;
+}
+
+.sb-sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 1100px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(72px, 9vh, 102px) clamp(16px, 4vw, 48px) clamp(18px, 3vh, 32px);
+  overflow: hidden;
+  background: var(--ivory, #FDFFF3);
+}
+
+/* Editorial Top Copy */
+.sb-header {
+  width: 100%;
+  max-width: 960px;
+  text-align: center;
+  z-index: 4;
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+
+.sb-eyebrow {
+  margin: 0 0 6px;
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  font-size: clamp(10px, 0.85vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--wine, #521B2B);
+  opacity: 0.82;
+}
+
+.sb-headline {
+  margin: 0;
+  font-family: 'RWS Display', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 4.1vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--ink, #302522);
+}
+
+.sb-headline em {
+  font-style: italic;
+  color: var(--wine, #521B2B);
+}
+
+.sb-tagline {
+  margin: 6px 0 0;
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  font-size: clamp(12.5px, 1.05vw, 15px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--ink, #302522) 72%, transparent);
+}
+
+/* Unified 1672x941 Miniature World Stage */
+.sb-stage-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+  z-index: 2;
+}
+
+.sb-stage {
+  position: relative;
+  aspect-ratio: 1672 / 941;
+  width: min(100%, 1180px, calc(56svh * (1672 / 941)));
+  max-width: 100%;
+  max-height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.sb-stage:focus-visible {
+  box-shadow: 0 0 0 2px var(--ivory, #FDFFF3), 0 0 0 4px var(--wine, #521B2B);
+  border-radius: 12px;
+}
+
+/* Persistent Master Plate (Ground + Cameraman)
+   NEVER crossfaded, moved, scaled, or replaced across chapters.
+   Feathered softly at outer ivory margins so #FAFAF2 blends invisibly into var(--ivory). */
+.sb-master-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* 2.5D Articulated Character Motion Canvas Overlay */
+.sb-events {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sb-rig-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Subtle localized camera-lens shimmer cue (disabled under reduced motion) */
+.sb-lens-shimmer {
+  position: absolute;
+  left: 65.15%;
+  top: 47.4%;
+  width: 2.2%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.65);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 232, 0.92) 0%,
+    rgba(197, 164, 109, 0.42) 42%,
+    transparent 74%
+  );
+  transition: opacity 220ms ease-out, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sb-lens-shimmer.is-active {
+  opacity: 0.9;
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+/* Bottom Interactive Controls & CTAs */
+.sb-footer-bar {
+  width: 100%;
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px 22px;
+  z-index: 4;
+  flex-shrink: 0;
+  padding-top: 6px;
+}
+
+.sb-story-meta {
+  min-width: 0;
+  text-align: left;
+}
+
+.sb-chapter-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wine, #521B2B);
+}
+
+.sb-chapter-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+.sb-chapter-title {
+  margin: 2px 0 0;
+  font-family: 'RWS Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(19px, 1.9vw, 26px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink, #302522);
+}
+
+.sb-chapter-caption {
+  margin: 2px 0 0;
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--ink, #302522) 72%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Discreet Progress Track + Prev/Next Arrows */
+.sb-nav-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sb-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink, #302522) 20%, transparent);
+  background: color-mix(in srgb, var(--ivory, #FDFFF3) 92%, var(--sandstone, #EBE1D3));
+  color: var(--ink, #302522);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.sb-arrow:hover:not(:disabled) {
+  background: var(--wine, #521B2B);
+  border-color: var(--wine, #521B2B);
+  color: var(--ivory, #FDFFF3);
+  transform: translateY(-1px);
+}
+
+.sb-arrow:focus-visible {
+  outline: 2px solid var(--wine, #521B2B);
+  outline-offset: 2px;
+}
+
+.sb-arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.sb-track-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.sb-dots {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4px;
+}
+
+.sb-track-rail {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--ink, #302522) 15%, transparent);
+  pointer-events: none;
+}
+
+.sb-track-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: var(--wine, #521B2B);
+  transition: width 120ms linear;
+}
+
+.sb-dot {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sb-dot::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink, #302522) 28%, var(--ivory, #FDFFF3));
+  border: 1.5px solid var(--ivory, #FDFFF3);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.sb-dot:hover::after {
+  background: var(--wine, #521B2B);
+  transform: scale(1.25);
+}
+
+.sb-dot[aria-current="step"]::after {
+  background: var(--wine, #521B2B);
+  transform: scale(1.45);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wine, #521B2B) 18%, transparent);
+}
+
+.sb-dot:focus-visible {
+  outline: 2px solid var(--wine, #521B2B);
+  outline-offset: 1px;
+  border-radius: 999px;
+}
+
+.sb-scroll-hint {
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink, #302522) 52%, transparent);
+}
+
+/* Primary CTAs */
+.sb-ctas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sb-btn {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+  white-space: nowrap;
+}
+
+.sb-btn-primary {
+  background: var(--wine, #521B2B);
+  color: var(--ivory, #FDFFF3);
+  border: 1px solid var(--wine, #521B2B);
+}
+
+.sb-btn-primary:hover {
+  background: var(--ink, #302522);
+  border-color: var(--ink, #302522);
+  transform: translateY(-1px);
+}
+
+.sb-btn-secondary {
+  background: transparent;
+  color: var(--ink, #302522);
+  border: 1px solid color-mix(in srgb, var(--ink, #302522) 28%, transparent);
+}
+
+.sb-btn-secondary:hover {
+  border-color: var(--wine, #521B2B);
+  color: var(--wine, #521B2B);
+  transform: translateY(-1px);
+}
+
+.sb-btn:focus-visible {
+  outline: 2px solid var(--wine, #521B2B);
+  outline-offset: 2px;
+}
+
+/* Tablet & Mobile Responsive Arrangement (< 900px) */
+@media (max-width: 899px) {
+  .sb-scroll-track {
+    height: auto;
+  }
+
+  .sb-sticky-viewport {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    justify-content: center;
+    gap: 16px;
+    padding: 84px 16px 32px;
+  }
+
+  .sb-stage-wrap {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 4px 0;
+  }
+
+  .sb-stage {
+    width: 100%;
+    max-height: none;
+  }
+
+  .sb-footer-bar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .sb-story-meta {
+    text-align: center;
+    width: 100%;
+  }
+
+  .sb-chapter-caption {
+    white-space: normal;
+  }
+
+  .sb-scroll-hint {
+    display: none;
+  }
+
+  .sb-ctas {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .sb-sticky-viewport {
+    padding: 76px 12px 26px;
+    gap: 12px;
+  }
+
+  .sb-headline {
+    font-size: clamp(25px, 7.6vw, 34px);
+  }
+
+  .sb-dots {
+    gap: 2px;
+  }
+
+  .sb-dot {
+    width: 18px;
+    height: 28px;
+  }
+
+  .sb-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .sb-btn {
+    padding: 0 16px;
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-scroll-track {
+    height: auto !important;
+  }
+
+  .sb-sticky-viewport {
+    position: relative !important;
+    height: auto !important;
+    min-height: 100svh;
+  }
+
+  .sb-lens-shimmer,
+  .sb-scroll-hint {
+    display: none !important;
+  }
+
+  .sb-track-fill {
+    transition: none;
+  }
+}
+
+
+/* Layered Living Motion — Cameraman (feet locked on base plate) & Wildflower Breeze */
+.sb-cam-wrap {
+  position: absolute;
+  left: 64.294%;
+  top: 40.383%;
+  width: 16.746%;
+  height: 43.783%;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: 58% 100%;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.sb-cam-wrap.is-focusing {
+  transform: rotate(-0.85deg) translate3d(-0.18%, 0.12%, 0);
+}
+
+.sb-cam-rig {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transform-origin: 58% 100%;
+  animation: sb-cam-breathe 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes sb-cam-breathe {
+  0%, 100% { transform: scaleY(1) rotate(0deg); }
+  38% { transform: scaleY(1.0085) rotate(-0.55deg); }
+  72% { transform: scaleY(1.003) rotate(0.42deg); }
+}
+
+.sb-grass {
+  position: absolute;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 2;
+  transform-origin: 50% 96%;
+  will-change: transform;
+}
+
+.sb-grass-left {
+  left: 2.990%; top: 75.452%; width: 15.251%; height: 6.801%;
+  animation: sb-grass-sway-a 4.4s ease-in-out infinite;
+}
+.sb-grass-mid {
+  left: 62.201%; top: 79.702%; width: 5.383%; height: 4.251%;
+  animation: sb-grass-sway-b 5.1s ease-in-out -1.2s infinite;
+}
+.sb-grass-right {
+  left: 80.443%; top: 78.640%; width: 10.167%; height: 5.951%;
+  animation: sb-grass-sway-a 4.8s ease-in-out -2.4s infinite;
+}
+.sb-grass-far-right {
+  left: 90.909%; top: 84.166%; width: 7.775%; height: 4.676%;
+  animation: sb-grass-sway-b 4.1s ease-in-out -0.7s infinite;
+}
+
+@keyframes sb-grass-sway-a {
+  0%, 100% { transform: skewX(0deg) rotate(0deg); }
+  30% { transform: skewX(-3.2deg) rotate(-1.4deg); }
+  68% { transform: skewX(2.6deg) rotate(1.1deg); }
+}
+
+@keyframes sb-grass-sway-b {
+  0%, 100% { transform: skewX(0deg) rotate(0deg); }
+  42% { transform: skewX(3.0deg) rotate(1.3deg); }
+  78% { transform: skewX(-2.5deg) rotate(-1.1deg); }
+}
+
+/* Pause idle ambient animations when hero is off-screen or tab is hidden */
+#hero.sb-paused .sb-cam-rig,
+#hero.sb-paused .sb-grass {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-cam-rig,
+  .sb-grass {
+    animation: none !important;
+    transform: none !important;
+  }
+  .sb-cam-wrap,
+  .sb-cam-wrap.is-focusing {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ============================================================================
+   CINEMATIC HERO REFINEMENTS: SYNCHRONIZED TEXT DISSOLVE + SCROLL-DOWN BUTTON
+   ============================================================================ */
+
+.sb-headline {
+  min-height: 1.15em;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
+}
+
+.sb-headline.is-dissolving {
+  opacity: 0;
+  filter: blur(2.5px);
+  transform: translateY(3px);
+  transition: opacity 0.17s ease-in,
+              filter 0.17s ease-in,
+              transform 0.17s ease-in;
+}
+
+.sb-chapter-title,
+.sb-chapter-caption {
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sb-chapter-title.is-dissolving,
+.sb-chapter-caption.is-dissolving {
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.14s ease-in, transform 0.14s ease-in;
+}
+
+/* Downward-pointing scroll button directly beneath progress rail */
+.sb-scroll-down {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 2px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--wine, #521b2b) 24%, transparent);
+  background: color-mix(in srgb, var(--ivory, #fdfff3) 86%, transparent);
+  color: var(--ink, #302522);
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.22s ease,
+              background-color 0.22s ease,
+              color 0.22s ease,
+              transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sb-scroll-down svg {
+  display: block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sb-scroll-down:hover {
+  border-color: var(--wine, #521b2b);
+  background: color-mix(in srgb, var(--sandstone, #ebe1d3) 55%, var(--ivory, #fdfff3));
+  color: var(--wine, #521b2b);
+  transform: translateY(1px);
+}
+
+.sb-scroll-down:hover svg {
+  transform: translateY(2px);
+}
+
+.sb-scroll-down:focus-visible {
+  outline: 2px solid var(--wine, #521b2b);
+  outline-offset: 2px;
+}
+
+@media (max-width: 899px) {
+  .sb-scroll-down {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-headline,
+  .sb-headline.is-dissolving,
+  .sb-chapter-title,
+  .sb-chapter-caption,
+  .sb-chapter-title.is-dissolving,
+  .sb-chapter-caption.is-dissolving,
+  .sb-scroll-down,
+  .sb-scroll-down svg {
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+/* Enhanced Dissolve / Dissolve Fade-In Effect for Per-Frame Hero Headlines & Captions */
+@keyframes sb-dissolve-fade-in {
+  0% {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(6px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sb-headline.is-dissolving {
+  opacity: 0 !important;
+  filter: blur(7px) !important;
+  transform: translateY(-4px) scale(0.992) !important;
+  transition: opacity 0.22s ease-in, filter 0.22s ease-in, transform 0.22s ease-in !important;
+}
+
+.sb-headline.is-dissolve-in {
+  animation: sb-dissolve-fade-in 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sb-chapter-title.is-dissolving,
+.sb-chapter-caption.is-dissolving {
+  opacity: 0 !important;
+  filter: blur(5px) !important;
+  transform: translateY(-3px) !important;
+  transition: opacity 0.18s ease-in, filter 0.18s ease-in, transform 0.18s ease-in !important;
+}
+
+.sb-chapter-title.is-dissolve-in,
+.sb-chapter-caption.is-dissolve-in {
+  animation: sb-dissolve-fade-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-headline.is-dissolve-in,
+  .sb-chapter-title.is-dissolve-in,
+  .sb-chapter-caption.is-dissolve-in {
+    animation: none !important;
+  }
+}
+
+/* Slow-motion hero text crossfade override */
+#hero .sb-headline, #hero .sb-scene-title, #hero .sb-scene-caption {
+  transition: opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1), transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), filter 1.45s ease !important;
+}
+#hero .sb-headline.is-dissolving, #hero .sb-scene-title.is-dissolving, #hero .sb-scene-caption.is-dissolving {
+  opacity: 0 !important;
+  transform: translateY(10px) !important;
+  filter: blur(4px) !important;
+}

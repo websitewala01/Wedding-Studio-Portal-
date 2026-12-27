@@ -1,0 +1,975 @@
+/* ==========================================================================
+   Template 01: Botanical Sage & Royal Fountain
+   Scoped styles — pure CSS3, mobile-first, 60fps GPU-accelerated animations.
+   ========================================================================== */
+.tpl-botanical-sage {
+  --bs-bg: #f3efe4;
+  --bs-bg-soft: #ebe5d5;
+  --bs-surface: #faf7f0;
+  --bs-sage-deep: #3d523d;
+  --bs-sage: #5c7457;
+  --bs-sage-light: #96a88d;
+  --bs-gold: #b89454;
+  --bs-gold-soft: #d9c296;
+  --bs-ink: #2c2a26;
+  --bs-ink-muted: #656056;
+  --bs-line: rgba(120, 108, 86, 0.24);
+  --bs-shadow: 0 14px 40px rgba(42, 36, 26, 0.08);
+  --bs-font-script: "Great Vibes", "Alex Brush", cursive;
+  --bs-font-serif: "Cormorant Garamond", Georgia, serif;
+  --bs-font-sans: "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #e6dfd1;
+  color: var(--bs-ink);
+  font-family: var(--bs-font-serif);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tpl-botanical-sage *,
+.tpl-botanical-sage *::before,
+.tpl-botanical-sage *::after {
+  box-sizing: border-box;
+}
+
+.tpl-botanical-sage.is-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ---------- Fullscreen Opening Stage (Doors + Silk Curtains) ---------- */
+.bs-opening-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: hidden;
+  pointer-events: auto;
+  transition: visibility 0s linear 2.1s, opacity 0.45s ease 1.65s;
+}
+
+.bs-opening-stage.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Layer 2: Champagne Pleated Silk Curtains (behind green doors) */
+.bs-curtain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  pointer-events: none;
+}
+
+.bs-curtain-panel {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #e2cfa9;
+  will-change: transform;
+  transition: transform 1.25s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.bs-curtain-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bs-curtain-img);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+.bs-curtain-right::before {
+  transform: scaleX(-1);
+}
+
+.bs-curtain-left {
+  box-shadow: inset -14px 0 28px rgba(72, 52, 24, 0.22);
+}
+
+.bs-curtain-right {
+  box-shadow: inset 14px 0 28px rgba(72, 52, 24, 0.22);
+}
+
+.bs-opening-stage.is-curtains-open .bs-curtain-left {
+  transform: translate3d(-104%, 0, 0) skewY(2deg);
+}
+
+.bs-opening-stage.is-curtains-open .bs-curtain-right {
+  transform: translate3d(104%, 0, 0) skewY(-2deg);
+}
+
+/* Layer 1: Sage-Green Botanical Double Doors (topmost, user's HD images) */
+.bs-door-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bs-door-half {
+  position: absolute;
+  inset: 0;
+  background-image: var(--bs-door-mobile);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@media (min-width: 768px) {
+  .bs-door-half {
+    background-image: var(--bs-door-desktop);
+  }
+}
+
+.bs-door-left {
+  clip-path: inset(0 50% 0 0);
+  filter: drop-shadow(8px 0 18px rgba(18, 28, 16, 0.35));
+}
+
+.bs-door-right {
+  clip-path: inset(0 0 0 50%);
+  filter: drop-shadow(-8px 0 18px rgba(18, 28, 16, 0.35));
+}
+
+.bs-opening-stage.is-doors-open .bs-door-left {
+  transform: translate3d(-52%, 0, 0);
+}
+
+.bs-opening-stage.is-doors-open .bs-door-right {
+  transform: translate3d(52%, 0, 0);
+}
+
+/* Subtle interactive pulse ring around center TAP TO OPEN plaque */
+.bs-tap-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1.5px solid rgba(255, 241, 204, 0.55);
+  animation: bsPulseRing 2.4s ease-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+.bs-opening-stage.is-doors-open .bs-tap-hint {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes bsPulseRing {
+  0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.75; }
+  70% { transform: translate(-50%, -50%) scale(1.22); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1.22); opacity: 0; }
+}
+
+/* ---------- Floating Music Control ---------- */
+.bs-audio-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 600;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 148, 84, 0.45);
+  background: rgba(250, 247, 240, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--bs-sage-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(38, 32, 22, 0.12);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bs-audio-btn:hover {
+  transform: scale(1.06);
+  background: #ffffff;
+}
+
+.bs-audio-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ---------- Main Invitation Parchment Container ---------- */
+.bs-invite-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  background-color: var(--bs-bg);
+  background-image:
+    radial-gradient(rgba(165, 148, 118, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(165, 148, 118, 0.05) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+  min-height: 100vh;
+  position: relative;
+  box-shadow: 0 0 60px rgba(42, 36, 26, 0.14);
+}
+
+@media (min-width: 768px) {
+  .bs-invite-shell {
+    margin: 24px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(184, 148, 84, 0.28);
+  }
+}
+
+/* ---------- Hero Section (Draped Valance + Names + Fountain Garden) ---------- */
+.bs-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  background-color: var(--bs-bg);
+  overflow: hidden;
+}
+
+.bs-hero-valance {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+.bs-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 6px 28px 10px;
+  margin-top: -18px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease 0.25s, transform 0.9s ease 0.25s;
+}
+
+.bs-hero.is-revealed .bs-hero-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bs-mini-heart {
+  display: inline-block;
+  color: var(--bs-ink);
+  font-size: 13px;
+  margin-bottom: 10px;
+  opacity: 0.85;
+}
+
+.bs-hero-kicker {
+  font-family: var(--bs-font-serif);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--bs-ink-muted);
+  margin: 0 0 14px;
+  font-weight: 500;
+}
+
+.bs-couple-name {
+  font-family: var(--bs-font-script);
+  font-size: clamp(50px, 13vw, 66px);
+  font-weight: 400;
+  line-height: 1.04;
+  color: var(--bs-ink);
+  margin: 0;
+}
+
+.bs-person-meta {
+  font-family: var(--bs-font-serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--bs-ink-muted);
+  margin: 6px 0 0;
+}
+
+.bs-person-meta strong {
+  font-weight: 600;
+  color: var(--bs-ink);
+}
+
+.bs-ampersand {
+  font-family: var(--bs-font-script);
+  font-size: 38px;
+  color: var(--bs-gold);
+  margin: 8px 0 2px;
+  line-height: 1;
+}
+
+.bs-hero-fountain {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  margin-top: -10px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to top, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 76%, transparent 100%);
+}
+
+/* ---------- Shared Section Styling & Dividers ---------- */
+.bs-section {
+  padding: 40px 26px;
+  text-align: center;
+  position: relative;
+}
+
+.bs-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.bs-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 6px auto 0;
+  max-width: 220px;
+  color: var(--bs-ink-muted);
+}
+
+.bs-divider::before,
+.bs-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--bs-line);
+}
+
+.bs-divider span {
+  font-size: 11px;
+  color: var(--bs-sage);
+}
+
+.bs-section-icon {
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 10px;
+  color: var(--bs-sage-deep);
+  opacity: 0.85;
+}
+
+.bs-section-title {
+  font-family: var(--bs-font-script);
+  font-size: clamp(36px, 9vw, 44px);
+  font-weight: 400;
+  color: var(--bs-ink);
+  margin: 0 0 18px;
+  line-height: 1.15;
+}
+
+/* ---------- Welcome Message ---------- */
+.bs-welcome-text {
+  font-family: var(--bs-font-serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--bs-ink-muted);
+  max-width: 400px;
+  margin: 0 auto 28px;
+}
+
+/* ---------- Interactive Scratch to Reveal Heart ---------- */
+.bs-scratch-section {
+  padding-top: 26px;
+  padding-bottom: 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bs-confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.bs-scratch-stage {
+  position: relative;
+  width: 264px;
+  height: 244px;
+  margin: 10px auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bs-heart-underlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 30px 36px;
+}
+
+.bs-heart-outline-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bs-date-kicker {
+  font-family: var(--bs-font-script);
+  font-size: 24px;
+  color: var(--bs-sage-deep);
+  margin: 0 0 2px;
+}
+
+.bs-date-main {
+  font-family: var(--bs-font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--bs-ink);
+  margin: 0;
+}
+
+.bs-date-sub {
+  font-family: var(--bs-font-sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bs-ink-muted);
+  margin: 4px 0 0;
+}
+
+.bs-scratch-canvas {
+  position: relative;
+  z-index: 3;
+  width: 264px;
+  height: 244px;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.bs-scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.bs-scratch-canvas.is-revealed {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.bs-scratch-caption {
+  font-family: var(--bs-font-sans);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--bs-ink-muted);
+  margin: 0 0 18px;
+}
+
+.bs-btn-sage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--bs-sage-deep);
+  color: #faf7f0;
+  font-family: var(--bs-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(61, 82, 61, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bs-btn-sage:hover {
+  background-color: #2f412f;
+  transform: translateY(-1px);
+}
+
+.bs-btn-sage svg {
+  width: 15px;
+  height: 15px;
+}
+
+.bs-reveal-fallback {
+  display: block;
+  margin: 10px auto 0;
+  background: none;
+  border: none;
+  font-family: var(--bs-font-sans);
+  font-size: 11.5px;
+  color: var(--bs-sage);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Photo Gallery Carousel ---------- */
+.bs-gallery-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--bs-shadow);
+  border: 1px solid rgba(184, 148, 84, 0.22);
+  background: var(--bs-surface);
+}
+
+.bs-gallery-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.bs-gallery-slide {
+  min-width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.bs-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(44, 42, 38, 0.42);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.bs-gallery-prev { left: 10px; }
+.bs-gallery-next { right: 10px; }
+
+.bs-gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.bs-gallery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(92, 116, 87, 0.28);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.bs-gallery-dot.is-active {
+  width: 20px;
+  background: var(--bs-sage-deep);
+}
+
+/* ---------- Live Countdown ---------- */
+.bs-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.bs-count-card {
+  background: var(--bs-surface);
+  border: 1px solid var(--bs-line);
+  border-radius: 12px;
+  padding: 14px 6px;
+  box-shadow: 0 4px 14px rgba(42, 36, 26, 0.04);
+}
+
+.bs-count-num {
+  display: block;
+  font-family: var(--bs-font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--bs-ink);
+  line-height: 1.1;
+}
+
+.bs-count-label {
+  display: block;
+  font-family: var(--bs-font-sans);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bs-ink-muted);
+  margin-top: 5px;
+}
+
+/* ---------- Program Timeline ---------- */
+.bs-timeline {
+  position: relative;
+  text-align: left;
+  max-width: 360px;
+  margin: 10px auto 0;
+  padding-left: 26px;
+}
+
+.bs-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 12px;
+  width: 1.5px;
+  background: var(--bs-line);
+}
+
+.bs-timeline-item {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.bs-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.bs-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bs-sage-deep);
+  box-shadow: 0 0 0 4px var(--bs-bg);
+}
+
+.bs-timeline-title {
+  font-family: var(--bs-font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--bs-ink);
+  margin: 0 0 3px;
+}
+
+.bs-timeline-time {
+  font-family: var(--bs-font-sans);
+  font-size: 12px;
+  color: var(--bs-sage);
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.bs-timeline-note {
+  font-family: var(--bs-font-serif);
+  font-size: 15px;
+  color: var(--bs-ink-muted);
+  margin: 0;
+}
+
+/* ---------- Venue & Map ---------- */
+.bs-venue-name {
+  font-family: var(--bs-font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--bs-ink);
+}
+
+.bs-venue-addr {
+  font-family: var(--bs-font-sans);
+  font-size: 13px;
+  color: var(--bs-ink-muted);
+  margin: 0 0 18px;
+}
+
+.bs-map-box {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--bs-line);
+  box-shadow: var(--bs-shadow);
+  margin-bottom: 16px;
+  background: var(--bs-surface);
+}
+
+.bs-map-frame {
+  width: 100%;
+  height: 210px;
+  border: 0;
+  display: block;
+}
+
+.bs-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 6px;
+  background: var(--bs-ink);
+  color: #faf7f0;
+  font-family: var(--bs-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bs-btn-dark:hover {
+  background: var(--bs-sage-deep);
+  transform: translateY(-1px);
+}
+
+/* ---------- Dress Code, Pre-Wedding & Info Blocks ---------- */
+.bs-subblock {
+  max-width: 360px;
+  margin: 0 auto 20px;
+}
+
+.bs-subblock:last-child {
+  margin-bottom: 0;
+}
+
+.bs-subblock-title {
+  font-family: var(--bs-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--bs-ink);
+  margin: 0 0 5px;
+}
+
+.bs-subblock-text {
+  font-family: var(--bs-font-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--bs-ink-muted);
+  margin: 0;
+}
+
+/* ---------- RSVP Form ---------- */
+.bs-rsvp-form {
+  max-width: 380px;
+  margin: 6px auto 0;
+  text-align: left;
+}
+
+.bs-field {
+  margin-bottom: 16px;
+}
+
+.bs-label {
+  display: block;
+  font-family: var(--bs-font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bs-ink-muted);
+  margin-bottom: 6px;
+}
+
+.bs-input,
+.bs-select,
+.bs-textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--bs-line);
+  background: var(--bs-surface);
+  color: var(--bs-ink);
+  font-family: var(--bs-font-sans);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bs-input:focus,
+.bs-select:focus,
+.bs-textarea:focus {
+  border-color: var(--bs-sage-deep);
+  box-shadow: 0 0 0 3px rgba(61, 82, 61, 0.12);
+}
+
+.bs-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.bs-rsvp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.bs-rsvp-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(61, 82, 61, 0.1);
+  border: 1px solid rgba(61, 82, 61, 0.28);
+  color: var(--bs-sage-deep);
+  font-family: var(--bs-font-sans);
+  font-size: 13px;
+  text-align: center;
+  display: none;
+}
+
+.bs-rsvp-status.is-shown {
+  display: block;
+}
+
+/* ---------- Footer ---------- */
+.bs-footer {
+  padding: 26px 24px 36px;
+  text-align: center;
+  border-top: 1px solid var(--bs-line);
+  background: rgba(235, 229, 213, 0.45);
+}
+
+.bs-footer-monogram {
+  font-family: var(--bs-font-script);
+  font-size: 32px;
+  color: var(--bs-sage-deep);
+  margin: 0 0 6px;
+}
+
+.bs-footer-note {
+  font-family: var(--bs-font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bs-ink-muted);
+  margin: 0 0 14px;
+}
+
+.bs-replay-btn {
+  background: transparent;
+  border: 1px solid var(--bs-line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--bs-font-sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bs-ink-muted);
+  cursor: pointer;
+}
+
+.bs-replay-btn:hover {
+  border-color: var(--bs-sage-deep);
+  color: var(--bs-sage-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-door-half,
+  .bs-curtain-panel,
+  .bs-reveal,
+  .bs-hero-content {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
+
+
+/* Royal Wedding Studio Promotional Footer (Blended into Botanical Sage Palette) */
+.bs-footer { padding-bottom: 0 !important; }
+.rws-promo-strip {
+  margin: 22px -24px 0;
+  padding: 22px 20px 24px;
+  background: linear-gradient(180deg, rgba(61, 82, 61, 0.08) 0%, rgba(61, 82, 61, 0.16) 100%);
+  border-top: 1px solid rgba(184, 148, 84, 0.35);
+  text-align: center;
+}
+.rws-promo-kicker {
+  display: block;
+  font-family: var(--bs-font-sans);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bs-ink-muted);
+  margin-bottom: 4px;
+}
+.rws-promo-brand {
+  font-family: var(--bs-font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--bs-sage-deep);
+  margin: 0 0 4px;
+}
+.rws-promo-desc {
+  font-family: var(--bs-font-sans);
+  font-size: 11.5px;
+  color: var(--bs-ink-muted);
+  margin: 0 auto 14px;
+  max-width: 310px;
+  line-height: 1.5;
+}
+.rws-promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.rws-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--bs-sage-deep);
+  color: #faf7f0;
+  font-family: var(--bs-font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.rws-promo-cta-ghost {
+  background: transparent;
+  color: var(--bs-sage-deep);
+  border: 1px solid rgba(61, 82, 61, 0.45);
+}

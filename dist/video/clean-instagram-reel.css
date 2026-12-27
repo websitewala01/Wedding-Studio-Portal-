@@ -1,0 +1,146 @@
+/* CODE 1 — COMMON PLAYER CSS (Supplied Verbatim) */
+clean-instagram-reel {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.cir-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #171717;
+  isolation: isolate;
+}
+
+.cir-viewport iframe {
+  position: absolute;
+  display: block;
+  width: 400px;
+  height: 1000px;
+  max-width: none;
+  border: 0;
+  transform-origin: top left;
+}
+
+.cir-fallback {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: inherit;
+}
+
+/* Prevent legacy embed.css container-type:inline-size & 24% auto-columns from clipping CleanInstagramReel */
+.reel-inline-instagram.cir-mounted {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  container-type: normal !important;
+}
+.reel-inline-instagram.cir-mounted .reel-inline-title {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+/* ============================================================================
+   FREELANCE REELS BENTO LAYOUT (Matches Hand-Drawn Reference: Left Details + Right 9:16 Reel + Dots)
+   Preserves side-by-side 2-column layout in Desktop AND Portrait/Vertical Tablet (>= 560px)
+   ============================================================================ */
+.rws-freelance-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 340px);
+  gap: clamp(18px, 3vw, 44px);
+  align-items: start;
+}
+
+.rws-freelance-details {
+  min-width: 0;
+}
+
+.rws-freelance-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+#fl-reel-player,
+#fl-reel-player:has(.reel-inline-instagram) {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  grid-auto-columns: unset !important;
+  grid-template-columns: none !important;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: 340px !important;
+  margin-inline: auto;
+  padding-bottom: 4px !important;
+  scrollbar-width: none;
+}
+#fl-reel-player::-webkit-scrollbar { display: none; }
+
+#fl-reel-player .reel-inline-instagram.cir-mounted {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 340px !important;
+  scroll-snap-align: center;
+  container-type: normal !important;
+}
+
+/* Centered carousel / reel dots right below the Freelance Reel */
+.rws-fl-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.rws-fl-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink, #302522) 26%, transparent);
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, width 0.22s ease;
+}
+.rws-fl-dot:hover {
+  background: color-mix(in srgb, var(--wine, #521b2b) 65%, transparent);
+}
+.rws-fl-dot.is-active {
+  width: 24px;
+  background: var(--wine, #521b2b);
+}
+
+/* Stack cleanly only on very narrow phones (< 560px) where 2 columns cannot fit */
+@media (max-width: 559px) {
+  .rws-freelance-bento {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .rws-freelance-stage {
+    max-width: 320px;
+  }
+}
+
+/* Ensure Wedding Reels grid displays Clean 9:16 cards cleanly without squishing */
+
+#wedding-reels-grid .reel-inline-instagram.cir-mounted {
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}

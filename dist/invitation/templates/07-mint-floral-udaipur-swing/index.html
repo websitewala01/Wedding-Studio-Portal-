@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tara &amp; Veer — Royal Mint Floral Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="mfs-body mfs-locked">
+
+  <!-- 1. HYBRID 3D VIDEO & FLORAL DOORS OPENING -->
+  <div id="mfsOpening" class="mfs-opening" role="dialog" aria-label="Wedding Invitation Opening">
+    <div class="mfs-opening-stage">
+      <div id="mfsGarlandBackdrop" class="mfs-garland-backdrop"></div>
+      <div class="mfs-garland-curtain mfs-garland-curtain--left"></div>
+      <div class="mfs-garland-curtain mfs-garland-curtain--right"></div>
+
+      <div class="mfs-doors-wrap">
+        <div id="mfsDoorLeft" class="mfs-door mfs-door--left"></div>
+        <div id="mfsDoorRight" class="mfs-door mfs-door--right"></div>
+      </div>
+
+      <div class="mfs-cover-overlay">
+        <div id="mfsCoverBlessing" class="mfs-cover-blessing">शुभ विवाह</div>
+        <h1 id="mfsCoverNames" class="mfs-cover-names">Tara &amp; Veer</h1>
+        <div id="mfsCoverMeta" class="mfs-cover-meta">22 November 2030 • Udaipur</div>
+      </div>
+
+      <button id="mfsClaspBtn" class="mfs-clasp-trigger" type="button" aria-label="Turn the flower to open invitation">
+        <span class="mfs-clasp-ring"></span>
+      </button>
+      <div class="mfs-clasp-hint">Turn the flower</div>
+
+      <video id="mfsOpeningVideo" class="mfs-opening-video" playsinline muted preload="metadata"></video>
+      <button id="mfsSkipBtn" class="mfs-skip-btn" type="button">Skip opening</button>
+    </div>
+  </div>
+
+  <!-- MAIN INVITATION SHELL -->
+  <main class="mfs-shell">
+
+    <!-- 2. HERO: UDAIPUR LAKE PICHOLA SWING -->
+    <section id="mfsHero" class="mfs-hero">
+      <canvas id="mfsPetalsCanvas" class="mfs-petals-canvas" aria-hidden="true"></canvas>
+      <div class="mfs-hero-header">
+        <div id="mfsHeroMantra" class="mfs-mantra">॥ श्री गणेशाय नमः ॥</div>
+        <h2 id="mfsHeroNames" class="mfs-hero-names">Tara &amp; Veer</h2>
+        <div id="mfsHeroDate" class="mfs-hero-date">22 November 2030 • Udaipur</div>
+      </div>
+      <div class="mfs-hero-controls">
+        <button id="mfsMusicBtn" class="mfs-icon-pill" type="button" aria-label="Toggle wedding music" aria-pressed="false">♪</button>
+        <a href="#invitation" class="mfs-scroll-pill">Our invitation ↓</a>
+        <button id="mfsReplayBtn" class="mfs-icon-pill" type="button" aria-label="Replay opening">↻</button>
+      </div>
+    </section>
+
+    <!-- 3. OUR INVITATION: INTERACTIVE UNROLLING GOLDEN SCROLL -->
+    <section id="invitation" class="mfs-section mfs-invitation-sec">
+      <h2 class="mfs-heading mfs-reveal">Our <em>invitation</em></h2>
+      <div id="mfsScrollCard" class="mfs-scroll-card" role="button" tabindex="0" aria-label="Tap to unroll invitation scroll">
+        <div class="mfs-scroll-rod"></div>
+        <div class="mfs-scroll-seal">✿</div>
+        <div class="mfs-scroll-paper">
+          <div class="mfs-scroll-tap-note">Tap seal to unroll invitation</div>
+          <p id="mfsLetterBody" class="mfs-letter-body"></p>
+          <div class="mfs-parents-grid">
+            <div class="mfs-parent-col">
+              <strong id="mfsBrideName">Tara</strong>
+              <span id="mfsBrideLast">Mehta</span>
+              <small id="mfsBrideParents"></small>
+            </div>
+            <div class="mfs-parents-amp">&amp;</div>
+            <div class="mfs-parent-col">
+              <strong id="mfsGroomName">Veer</strong>
+              <span id="mfsGroomLast">Rathore</span>
+              <small id="mfsGroomParents"></small>
+            </div>
+          </div>
+          <div id="mfsLetterSign" class="mfs-letter-sign"></div>
+        </div>
+        <div class="mfs-scroll-rod"></div>
+      </div>
+    </section>
+
+    <!-- 4. SAVE THE DATE: WATERCOLOR CALENDAR & COUNTDOWN -->
+    <section id="save-the-date" class="mfs-section mfs-calendar-sec">
+      <h2 class="mfs-heading mfs-reveal">Save <em>the date</em></h2>
+      <div id="mfsCalCard" class="mfs-cal-card mfs-reveal">
+        <div id="mfsCalBanner" class="mfs-cal-banner">
+          <span id="mfsCalBadge" class="mfs-cal-badge">Nov 22</span>
+        </div>
+        <div class="mfs-cal-body">
+          <h3 id="mfsCalMonth" class="mfs-cal-month">November 2030</h3>
+          <div id="mfsCalGrid" class="mfs-cal-grid"></div>
+          <div id="mfsCalDayLabel" class="mfs-cal-day-label">Friday 22 November</div>
+          <button id="mfsSaveDateIcs" type="button" class="mfs-btn-outline">📅 Add to calendar</button>
+        </div>
+      </div>
+      <div class="mfs-countdown mfs-reveal" aria-label="Wedding Countdown">
+        <div class="mfs-cd-box"><span id="cdDays" class="mfs-cd-num">00</span><span class="mfs-cd-lbl">Days</span></div>
+        <div class="mfs-cd-box"><span id="cdHours" class="mfs-cd-num">00</span><span class="mfs-cd-lbl">Hours</span></div>
+        <div class="mfs-cd-box"><span id="cdMins" class="mfs-cd-num">00</span><span class="mfs-cd-lbl">Mins</span></div>
+        <div class="mfs-cd-box"><span id="cdSecs" class="mfs-cd-num">00</span><span class="mfs-cd-lbl">Secs</span></div>
+      </div>
+    </section>
+
+    <!-- 5. THE CELEBRATIONS: 4 ROYAL PAVILION CURTAIN CARDS -->
+    <section id="celebrations" class="mfs-section mfs-celebrations-sec">
+      <h2 class="mfs-heading mfs-reveal">The <em>celebrations</em></h2>
+      <p class="mfs-sub mfs-reveal">Tap each royal pavilion curtain to reveal the ceremony</p>
+      <div id="mfsPavilionList" class="mfs-pavilion-list"></div>
+    </section>
+
+    <!-- 6. LITTLE MOMENTS: CIRCULAR GOLD MEDALLIONS -->
+    <section id="moments" class="mfs-section mfs-moments-sec">
+      <h2 class="mfs-heading mfs-reveal">Little <em>moments</em></h2>
+      <p class="mfs-sub mfs-reveal">Cherished glimpses along our journey</p>
+      <div id="mfsMomentsList" class="mfs-moments-list"></div>
+    </section>
+
+    <!-- 7. WHAT TO WEAR -->
+    <section id="dress-code" class="mfs-section mfs-wear-sec">
+      <h2 class="mfs-heading mfs-reveal">What to <em>wear</em></h2>
+      <div id="mfsWearGrid" class="mfs-wear-grid"></div>
+    </section>
+
+    <!-- 8. MEET US IN UDAIPUR (VENUE) -->
+    <section id="venue" class="mfs-section mfs-venue-sec">
+      <h2 class="mfs-heading mfs-reveal">Meet us in <em>Udaipur</em></h2>
+      <div class="mfs-venue-card mfs-reveal">
+        <img id="mfsVenueImg" class="mfs-venue-img" alt="The Oberoi Udaivilas Udaipur" loading="lazy">
+        <div class="mfs-venue-body">
+          <h3 id="mfsVenueName" class="mfs-venue-name"></h3>
+          <p id="mfsVenueAddr" class="mfs-venue-addr"></p>
+          <p id="mfsVenueNote" class="mfs-venue-note"></p>
+          <a id="mfsVenueMapBtn" class="mfs-btn-primary" href="#" target="_blank" rel="noopener">📍 Get directions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. YOUR REPLY: INTERACTIVE EMERALD ENVELOPE RSVP -->
+    <section id="rsvp" class="mfs-section mfs-rsvp-sec">
+      <h2 class="mfs-heading mfs-reveal">Your <em>reply</em></h2>
+      <p id="mfsRsvpDeadline" class="mfs-sub mfs-reveal"></p>
+      <div class="mfs-envelope-wrap mfs-reveal">
+        <div id="mfsEnvClosed" class="mfs-envelope-closed" role="button" tabindex="0">
+          <div class="mfs-env-seal">✿</div>
+          <h3>Open RSVP Postcard</h3>
+          <p>Tap to confirm your presence &amp; send blessings</p>
+        </div>
+        <form id="mfsRsvpForm" class="mfs-rsvp-form" novalidate>
+          <div class="mfs-postcard-top">
+            <span id="mfsPostcardDear" class="mfs-postcard-dear">Dear Tara &amp; Veer</span>
+            <div class="mfs-stamp" aria-hidden="true">🕊️</div>
+          </div>
+          <div class="mfs-field">
+            <label for="mfsGuestName">Your name</label>
+            <input id="mfsGuestName" class="mfs-input" type="text" placeholder="Enter your full name" required>
+          </div>
+          <div class="mfs-field">
+            <label>Will you join us?</label>
+            <div class="mfs-radio-row">
+              <button type="button" class="mfs-radio-chip is-selected" data-val="Yes, gladly">Yes, gladly</button>
+              <button type="button" class="mfs-radio-chip" data-val="No, with love">No, with love</button>
+            </div>
+          </div>
+          <div class="mfs-field">
+            <label>Guests (including you)</label>
+            <div class="mfs-stepper">
+              <button type="button" id="mfsGuestMinus" aria-label="Decrease guests">−</button>
+              <strong id="mfsGuestCount">1</strong>
+              <button type="button" id="mfsGuestPlus" aria-label="Increase guests">+</button>
+            </div>
+          </div>
+          <div class="mfs-field">
+            <label>Which celebrations?</label>
+            <div id="mfsEventChecks" class="mfs-events-checks"></div>
+          </div>
+          <div class="mfs-field">
+            <label for="mfsGuestWish">A wish for us (optional)</label>
+            <textarea id="mfsGuestWish" class="mfs-textarea" rows="2" placeholder="Write your blessings..."></textarea>
+          </div>
+          <button type="submit" class="mfs-btn-primary" style="width:100%;">Send RSVP via WhatsApp</button>
+          <div id="mfsRsvpFeedback" class="mfs-rsvp-feedback" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 10. FINALE & BLENDED ROYAL WEDDING STUDIO FOOTER -->
+    <section class="mfs-finale">
+      <div class="mfs-finale-sub">Save us a dance</div>
+      <div id="mfsFinaleNames" class="mfs-finale-names">Tara <span>&amp;</span> Veer</div>
+      <button id="mfsBackTop" class="mfs-back-top" type="button">Back to the beginning ↑</button>
+    </section>
+
+    <footer class="mfs-rws-footer">
+      <div class="mfs-rws-kicker">Crafted by</div>
+      <div id="mfsRwsBrand" class="mfs-rws-brand">Royal Wedding Studio</div>
+      <p id="mfsRwsTagline" class="mfs-rws-tagline"></p>
+      <div class="mfs-rws-actions">
+        <a id="mfsRwsWebsite" class="mfs-rws-btn" href="#" target="_blank" rel="noopener">Create Your Royal Invitation</a>
+        <a id="mfsRwsWa" class="mfs-rws-btn mfs-rws-btn--ghost" href="#" target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="../../assets/config/invitation-config.js"></script>
+  <script src="../../assets/scripts/rws-3d-bridge.js" defer></script>
+</body>
+</html>

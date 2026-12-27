@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avni &amp; Kabir — Royal Ruby Ribbon &amp; Udaipur Parrots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hybrid 3D Video + Ruby Ribbon Cover Opening -->
+  <div id="rr-opening" class="rr-opening" role="dialog" aria-label="Wedding Invitation Cover">
+    <div id="rr-opening-stage" class="rr-opening-stage">
+      <video id="rr-opening-video" class="rr-opening-video" playsinline muted preload="metadata"></video>
+      <div class="rr-cover-layer">
+        <div class="rr-cover-header">
+          <svg class="rr-cover-ganesha" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M24 8 C28 11 29 15 24 18 C19 15 20 11 24 8 Z"/>
+            <path d="M16 20 C12 22 11 28 15 31 C19 33 21 30 22 27"/>
+            <path d="M32 20 C36 22 37 28 33 31 C29 33 27 30 26 27"/>
+            <path d="M24 18 C24 26 26 30 30 31 C27 34 21 34 21 28"/>
+            <path d="M17 38 Q24 42 31 38"/>
+          </svg>
+          <p id="rr-cover-hindi" class="rr-cover-hindi">शुभ विवाह</p>
+          <h1 class="rr-cover-names">
+            <span id="rr-cover-bride">Avni</span><span class="rr-amp">&amp;</span><span id="rr-cover-groom" class="rr-script-name">Kabir</span>
+          </h1>
+          <p id="rr-cover-date" class="rr-cover-date">16 FEBRUARY 2031 • UDAIPUR</p>
+        </div>
+      </div>
+      <div class="rr-tap-hint">Tap Ribbon to Open</div>
+      <button id="rr-skip-btn" type="button" class="rr-skip-btn">Skip opening</button>
+    </div>
+  </div>
+
+  <main class="rr-shell">
+    <!-- Hero: Udaipur Lake Pichola Couple -->
+    <section id="sec-hero" class="rr-hero">
+      <canvas id="rr-petal-canvas" class="rr-petal-canvas" aria-hidden="true"></canvas>
+      <div class="rr-hero-content">
+        <svg class="rr-hero-ganesha" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M24 8 C28 11 29 15 24 18 C19 15 20 11 24 8 Z"/>
+          <path d="M16 20 C12 22 11 28 15 31 C19 33 21 30 22 27"/>
+          <path d="M32 20 C36 22 37 28 33 31 C29 33 27 30 26 27"/>
+          <path d="M24 18 C24 26 26 30 30 31 C27 34 21 34 21 28"/>
+          <path d="M17 38 Q24 42 31 38"/>
+        </svg>
+        <p id="rr-hero-blessing" class="rr-blessing">॥ श्री गणेशाय नमः ॥</p>
+        <p id="rr-hero-sub" class="rr-hero-sub">With our families' blessings</p>
+        <h2 class="rr-hero-names">
+          <span id="rr-hero-bride">Avni</span><span class="rr-amp">&amp;</span><span id="rr-hero-groom" class="rr-script-name">Kabir</span>
+        </h2>
+        <p id="rr-hero-date" class="rr-hero-date">16 FEBRUARY 2031 • UDAIPUR</p>
+      </div>
+      <span class="rr-scroll-cue">Scroll ↓</span>
+    </section>
+
+    <!-- From Our Families: Interactive Parrot Double Doors -->
+    <section id="sec-families" class="rr-section rr-section-ivory">
+      <h2 class="rr-section-title">From our <span class="rr-accent-script">families</span></h2>
+      <div id="rr-doors-stage" class="rr-doors-stage" role="button" tabindex="0" aria-label="Open family invitation doors">
+        <div class="rr-door-leaf rr-door-left"></div>
+        <div class="rr-door-leaf rr-door-right"></div>
+        <div class="rr-family-letter">
+          <p id="rr-letter-greeting" class="rr-letter-greeting"></p>
+          <p id="rr-letter-body" class="rr-letter-body"></p>
+          <div class="rr-letter-parents-grid">
+            <div>
+              <div id="rr-fl-bride-first" class="rr-parent-first"></div>
+              <div id="rr-fl-bride-last" class="rr-parent-last"></div>
+              <div id="rr-fl-bride-of" class="rr-parent-of"></div>
+              <div id="rr-fl-bride-parents" class="rr-parent-names"></div>
+            </div>
+            <div class="rr-letter-amp">&amp;</div>
+            <div>
+              <div id="rr-fl-groom-first" class="rr-parent-first"></div>
+              <div id="rr-fl-groom-last" class="rr-parent-last"></div>
+              <div id="rr-fl-groom-of" class="rr-parent-of"></div>
+              <div id="rr-fl-groom-parents" class="rr-parent-names"></div>
+            </div>
+          </div>
+          <p id="rr-letter-sign" class="rr-letter-sign"></p>
+          <p id="rr-letter-sign-script" class="rr-letter-sign-script"></p>
+        </div>
+        <span class="rr-door-pill">Tap doors to open</span>
+      </div>
+    </section>
+
+    <!-- Save the Date: Scroll Calendar -->
+    <section id="sec-date" class="rr-section rr-section-ivory" style="padding-top: 12px;">
+      <h2 class="rr-section-title">Save the <span class="rr-accent-script">date</span></h2>
+      <div id="rr-wax-seal" class="rr-wax-seal">A &amp; K</div>
+      <div id="rr-scroll-cal" class="rr-scroll-cal">
+        <div class="rr-scroll-roller rr-scroll-roller-top"></div>
+        <h3 id="rr-cal-month" class="rr-cal-month">February <span>2031</span></h3>
+        <div id="rr-cal-grid" class="rr-cal-grid"></div>
+        <div class="rr-scroll-roller rr-scroll-roller-bottom"></div>
+      </div>
+      <div class="rr-add-cal-wrap">
+        <button id="rr-main-ics" type="button" class="rr-link-btn">Add to calendar</button>
+      </div>
+    </section>
+
+    <!-- The Celebrations: 4 Pleated Silk Curtain Cards -->
+    <section id="sec-celebrations" class="rr-celebrations">
+      <div class="rr-tassel-border" aria-hidden="true"></div>
+      <h2 class="rr-section-title">The <span class="rr-accent-script">celebrations</span></h2>
+      <div id="rr-event-stack" class="rr-event-stack"></div>
+    </section>
+
+    <!-- Our Keepsakes -->
+    <section id="sec-keepsakes" class="rr-section rr-section-blush">
+      <h2 class="rr-section-title">Our <span class="rr-accent-script">keepsakes</span></h2>
+      <div id="rr-keepsake-list" class="rr-keepsake-list"></div>
+    </section>
+
+    <!-- Wedding Colours: Interactive Fabric Fan -->
+    <section id="sec-colours" class="rr-section rr-section-blush" style="padding-top: 10px;">
+      <h2 class="rr-section-title">Wedding <span class="rr-accent-script">colours</span></h2>
+      <div id="rr-fan-stage" class="rr-fan-stage" role="button" tabindex="0" aria-label="Toggle wedding colour fan"></div>
+      <div class="rr-colours-cols">
+        <div>
+          <h3 id="rr-sunshine-title" class="rr-col-heading"></h3>
+          <p id="rr-sunshine-text" class="rr-col-text"></p>
+        </div>
+        <div>
+          <h3 id="rr-sunset-title" class="rr-col-heading"></h3>
+          <p id="rr-sunset-text" class="rr-col-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Us in Udaipur -->
+    <section id="sec-venue" class="rr-section rr-section-ivory">
+      <h2 class="rr-section-title">Meet us in <span class="rr-accent-script">Udaipur</span></h2>
+      <div class="rr-venue-arch">
+        <img src="assets/venue-leela-udaipur.webp" alt="The Leela Palace Udaipur" loading="lazy" />
+      </div>
+      <div class="rr-venue-details">
+        <h3 id="rr-venue-name" class="rr-venue-name"></h3>
+        <p id="rr-venue-addr" class="rr-venue-addr"></p>
+        <p id="rr-venue-note" class="rr-venue-note"></p>
+        <a id="rr-dir-btn" class="rr-dir-btn" href="#" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </section>
+
+    <!-- Your Reply (RSVP) -->
+    <section id="sec-rsvp" class="rr-section rr-section-ivory" style="padding-top: 16px;">
+      <h2 class="rr-section-title">Your <span class="rr-accent-script">reply</span></h2>
+      <p id="rr-rsvp-deadline" class="rr-rsvp-deadline"></p>
+      <form id="rr-rsvp-form" class="rr-rsvp-card">
+        <label class="rr-field-label" for="rr-guest-name">Your name</label>
+        <input id="rr-guest-name" class="rr-input" type="text" placeholder="Enter your full name" required />
+
+        <label class="rr-field-label">Will you be there?</label>
+        <div class="rr-toggle-row">
+          <button type="button" class="rr-toggle-btn is-active" data-val="Count me in">✓ Count me in</button>
+          <button type="button" class="rr-toggle-btn" data-val="I can't make it">○ I can't make it</button>
+        </div>
+
+        <div class="rr-stepper-row">
+          <span class="rr-field-label" style="margin:0;">Guests (including you)</span>
+          <div class="rr-stepper">
+            <button id="rr-guest-minus" type="button" aria-label="Decrease guests">−</button>
+            <strong id="rr-guest-count">1</strong>
+            <button id="rr-guest-plus" type="button" aria-label="Increase guests">+</button>
+          </div>
+        </div>
+
+        <label class="rr-field-label">I'll join you for</label>
+        <div id="rr-rsvp-events" class="rr-check-grid"></div>
+
+        <label class="rr-field-label" for="rr-guest-blessing">A little blessing (optional)</label>
+        <textarea id="rr-guest-blessing" class="rr-input" rows="2" placeholder="Write a warm note for the couple..."></textarea>
+
+        <button type="submit" class="rr-submit-btn">Send reply</button>
+        <div id="rr-rsvp-toast" class="rr-rsvp-toast" role="status"></div>
+      </form>
+    </section>
+
+    <!-- Blended Crimson Royal Wedding Studio Promotional Footer -->
+    <footer class="rr-promo-footer">
+      <div class="rr-tassel-border" aria-hidden="true"></div>
+      <span class="rr-promo-badge">Royal Digital Invitations</span>
+      <h3 id="rr-promo-title" class="rr-promo-title">Royal Wedding Studio</h3>
+      <p id="rr-promo-sub" class="rr-promo-sub"></p>
+      <a id="rr-promo-cta" class="rr-promo-cta" href="https://wedding-studio-portal.web.app/invitation/" target="_blank" rel="noopener">
+        Create Your Own Royal Invitation
+      </a>
+    </footer>
+  </main>
+
+  <!-- Floating Music & Quick Nav Controls -->
+  <button id="rr-fab-music" class="rr-fab rr-fab-music" type="button" aria-label="Toggle wedding music">♫</button>
+  <button id="rr-fab-menu" class="rr-fab rr-fab-menu" type="button" aria-label="Open quick navigation">≡</button>
+  <nav id="rr-nav-drawer" class="rr-nav-drawer" aria-label="Section navigation">
+    <a href="#sec-hero">Welcome</a>
+    <a href="#sec-families">From our families</a>
+    <a href="#sec-date">Save the date</a>
+    <a href="#sec-celebrations">The celebrations</a>
+    <a href="#sec-keepsakes">Our keepsakes</a>
+    <a href="#sec-colours">Wedding colours</a>
+    <a href="#sec-venue">Venue</a>
+    <a href="#sec-rsvp">Your reply</a>
+  </nav>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="../../assets/config/invitation-config.js"></script>
+  <script src="../../assets/scripts/rws-3d-bridge.js" defer></script>
+</body>
+</html>

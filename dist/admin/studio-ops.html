@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="royal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Wedding Studio V2 — Studio Business OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root, :root[data-palette="royal"] {
+    --ivory: #FDFFF3; --sandstone: #EBE1D3; --wine: #521B2B; --ink: #302522; --metal: #C5A46D;
+  }
+  :root[data-palette="botanical"] {
+    --ivory: #FDFFF3; --sandstone: #C8CEBA; --wine: #394536; --ink: #292D27; --metal: #B69A68;
+  }
+  :root[data-palette="heritage"] {
+    --ivory: #FDFFF3; --sandstone: #E9DED0; --wine: #896B59; --ink: #352723; --metal: #BA9B72;
+  }
+  :root[data-palette="blush"] {
+    --ivory: #FDFFF3; --sandstone: #F3E5DF; --wine: #652C3C; --ink: #392A28; --metal: #C99C9A;
+  }
+  :root[data-palette="palace"] {
+    --ivory: #FDFFF3; --sandstone: #E6E5DF; --wine: #172738; --ink: #202327; --metal: #C4A263;
+  }
+
+  :root {
+    --line: color-mix(in srgb, var(--wine) 18%, transparent);
+    --line-strong: color-mix(in srgb, var(--wine) 34%, transparent);
+    --tint: color-mix(in srgb, var(--sandstone) 44%, var(--ivory));
+    --muted: color-mix(in srgb, var(--ink) 66%, transparent);
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ok: #2B6B46;
+    --warn: #9A6118;
+    --danger: #9B2C2C;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.45s ease, color 0.35s ease;
+  }
+
+  /* Top Studio Header */
+  .ops-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px clamp(16px, 3.5vw, 44px);
+    background: color-mix(in srgb, var(--ivory) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .ops-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ops-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--wine);
+    color: var(--ivory);
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+  .ops-brand-title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--wine);
+    letter-spacing: 0.01em;
+  }
+  .ops-brand-sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .ops-theme-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ops-theme-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .ops-theme-pill[aria-pressed="true"] {
+    background: var(--wine);
+    color: var(--ivory);
+    border-color: var(--wine);
+  }
+  .ops-theme-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.14);
+  }
+
+  /* Main Container */
+  .ops-shell {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: clamp(22px, 3.5vw, 40px) clamp(16px, 3.5vw, 44px) 72px;
+  }
+
+  .ops-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ops-kicker {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--wine);
+  }
+  .ops-h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .ops-h1 em {
+    font-style: italic;
+    color: var(--wine);
+  }
+  .ops-hero-note {
+    max-width: 420px;
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* KPI Strip */
+  .ops-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0 28px;
+  }
+  .ops-kpi {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+  }
+  .ops-kpi-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ops-kpi-val {
+    margin-top: 8px;
+    font-family: var(--serif);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--wine);
+  }
+  .ops-kpi-sub {
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  /* Module Tabs */
+  .ops-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ops-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .ops-tab:hover { border-color: var(--wine); background: var(--tint); }
+  .ops-tab[aria-selected="true"] {
+    background: var(--wine);
+    color: var(--ivory);
+    border-color: var(--wine);
+  }
+  .ops-tab-badge {
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+
+  .ops-panel[hidden] { display: none; }
+
+  /* Cards & Layout */
+  .ops-grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .ops-card {
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+  .ops-card-tinted {
+    background: var(--tint);
+  }
+  .ops-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .ops-card-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--wine);
+  }
+
+  /* Buttons & Inputs */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn:hover { border-color: var(--wine); background: var(--tint); }
+  .btn-primary {
+    background: var(--wine);
+    color: var(--ivory);
+    border-color: var(--wine);
+  }
+  .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+  .btn-sm { padding: 6px 12px; font-size: 0.74rem; }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .field label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.84rem;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--wine);
+  }
+
+  /* Tables & Rows */
+  .proj-item {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: var(--ivory);
+  }
+  .proj-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .proj-name {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .proj-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .ms-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ms-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 12px;
+    background: var(--tint);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ms-box.is-paid {
+    background: color-mix(in srgb, var(--ok) 9%, var(--ivory));
+    border-color: color-mix(in srgb, var(--ok) 32%, transparent);
+  }
+  .ms-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .ms-amt {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .status-paid { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+  .status-pending { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+  .status-conflict { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
+
+  /* Crew Rows */
+  .crew-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--ivory);
+    margin-bottom: 10px;
+  }
+  .crew-row.has-conflict {
+    border-color: color-mix(in srgb, var(--danger) 50%, transparent);
+    background: color-mix(in srgb, var(--danger) 6%, var(--ivory));
+  }
+
+  /* Workflow Checklist */
+  .wf-bar-wrap {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--tint);
+    overflow: hidden;
+    margin: 10px 0 14px;
+  }
+  .wf-bar {
+    height: 100%;
+    background: var(--wine);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .wf-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .wf-step {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--tint);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .wf-step input { accent-color: var(--wine); width: 16px; height: 16px; cursor: pointer; }
+  .wf-step.done {
+    background: color-mix(in srgb, var(--ok) 8%, var(--ivory));
+    border-color: color-mix(in srgb, var(--ok) 28%, transparent);
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  /* Referral Cards */
+  .ref-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--ivory);
+    margin-bottom: 10px;
+  }
+  .ref-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--tint);
+    color: var(--wine);
+    border: 1px dashed var(--line-strong);
+  }
+
+  /* Printable Invoice Modal */
+  .inv-modal-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(24, 18, 16, 0.56);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    padding: 18px;
+  }
+  .inv-modal-scrim[hidden] { display: none; }
+  .inv-sheet {
+    width: min(720px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    color: #261E1C;
+    border-radius: 16px;
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.3);
+  }
+  .inv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--wine);
+  }
+  .inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.86rem;
+  }
+  .inv-table th, .inv-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #E8E1D9;
+  }
+  .inv-table th:last-child, .inv-table td:last-child { text-align: right; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 120;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ivory);
+    font-size: 0.82rem;
+    font-weight: 600;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .ops-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ops-grid-2 { grid-template-columns: 1fr; }
+    .ms-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .ops-kpis { grid-template-columns: 1fr; }
+    .field-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .ops-topbar, .ops-shell, .inv-actions, .toast { display: none !important; }
+    .inv-modal-scrim { position: static; background: none; padding: 0; }
+    .inv-sheet { box-shadow: none; max-height: none; width: 100%; padding: 0; }
+  }
+</style>
+<script>
+try {
+  const saved = localStorage.getItem('royal-flow.palette.v2');
+  if (saved && ['royal','botanical','heritage','blush','palace'].includes(saved)) {
+    document.documentElement.dataset.palette = saved;
+  }
+} catch {}
+</script>
+</head>
+<body>
+  <header class="ops-topbar">
+    <div class="ops-brand">
+      <div class="ops-mark">R</div>
+      <div>
+        <div class="ops-brand-title">Royal Wedding Studio</div>
+        <div class="ops-brand-sub">Phase 4 · Lean Studio Business OS (Preview)</div>
+      </div>
+    </div>
+    <div class="ops-theme-bar" role="group" aria-label="Royal Flow V2 Theme Switcher">
+      <button class="ops-theme-pill" type="button" data-pal="royal" aria-pressed="true"><span class="ops-theme-dot" style="background:#521B2B"></span>Royal</button>
+      <button class="ops-theme-pill" type="button" data-pal="botanical" aria-pressed="false"><span class="ops-theme-dot" style="background:#394536"></span>Botanical</button>
+      <button class="ops-theme-pill" type="button" data-pal="heritage" aria-pressed="false"><span class="ops-theme-dot" style="background:#896B59"></span>Old Money</button>
+      <button class="ops-theme-pill" type="button" data-pal="blush" aria-pressed="false"><span class="ops-theme-dot" style="background:#652C3C"></span>Blush</button>
+      <button class="ops-theme-pill" type="button" data-pal="palace" aria-pressed="false"><span class="ops-theme-dot" style="background:#172738"></span>Palace</button>
+      <button class="btn btn-sm" type="button" id="ops-reset-btn">Reset Sample Data</button>
+    </div>
+  </header>
+
+  <main class="ops-shell">
+    <section class="ops-hero">
+      <div>
+        <p class="ops-kicker">Studio Operations Workspace</p>
+        <h1 class="ops-h1">Run every wedding with <em>quiet precision.</em></h1>
+      </div>
+      <p class="ops-hero-note">
+        Payment milestones &amp; printable invoices, conflict-checked crew call sheets, post-production delivery checklists, and partner referral tracking — all natively bound to Royal Flow V2.
+      </p>
+    </section>
+
+    <section class="ops-kpis" aria-label="Operations summary">
+      <div class="ops-kpi">
+        <div class="ops-kpi-label">Collected Revenue</div>
+        <div class="ops-kpi-val" id="kpi-collected">₹0</div>
+        <div class="ops-kpi-sub" id="kpi-pending">₹0 pending balance</div>
+      </div>
+      <div class="ops-kpi">
+        <div class="ops-kpi-label">Crew Assignments</div>
+        <div class="ops-kpi-val" id="kpi-crew">0</div>
+        <div class="ops-kpi-sub" id="kpi-conflicts">0 double-booking conflicts</div>
+      </div>
+      <div class="ops-kpi">
+        <div class="ops-kpi-label">Delivery Pipeline</div>
+        <div class="ops-kpi-val" id="kpi-pipeline">0%</div>
+        <div class="ops-kpi-sub" id="kpi-projects">0 active weddings</div>
+      </div>
+      <div class="ops-kpi">
+        <div class="ops-kpi-label">Partner Referrals</div>
+        <div class="ops-kpi-val" id="kpi-referrals">0</div>
+        <div class="ops-kpi-sub" id="kpi-ref-uses">0 attributed inquiries</div>
+      </div>
+    </section>
+
+    <nav class="ops-tabs" role="tablist" aria-label="Phase 4 modules">
+      <button class="ops-tab" role="tab" aria-selected="true" data-tab="payments">1. Payments &amp; Invoices <span class="ops-tab-badge" id="badge-payments">0</span></button>
+      <button class="ops-tab" role="tab" aria-selected="false" data-tab="crew">2. Crew Schedule <span class="ops-tab-badge" id="badge-crew">0</span></button>
+      <button class="ops-tab" role="tab" aria-selected="false" data-tab="workflow">3. Delivery Checklists <span class="ops-tab-badge" id="badge-workflow">0</span></button>
+      <button class="ops-tab" role="tab" aria-selected="false" data-tab="referrals">4. Partner Referrals <span class="ops-tab-badge" id="badge-referrals">0</span></button>
+    </nav>
+
+    <!-- MODULE 1: PAYMENTS & INVOICES -->
+    <section class="ops-panel" id="panel-payments" role="tabpanel">
+      <div class="ops-grid-2">
+        <div>
+          <div class="ops-card-head">
+            <h2 class="ops-card-title">Payment Milestones &amp; Invoices</h2>
+          </div>
+          <div id="payments-list"></div>
+        </div>
+        <aside class="ops-card ops-card-tinted">
+          <h3 class="ops-card-title" style="margin-bottom:14px">Add Wedding Invoice</h3>
+          <form id="add-invoice-form">
+            <div class="field">
+              <label for="inv-couple">Couple / Client Name</label>
+              <input id="inv-couple" required placeholder="e.g. Aarav &amp; Meera">
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="inv-date">Wedding Date</label>
+                <input id="inv-date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="inv-pkg">Core Package</label>
+                <select id="inv-pkg">
+                  <option value="Classic Wedding|15000">Classic — ₹15,000</option>
+                  <option value="Signature Wedding|17000" selected>Signature — ₹17,000</option>
+                  <option value="Premium Wedding|19000">Premium — ₹19,000</option>
+                  <option value="Royal Wedding|23000">Royal — ₹23,000</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="inv-addons">Add-ons Total (₹)</label>
+                <input id="inv-addons" type="number" min="0" step="500" value="0">
+              </div>
+              <div class="field">
+                <label for="inv-city">Venue / City</label>
+                <input id="inv-city" placeholder="e.g. Udaipur">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Create 3-Milestone Schedule</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MODULE 2: CREW SCHEDULE -->
+    <section class="ops-panel" id="panel-crew" role="tabpanel" hidden>
+      <div class="ops-grid-2">
+        <div>
+          <div class="ops-card-head">
+            <h2 class="ops-card-title">Crew Assignment Schedule</h2>
+            <button type="button" class="btn btn-sm" id="copy-callsheet-btn">Copy WhatsApp Call Sheet</button>
+          </div>
+          <div id="crew-list"></div>
+        </div>
+        <aside class="ops-card ops-card-tinted">
+          <h3 class="ops-card-title" style="margin-bottom:14px">Assign Crew Member</h3>
+          <form id="add-crew-form">
+            <div class="field">
+              <label for="cr-member">Crew Member</label>
+              <select id="cr-member">
+                <option value="Raghav Sharma (Lead Photo)">Raghav Sharma — Lead Photographer</option>
+                <option value="Devika Rathore (Candid)">Devika Rathore — Candid Specialist</option>
+                <option value="Kabir Verma (Cinema)">Kabir Verma — Lead Cinematographer</option>
+                <option value="Arjun Meena (Drone)">Arjun Meena — Drone Pilot</option>
+                <option value="Nikhil Joshi (Assistant)">Nikhil Joshi — Lighting &amp; Assistant</option>
+              </select>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="cr-date">Event Date</label>
+                <input id="cr-date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="cr-time">Call Time</label>
+                <input id="cr-time" type="time" value="09:00" required>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="cr-event">Ceremony</label>
+                <select id="cr-event">
+                  <option>Haldi</option>
+                  <option>Mehendi</option>
+                  <option>Sangeet</option>
+                  <option>Wedding Day</option>
+                  <option>Reception</option>
+                  <option>Pre-Wedding</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cr-couple">Couple / Project</label>
+                <input id="cr-couple" required placeholder="e.g. Aarav &amp; Meera">
+              </div>
+            </div>
+            <div class="field">
+              <label for="cr-venue">Venue / Gear Notes</label>
+              <input id="cr-venue" placeholder="e.g. Taj Fateh Prakash · Dual Sony FX3 + 70-200mm">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Assign &amp; Check Conflicts</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MODULE 3: DELIVERY CHECKLISTS -->
+    <section class="ops-panel" id="panel-workflow" role="tabpanel" hidden>
+      <div class="ops-card-head">
+        <h2 class="ops-card-title">Post-Production Delivery Checklists</h2>
+      </div>
+      <div id="workflow-list"></div>
+    </section>
+
+    <!-- MODULE 4: PARTNER REFERRALS -->
+    <section class="ops-panel" id="panel-referrals" role="tabpanel" hidden>
+      <div class="ops-grid-2">
+        <div>
+          <div class="ops-card-head">
+            <h2 class="ops-card-title">Partner Referral Codes</h2>
+          </div>
+          <div id="referrals-list"></div>
+
+          <div class="ops-card ops-card-tinted" style="margin-top:18px">
+            <h3 class="ops-card-title" style="font-size:1.35rem;margin-bottom:8px">Live Booking Form Code Tester</h3>
+            <p style="margin:0 0 12px;font-size:0.8rem;color:var(--muted)">Test how couples validate a partner referral code inside the main booking form &amp; quote builder:</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="ref-test-input" placeholder="Enter code e.g. JAIPUR-PLANNER" style="flex:1;min-width:180px;padding:10px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--ivory);color:var(--ink);font-size:0.84rem">
+              <button type="button" class="btn btn-primary" id="ref-test-btn">Apply Code</button>
+            </div>
+            <p id="ref-test-result" style="margin:10px 0 0;font-size:0.82rem;font-weight:600;color:var(--wine)"></p>
+          </div>
+        </div>
+        <aside class="ops-card ops-card-tinted">
+          <h3 class="ops-card-title" style="margin-bottom:14px">Create Partner Code</h3>
+          <form id="add-ref-form">
+            <div class="field">
+              <label for="rf-partner">Partner Name &amp; Role</label>
+              <input id="rf-partner" required placeholder="e.g. Udaipur Heritage Venues">
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="rf-code">Referral Code</label>
+                <input id="rf-code" required placeholder="e.g. HERITAGE26" style="text-transform:uppercase">
+              </div>
+              <div class="field">
+                <label for="rf-credit">Privilege / Credit</label>
+                <input id="rf-credit" required placeholder="e.g. ₹2,000 Studio Credit">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Activate Partner Code</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Printable Editorial Invoice Modal -->
+  <div class="inv-modal-scrim" id="inv-modal" hidden>
+    <div class="inv-sheet" id="inv-sheet-content"></div>
+  </div>
+
+  <div class="toast" id="ops-toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'rws.phase4.ops.preview.v1';
+  const STEPS = [
+    'Dual-Drive RAW Backup',
+    '48h Sneak-Peek Teaser',
+    'Client Gallery Upload',
+    'Couple Selection Locked',
+    'Album Layout & Print Proof',
+    'Wedding Film Final Master',
+    'Final Keepsake Handover'
+  ];
+
+  const SAMPLE_STATE = {
+    projects: [
+      {
+        id: 'INV-2026-104',
+        couple: 'Aarav & Meera',
+        date: '2026-12-28',
+        city: 'Udaipur',
+        pkg: 'Royal Wedding',
+        total: 35000,
+        milestones: [
+          { label: 'Booking Retainer (30%)', amount: 10500, paid: true, method: 'UPI' },
+          { label: 'Pre-Shoot / Wedding Day (40%)', amount: 14000, paid: true, method: 'Bank Transfer' },
+          { label: 'Final Album & Film Delivery (30%)', amount: 10500, paid: false, method: 'Pending' }
+        ],
+        steps: [true, true, true, true, false, false, false]
+      },
+      {
+        id: 'INV-2027-105',
+        couple: 'Rohan & Ananya',
+        date: '2027-01-14',
+        city: 'Jaipur',
+        pkg: 'Premium Wedding',
+        total: 19000,
+        milestones: [
+          { label: 'Booking Retainer (30%)', amount: 5700, paid: true, method: 'UPI' },
+          { label: 'Pre-Shoot / Wedding Day (40%)', amount: 7600, paid: false, method: 'Pending' },
+          { label: 'Final Album & Film Delivery (30%)', amount: 5700, paid: false, method: 'Pending' }
+        ],
+        steps: [true, false, false, false, false, false, false]
+      }
+    ],
+    crew: [
+      { id: 'c1', member: 'Raghav Sharma (Lead Photo)', date: '2026-12-28', time: '09:30', event: 'Haldi', couple: 'Aarav & Meera', venue: 'Fateh Garh Courtyard · Sony A1 + 50mm f/1.2' },
+      { id: 'c2', member: 'Kabir Verma (Cinema)', date: '2026-12-28', time: '16:00', event: 'Sangeet', couple: 'Aarav & Meera', venue: 'Darbar Hall · Dual FX3 + Gimbal' },
+      { id: 'c3', member: 'Raghav Sharma (Lead Photo)', date: '2026-12-28', time: '18:00', event: 'Reception', couple: 'Vikram & Diya', venue: 'City Palace Lawn (Conflict Demo)' }
+    ],
+    referrals: [
+      { id: 'r1', partner: 'Jaipur Royal Planners', code: 'JAIPUR-PLANNER', credit: 'Complimentary Pre-Wedding Reel', uses: 3, active: true },
+      { id: 'r2', partner: 'Naina Bridal Makeup Studio', code: 'NAINA-GLOW', credit: '₹2,000 Album Upgrade Credit', uses: 2, active: true },
+      { id: 'r3', partner: 'Past Couple Circle', code: 'ROYAL-FAMILY', credit: 'Priority 48h Teaser Delivery', uses: 5, active: true }
+    ]
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return JSON.parse(JSON.stringify(SAMPLE_STATE));
+  }
+  let state = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+  let toastTimer = 0;
+  function showToast(msg) {
+    const el = document.getElementById('ops-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // Theme Switcher
+  document.querySelectorAll('[data-pal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.documentElement.dataset.palette = btn.dataset.pal;
+      document.querySelectorAll('[data-pal]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll('.ops-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll('.ops-tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      document.querySelectorAll('.ops-panel').forEach(p => p.hidden = p.id !== 'panel-' + target);
+    });
+  });
+
+  function detectConflicts() {
+    const map = {};
+    state.crew.forEach(c => {
+      const key = c.member + '|' + c.date;
+      map[key] = (map[key] || 0) + 1;
+    });
+    return map;
+  }
+
+  function renderKPIs() {
+    let collected = 0, pending = 0, totalSteps = 0, doneSteps = 0;
+    state.projects.forEach(p => {
+      p.milestones.forEach(m => { if (m.paid) collected += m.amount; else pending += m.amount; });
+      totalSteps += p.steps.length;
+      doneSteps += p.steps.filter(Boolean).length;
+    });
+    const conflictsMap = detectConflicts();
+    const conflictCount = Object.values(conflictsMap).filter(v => v > 1).length;
+    const totalRefUses = state.referrals.reduce((s, r) => s + (r.uses || 0), 0);
+
+    document.getElementById('kpi-collected').textContent = inr(collected);
+    document.getElementById('kpi-pending').textContent = inr(pending) + ' pending balance';
+    document.getElementById('kpi-crew').textContent = String(state.crew.length);
+    document.getElementById('kpi-conflicts').textContent = conflictCount + (conflictCount === 1 ? ' double-booking conflict' : ' double-booking conflicts');
+    document.getElementById('kpi-pipeline').textContent = (totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0) + '%';
+    document.getElementById('kpi-projects').textContent = state.projects.length + ' active weddings';
+    document.getElementById('kpi-referrals').textContent = String(state.referrals.filter(r => r.active).length);
+    document.getElementById('kpi-ref-uses').textContent = totalRefUses + ' attributed inquiries';
+
+    document.getElementById('badge-payments').textContent = String(state.projects.length);
+    document.getElementById('badge-crew').textContent = String(state.crew.length);
+    document.getElementById('badge-workflow').textContent = String(state.projects.length);
+    document.getElementById('badge-referrals').textContent = String(state.referrals.length);
+  }
+
+  function renderPayments() {
+    const root = document.getElementById('payments-list');
+    root.innerHTML = '';
+    state.projects.forEach((p, pi) => {
+      const paidAmt = p.milestones.filter(m => m.paid).reduce((s, m) => s + m.amount, 0);
+      const card = document.createElement('article');
+      card.className = 'proj-item';
+      card.innerHTML = `
+        <div class="proj-head">
+          <div>
+            <div class="proj-name">${esc(p.couple)}</div>
+            <div class="proj-meta">${esc(p.id)} · ${esc(p.pkg)} · ${esc(p.city || 'Rajasthan')} · ${esc(p.date)} · Total ${inr(p.total)} (${inr(paidAmt)} received)</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-print-inv="${pi}">Print / PDF Invoice</button>
+        </div>
+        <div class="ms-list">
+          ${p.milestones.map((m, mi) => `
+            <div class="ms-box ${m.paid ? 'is-paid' : ''}">
+              <div class="ms-top">
+                <span>${esc(m.label)}</span>
+                <span class="status-pill ${m.paid ? 'status-paid' : 'status-pending'}">${m.paid ? 'Paid' : 'Pending'}</span>
+              </div>
+              <div class="ms-amt">${inr(m.amount)}</div>
+              <button type="button" class="btn btn-sm" data-toggle-ms="${pi}:${mi}">${m.paid ? 'Mark Pending' : 'Mark Paid (UPI)'}</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      root.appendChild(card);
+    });
+
+    root.querySelectorAll('[data-toggle-ms]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [pi, mi] = btn.dataset.toggleMs.split(':').map(Number);
+        const ms = state.projects[pi].milestones[mi];
+        ms.paid = !ms.paid;
+        ms.method = ms.paid ? 'UPI / Bank' : 'Pending';
+        saveState();
+        renderAll();
+        showToast(ms.paid ? 'Milestone marked Paid.' : 'Milestone marked Pending.');
+      });
+    });
+
+    root.querySelectorAll('[data-print-inv]').forEach(btn => {
+      btn.addEventListener('click', () => openInvoiceModal(state.projects[Number(btn.dataset.printInv)]));
+    });
+  }
+
+  function openInvoiceModal(p) {
+    const paid = p.milestones.filter(m => m.paid).reduce((s, m) => s + m.amount, 0);
+    const bal = p.total - paid;
+    const modal = document.getElementById('inv-modal');
+    const sheet = document.getElementById('inv-sheet-content');
+    sheet.innerHTML = `
+      <div class="inv-head">
+        <div>
+          <div style="font-family:var(--serif);font-size:2rem;color:var(--wine);line-height:1">Royal Wedding Studio</div>
+          <div style="font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:#6E625D;margin-top:4px">Luxury Wedding Photography &amp; Cinematography</div>
+        </div>
+        <div style="text-align:right;font-size:0.82rem">
+          <div><strong>Invoice #${esc(p.id)}</strong></div>
+          <div>Event Date: ${esc(p.date)}</div>
+          <div>Venue: ${esc(p.city || 'Rajasthan, India')}</div>
+        </div>
+      </div>
+      <div style="margin-top:18px;font-size:0.88rem">
+        <strong>Billed To:</strong> ${esc(p.couple)} · <em>${esc(p.pkg)}</em>
+      </div>
+      <table class="inv-table">
+        <thead><tr><th>Payment Milestone</th><th>Status</th><th>Amount</th></tr></thead>
+        <tbody>
+          ${p.milestones.map(m => `<tr><td>${esc(m.label)}</td><td>${m.paid ? 'Paid (' + esc(m.method) + ')' : 'Due'}</td><td>${inr(m.amount)}</td></tr>`).join('')}
+          <tr><td colspan="2"><strong>Total Package Investment</strong></td><td><strong>${inr(p.total)}</strong></td></tr>
+          <tr><td colspan="2">Amount Received</td><td>${inr(paid)}</td></tr>
+          <tr><td colspan="2"><strong>Balance Due</strong></td><td><strong>${inr(bal)}</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.76rem;color:#6E625D;line-height:1.5">Thank you for trusting Royal Wedding Studio with your celebration. Use your browser's Print dialog ("Save as PDF") to export this letterhead invoice.</p>
+      <div class="inv-actions" style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+        <button type="button" class="btn" id="inv-close-btn">Close</button>
+        <button type="button" class="btn btn-primary" id="inv-print-btn">Print / Save PDF</button>
+      </div>
+    `;
+    modal.hidden = false;
+    document.getElementById('inv-close-btn').onclick = () => { modal.hidden = true; };
+    document.getElementById('inv-print-btn').onclick = () => window.print();
+    modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
+  }
+
+  function renderCrew() {
+    const root = document.getElementById('crew-list');
+    const conflicts = detectConflicts();
+    root.innerHTML = '';
+    state.crew.forEach((c, idx) => {
+      const isConflict = (conflicts[c.member + '|' + c.date] || 0) > 1;
+      const row = document.createElement('div');
+      row.className = 'crew-row' + (isConflict ? ' has-conflict' : '');
+      row.innerHTML = `
+        <div>
+          <div style="font-weight:700;font-size:0.9rem">${esc(c.member)} ${isConflict ? '<span class="status-pill status-conflict">Same-Day Conflict</span>' : ''}</div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-top:3px">${esc(c.date)} · ${esc(c.time)} · <strong>${esc(c.event)}</strong> (${esc(c.couple)})</div>
+          <div style="font-size:0.76rem;color:var(--muted);margin-top:2px">${esc(c.venue)}</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-del-crew="${idx}">Remove</button>
+      `;
+      root.appendChild(row);
+    });
+    root.querySelectorAll('[data-del-crew]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.crew.splice(Number(btn.dataset.delCrew), 1);
+        saveState();
+        renderAll();
+        showToast('Crew assignment removed.');
+      });
+    });
+  }
+
+  function renderWorkflow() {
+    const root = document.getElementById('workflow-list');
+    root.innerHTML = '';
+    state.projects.forEach((p, pi) => {
+      const done = p.steps.filter(Boolean).length;
+      const pct = Math.round((done / p.steps.length) * 100);
+      const card = document.createElement('article');
+      card.className = 'proj-item';
+      card.innerHTML = `
+        <div class="proj-head">
+          <div>
+            <div class="proj-name">${esc(p.couple)}</div>
+            <div class="proj-meta">${esc(p.pkg)} · ${esc(p.date)} · ${done}/${p.steps.length} milestones complete (${pct}%)</div>
+          </div>
+          <button type="button" class="btn btn-sm" data-wa-status="${pi}">Copy WhatsApp Status Update</button>
+        </div>
+        <div class="wf-bar-wrap"><div class="wf-bar" style="width:${pct}%"></div></div>
+        <div class="wf-steps">
+          ${STEPS.map((label, si) => `
+            <label class="wf-step ${p.steps[si] ? 'done' : ''}">
+              <input type="checkbox" ${p.steps[si] ? 'checked' : ''} data-wf="${pi}:${si}">
+              <span>${esc(label)}</span>
+            </label>
+          `).join('')}
+        </div>
+      `;
+      root.appendChild(card);
+    });
+    root.querySelectorAll('[data-wf]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const [pi, si] = cb.dataset.wf.split(':').map(Number);
+        state.projects[pi].steps[si] = cb.checked;
+        saveState();
+        renderAll();
+      });
+    });
+    root.querySelectorAll('[data-wa-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = state.projects[Number(btn.dataset.waStatus)];
+        const done = p.steps.filter(Boolean).length;
+        const nextStep = STEPS[p.steps.indexOf(false)] || 'All deliverables complete!';
+        const msg = `Royal Wedding Studio Update for ${esc(p.couple)}: ${done}/${p.steps.length} stages complete. Next milestone: ${nextStep}.`;
+        navigator.clipboard?.writeText(msg).catch(() => {});
+        showToast('Couple status update copied for WhatsApp.');
+      });
+    });
+  }
+
+  function renderReferrals() {
+    const root = document.getElementById('referrals-list');
+    root.innerHTML = '';
+    state.referrals.forEach((r, ri) => {
+      const row = document.createElement('div');
+      row.className = 'ref-row';
+      row.innerHTML = `
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="ref-code">${esc(r.code)}</span>
+            <strong>${esc(r.partner)}</strong>
+            <span class="status-pill ${r.active ? 'status-paid' : 'status-pending'}">${r.active ? 'Active' : 'Paused'}</span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:5px">${esc(r.credit)} · ${r.uses} attributed bookings</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-toggle-ref="${ri}">${r.active ? 'Pause' : 'Activate'}</button>
+      `;
+      root.appendChild(row);
+    });
+    root.querySelectorAll('[data-toggle-ref]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const r = state.referrals[Number(btn.dataset.toggleRef)];
+        r.active = !r.active;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+  function renderAll() {
+    renderKPIs();
+    renderPayments();
+    renderCrew();
+    renderWorkflow();
+    renderReferrals();
+  }
+
+  // Forms
+  document.getElementById('add-invoice-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const couple = document.getElementById('inv-couple').value.trim();
+    const date = document.getElementById('inv-date').value;
+    const [pkg, baseStr] = document.getElementById('inv-pkg').value.split('|');
+    const total = Number(baseStr) + Number(document.getElementById('inv-addons').value || 0);
+    const city = document.getElementById('inv-city').value.trim() || 'Rajasthan';
+    const m1 = Math.round(total * 0.30);
+    const m2 = Math.round(total * 0.40);
+    const m3 = total - m1 - m2;
+    const id = 'INV-' + new Date().getFullYear() + '-' + (106 + state.projects.length);
+    state.projects.unshift({
+      id, couple, date, city, pkg, total,
+      milestones: [
+        { label: 'Booking Retainer (30%)', amount: m1, paid: false, method: 'Pending' },
+        { label: 'Pre-Shoot / Wedding Day (40%)', amount: m2, paid: false, method: 'Pending' },
+        { label: 'Final Album & Film Delivery (30%)', amount: m3, paid: false, method: 'Pending' }
+      ],
+      steps: STEPS.map(() => false)
+    });
+    e.target.reset();
+    saveState();
+    renderAll();
+    showToast('Invoice & 3-milestone schedule created.');
+  });
+
+  document.getElementById('add-crew-form').addEventListener('submit', e => {
+    e.preventDefault();
+    state.crew.push({
+      id: 'c' + Date.now(),
+      member: document.getElementById('cr-member').value,
+      date: document.getElementById('cr-date').value,
+      time: document.getElementById('cr-time').value,
+      event: document.getElementById('cr-event').value,
+      couple: document.getElementById('cr-couple').value.trim(),
+      venue: document.getElementById('cr-venue').value.trim() || 'Venue TBD'
+    });
+    e.target.reset();
+    saveState();
+    renderAll();
+    showToast('Crew assigned and conflict-checked.');
+  });
+
+  document.getElementById('copy-callsheet-btn').addEventListener('click', () => {
+    const lines = ['Royal Wedding Studio — Crew Call Sheet', ...state.crew.map(c => `• ${esc(c.date)} ${esc(c.time)} | ${esc(c.member)} | ${esc(c.event)} (${esc(c.couple)}) — ${esc(c.venue)}`)];
+    navigator.clipboard?.writeText(lines.join('\n')).catch(() => {});
+    showToast('WhatsApp crew call sheet copied.');
+  });
+
+  document.getElementById('add-ref-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const code = document.getElementById('rf-code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    if (!code) return;
+    state.referrals.unshift({
+      id: 'r' + Date.now(),
+      partner: document.getElementById('rf-partner').value.trim(),
+      code,
+      credit: document.getElementById('rf-credit').value.trim(),
+      uses: 0,
+      active: true
+    });
+    e.target.reset();
+    saveState();
+    renderAll();
+    showToast('Partner referral code activated.');
+  });
+
+  document.getElementById('ref-test-btn').addEventListener('click', () => {
+    const code = document.getElementById('ref-test-input').value.trim().toUpperCase();
+    const out = document.getElementById('ref-test-result');
+    const found = state.referrals.find(r => r.code === code && r.active);
+    if (found) {
+      found.uses += 1;
+      saveState();
+      renderAll();
+      out.textContent = `Applied! Referred by ${found.partner} — Privilege unlocked: ${found.credit}.`;
+    } else {
+      out.textContent = 'Code not found or paused. Try JAIPUR-PLANNER, NAINA-GLOW, or ROYAL-FAMILY.';
+    }
+  });
+
+  document.getElementById('ops-reset-btn').addEventListener('click', () => {
+    state = JSON.parse(JSON.stringify(SAMPLE_STATE));
+    saveState();
+    renderAll();
+    showToast('Sample workspace data restored.');
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

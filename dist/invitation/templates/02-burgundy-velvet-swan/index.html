@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kabir &amp; Ananya — Burgundy Velvet &amp; Royal Swan Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tpl-burgundy-swan {
+      --bw-env-mobile: url("assets/envelope-mobile.webp");
+      --bw-env-desktop: url("assets/envelope-desktop.webp");
+    }
+  </style>
+</head>
+<body id="burgundy-swan-root" class="tpl-burgundy-swan is-locked">
+
+  <!-- Opening Stage: Burgundy Embossed Envelope + Rose-Gold Wax Seal + Golden Light Burst -->
+  <div id="bw-envelope-stage" class="bw-envelope-stage" role="button" tabindex="0" aria-label="Tap wax seal to open wedding invitation">
+    <div class="bw-env-layer bw-env-base" aria-hidden="true"></div>
+    <div class="bw-env-layer bw-env-top-flap" aria-hidden="true"></div>
+    <div class="bw-seal-monogram" aria-hidden="true">
+      <span id="bw-seal-initials" class="bw-seal-initials">K &amp; A</span>
+    </div>
+    <span class="bw-tap-prompt">Tap Seal to Open</span>
+    <div class="bw-light-burst" aria-hidden="true"></div>
+  </div>
+
+  <!-- Fixed Bottom-Right Burgundy Music Button -->
+  <button id="bw-audio-btn" class="bw-audio-btn" type="button" aria-label="Toggle wedding music" aria-pressed="false"></button>
+
+  <!-- Main Invitation Shell -->
+  <main class="bw-invite-shell">
+
+    <!-- 1. Hero: Golden Palace Arch & Twin White Swans -->
+    <section id="bw-hero" class="bw-hero">
+      <img class="bw-hero-bg" src="assets/hero-swan-arch.webp" alt="Golden floral arch and twin swans" />
+      <div class="bw-hero-content">
+        <p id="bw-wedding-day" class="bw-wedding-day">Wedding Day</p>
+        <p id="bw-short-date" class="bw-short-date">10.12.26</p>
+        <h1 class="bw-couple-names">
+          <span id="bw-hero-groom">Kabir</span>
+          <span class="bw-couple-amp" aria-hidden="true">&amp;</span>
+          <span id="bw-hero-bride">Ananya</span>
+        </h1>
+        <a href="#bw-welcome" class="bw-scroll-cue">
+          <span>Scroll down</span>
+          <span aria-hidden="true">&#8964;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. Welcome Message -->
+    <section id="bw-welcome" class="bw-section bw-reveal">
+      <h2 id="bw-welcome-couple" class="bw-welcome-couple">Kabir &amp; Ananya</h2>
+      <p id="bw-welcome-copy" class="bw-welcome-copy"></p>
+    </section>
+
+    <!-- 3. Torn-Paper Blush Countdown Band -->
+    <section class="bw-countdown-band bw-reveal">
+      <svg class="bw-wave-top" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L1200,0 L1200,10 Q1080,26 960,12 T720,14 T480,10 T240,16 T0,10 Z"></path>
+      </svg>
+
+      <h2 class="bw-script-heading" style="font-size: 32px; margin-bottom: 6px;">The Celebration Begins In</h2>
+      <div class="bw-cd-row">
+        <div class="bw-cd-unit">
+          <span id="bw-cd-d" class="bw-cd-num">00</span>
+          <span class="bw-cd-label">Days</span>
+        </div>
+        <span class="bw-cd-sep" aria-hidden="true">:</span>
+        <div class="bw-cd-unit">
+          <span id="bw-cd-h" class="bw-cd-num">00</span>
+          <span class="bw-cd-label">Hours</span>
+        </div>
+        <span class="bw-cd-sep" aria-hidden="true">:</span>
+        <div class="bw-cd-unit">
+          <span id="bw-cd-m" class="bw-cd-num">00</span>
+          <span class="bw-cd-label">Minutes</span>
+        </div>
+        <span class="bw-cd-sep" aria-hidden="true">:</span>
+        <div class="bw-cd-unit">
+          <span id="bw-cd-s" class="bw-cd-num">00</span>
+          <span class="bw-cd-label">Seconds</span>
+        </div>
+      </div>
+
+      <svg class="bw-wave-bottom" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L1200,0 L1200,10 Q1080,26 960,12 T720,14 T480,10 T240,16 T0,10 Z"></path>
+      </svg>
+    </section>
+
+    <!-- 4. Scroll-Tracked Blooming Rose Schedule of Events -->
+    <section class="bw-section bw-reveal">
+      <h2 class="bw-script-heading">Schedule of Events</h2>
+      <div id="bw-timeline-wrap" class="bw-timeline-wrap">
+        <div class="bw-timeline-spine" aria-hidden="true"></div>
+        <!-- Deep Burgundy Rose moving along spine on scroll -->
+        <svg id="bw-scroll-rose" class="bw-scroll-rose" viewBox="0 0 64 64" aria-hidden="true">
+          <g transform="translate(32,32)">
+            <ellipse cx="-12" cy="8" rx="10" ry="5" fill="#4f6644" transform="rotate(-25)"/>
+            <ellipse cx="12" cy="9" rx="10" ry="5" fill="#4f6644" transform="rotate(28)"/>
+            <circle cx="0" cy="0" r="17" fill="#5d1824"/>
+            <circle cx="-6" cy="-4" r="10" fill="#7c2233"/>
+            <circle cx="6" cy="-3" r="10" fill="#731d2d"/>
+            <circle cx="0" cy="6" r="10" fill="#691826"/>
+            <circle cx="0" cy="0" r="8" fill="#8f293c"/>
+            <path d="M-5,-2 C-2,-7 5,-6 5,0 C5,5 -2,6 -4,2 C-5,-1 0,-4 2,-1" fill="none" stroke="#3b0d15" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div id="bw-schedule-rows"></div>
+      </div>
+    </section>
+
+    <!-- 5. Location + Watercolor Venue Illustration + Map -->
+    <section class="bw-section bw-reveal">
+      <h2 class="bw-script-heading">Location</h2>
+      <h3 id="bw-loc-name" class="bw-loc-name"></h3>
+      <p class="bw-loc-meta">
+        <span id="bw-loc-dt"></span><br />
+        <span id="bw-loc-addr"></span>
+      </p>
+      <img class="bw-venue-art" src="assets/venue-watercolor.webp" alt="Heritage wedding venue watercolor illustration" loading="lazy" />
+      <div class="bw-map-card">
+        <iframe id="bw-map-iframe" class="bw-map-iframe" title="Venue location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a id="bw-map-btn" class="bw-map-btn" href="#" target="_blank" rel="noopener noreferrer">Open in Maps &#8599;</a>
+    </section>
+
+    <!-- 6. Dress Code Section -->
+    <section class="bw-dress-band bw-reveal">
+      <h2 class="bw-script-heading">Dress Code</h2>
+      <p id="bw-dress-note" class="bw-dress-note"></p>
+      <img class="bw-dress-img" src="assets/dress-code-lineup.webp" alt="Burgundy and rose gold formal wedding attire guide" loading="lazy" />
+    </section>
+
+    <!-- 7. Wax Seal RSVP + Closing Rose Bouquet -->
+    <section class="bw-rsvp-section bw-reveal">
+      <h2 class="bw-script-heading">Confirm Your Attendance</h2>
+      <p id="bw-rsvp-sub" class="bw-rsvp-sub"></p>
+
+      <button id="bw-wax-rsvp-btn" class="bw-wax-btn" type="button" aria-label="Open RSVP form">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="bwWaxGrad" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#8b2638"/>
+              <stop offset="55%" stop-color="#5d1824"/>
+              <stop offset="100%" stop-color="#360912"/>
+            </radialGradient>
+          </defs>
+          <path d="M60 6 C72 5,86 11,94 21 C104 31,113 42,112 58 C111 73,106 88,94 98 C83 108,71 114,57 113 C42 112,28 107,18 96 C9 85,6 70,8 55 C10 40,14 25,26 16 C37 8,48 7,60 6 Z" fill="url(#bwWaxGrad)" stroke="#3b0d15" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="39" fill="none" stroke="rgba(231,201,143,0.45)" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(231,201,143,0.22)" stroke-width="1"/>
+        </svg>
+        <span class="bw-wax-label">RSVP</span>
+      </button>
+
+      <span class="bw-click-hint">&#8963;<br />Click to open</span>
+
+      <p id="bw-closing-msg" class="bw-closing-msg">Hope to see you there!</p>
+      <p id="bw-closing-names" class="bw-closing-names">Kabir &amp; Ananya</p>
+      <button id="bw-replay-btn" type="button" class="bw-replay-btn">Replay Opening &#8634;</button>
+
+      <img class="bw-bouquet-img" src="assets/rose-bouquet.webp" alt="Burgundy and blush floral bouquet" loading="lazy" />
+    </section>
+  
+    <footer class="rws-promo-strip">
+      <span class="rws-promo-kicker">Crafted with Love by</span>
+      <p class="rws-promo-brand">Royal Wedding Studio</p>
+      <p class="rws-promo-desc">Luxury Wedding Photography, Cinematic Films &amp; Free Digital Invitations</p>
+      <div class="rws-promo-actions">
+        <a class="rws-promo-cta" href="https://wedding-studio-portal.web.app" target="_blank" rel="noopener noreferrer">Visit Royal Wedding Studio &#8599;</a>
+        <a class="rws-promo-cta rws-promo-cta-ghost" href="https://wedding-studio-portal.web.app/invitation/" target="_blank" rel="noopener noreferrer">Create Free Invite</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- RSVP Modal Popup -->
+  <div id="bw-rsvp-modal" class="bw-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bw-modal-title">
+    <div class="bw-modal-card">
+      <button id="bw-modal-close" class="bw-modal-close" type="button" aria-label="Close RSVP modal">&times;</button>
+      <h2 id="bw-modal-title" class="bw-modal-title">Confirm Your Attendance</h2>
+
+      <form id="bw-rsvp-form">
+        <div class="bw-form-group">
+          <label class="bw-form-label" for="bw-rsvp-name">Your name</label>
+          <input id="bw-rsvp-name" class="bw-form-input" type="text" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="bw-form-group">
+          <span class="bw-form-label">Will you be attending?</span>
+          <div class="bw-radio-row">
+            <label class="bw-radio-opt">
+              <input type="radio" name="bw_attending" value="Accepts with pleasure" required />
+              <span>Accepts with pleasure</span>
+            </label>
+            <label class="bw-radio-opt">
+              <input type="radio" name="bw_attending" value="Declines with regret" />
+              <span>Declines with regret</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="bw-form-group">
+          <label class="bw-form-label" for="bw-rsvp-guests">Number of Guests Attending</label>
+          <input id="bw-rsvp-guests" class="bw-form-input" type="number" min="1" max="15" value="2" />
+        </div>
+
+        <button type="submit" class="bw-submit-btn">Submit</button>
+        <div id="bw-modal-status" class="bw-modal-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="../../assets/config/invitation-config.js"></script>
+  <script src="../../assets/scripts/rws-3d-bridge.js" defer></script>
+</body>
+</html>

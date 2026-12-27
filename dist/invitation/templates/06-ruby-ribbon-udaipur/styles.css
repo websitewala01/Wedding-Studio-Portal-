@@ -1,0 +1,1123 @@
+/* ==========================================================================
+   Template 06: Royal Ruby Ribbon & Udaipur Parrots — Scoped Styles
+   ========================================================================== */
+:root {
+  --rr-ivory: #f6f1ea;
+  --rr-ivory-deep: #ede4d8;
+  --rr-blush: #f2e4e6;
+  --rr-ruby: #8f1632;
+  --rr-ruby-dark: #680d22;
+  --rr-emerald: #114b46;
+  --rr-emerald-deep: #0b3733;
+  --rr-gold: #c69a55;
+  --rr-gold-light: #e4c68c;
+  --rr-ink: #3c2a2a;
+  --rr-muted: #705858;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #231618;
+  color: var(--rr-ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+.rr-shell {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--rr-ivory);
+  position: relative;
+  overflow-x: hidden;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Opening Overlay (Hybrid 3D Video + CSS 3D Cover Lift) ---------- */
+.rr-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #1d1113;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+.rr-opening.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rr-opening-stage {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  height: 100dvh;
+  width: auto;
+  max-width: 100vw;
+  overflow: hidden;
+  background: var(--rr-ivory);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.rr-opening-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  z-index: 3;
+}
+.rr-opening-video.is-active {
+  display: block;
+}
+
+.rr-cover-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url("assets/cover-ruby-ribbon.webp") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20%;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+.rr-opening.is-lifting .rr-cover-layer {
+  transform: translateY(-102%);
+  opacity: 0.25;
+}
+
+.rr-cover-header {
+  text-align: center;
+  padding: 0 12%;
+  text-shadow: 0 1px 12px rgba(246, 241, 234, 0.95);
+}
+.rr-cover-ganesha {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 4px;
+  color: var(--rr-ruby);
+}
+.rr-cover-hindi {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--rr-ruby);
+  margin: 0 0 6px;
+}
+.rr-cover-names {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(28px, 6.2vw, 38px);
+  font-weight: 500;
+  color: #3a2326;
+  margin: 0;
+  line-height: 1.05;
+}
+.rr-cover-names .rr-amp {
+  font-family: "Great Vibes", cursive;
+  color: var(--rr-ruby);
+  font-size: 0.85em;
+  margin: 0 4px;
+}
+.rr-cover-names .rr-script-name {
+  font-family: "Great Vibes", cursive;
+  font-size: 1.15em;
+  font-weight: 400;
+  color: var(--rr-ruby-dark);
+}
+.rr-cover-date {
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--rr-muted);
+  margin: 8px 0 0;
+}
+
+.rr-tap-hint {
+  position: absolute;
+  bottom: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(143, 22, 50, 0.9);
+  color: #fff8f0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(228, 198, 140, 0.7);
+  box-shadow: 0 8px 24px rgba(104, 13, 34, 0.35);
+  animation: rrPulse 2.2s ease-in-out infinite;
+  white-space: nowrap;
+}
+.rr-opening.is-playing .rr-tap-hint,
+.rr-opening.is-lifting .rr-tap-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rr-skip-btn {
+  position: absolute;
+  bottom: 18px;
+  right: 16px;
+  z-index: 6;
+  background: rgba(255, 250, 245, 0.88);
+  color: var(--rr-ink);
+  border: 1px solid rgba(198, 154, 85, 0.5);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+@keyframes rrPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.05); }
+}
+
+/* ---------- Hero Section ---------- */
+.rr-hero {
+  position: relative;
+  min-height: 100dvh;
+  background: url("assets/hero-udaipur-couple.webp") center bottom / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 46px 24px 36px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.rr-petal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rr-hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 360px;
+}
+.rr-hero-ganesha {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 6px;
+  color: var(--rr-ruby);
+}
+.rr-blessing {
+  font-size: 13px;
+  color: var(--rr-ruby);
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+}
+.rr-hero-sub {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--rr-muted);
+  margin: 0 0 8px;
+}
+.rr-hero-names {
+  font-size: 46px;
+  font-weight: 500;
+  color: #362023;
+  margin: 0;
+  line-height: 1.05;
+}
+.rr-hero-names .rr-amp {
+  font-family: "Great Vibes", cursive;
+  color: var(--rr-ruby);
+  font-size: 36px;
+  margin: 0 4px;
+}
+.rr-hero-names .rr-script-name {
+  font-family: "Great Vibes", cursive;
+  font-size: 54px;
+  font-weight: 400;
+  color: var(--rr-ruby-dark);
+}
+.rr-hero-date {
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--rr-muted);
+  margin: 12px 0 0;
+}
+
+.rr-scroll-cue {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  background: rgba(246, 241, 234, 0.85);
+  color: var(--rr-ruby);
+  border: 1px solid rgba(198, 154, 85, 0.5);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Section Heading Pattern ---------- */
+.rr-section {
+  padding: 54px 22px;
+  position: relative;
+}
+.rr-section-ivory {
+  background: linear-gradient(180deg, var(--rr-ivory) 0%, #f4ebe1 100%);
+}
+.rr-section-blush {
+  background: linear-gradient(180deg, #f3e6e8 0%, #f7eff0 100%);
+}
+.rr-section-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--rr-ink);
+  margin: 0 0 24px;
+  letter-spacing: 0.02em;
+}
+.rr-section-title .rr-accent-script {
+  font-family: "Great Vibes", cursive;
+  font-size: 38px;
+  color: var(--rr-ruby);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* ---------- From Our Families: Interactive Parrot Double Doors ---------- */
+.rr-doors-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  aspect-ratio: 3 / 4;
+  perspective: 1200px;
+  border-radius: 6px;
+  box-shadow: 0 14px 36px rgba(60, 42, 42, 0.16);
+  background: #fbf7f0;
+  border: 2px solid var(--rr-gold);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.rr-family-letter {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(198, 154, 85, 0.55);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle at top, #fffdf9, #f7efe2);
+  z-index: 1;
+}
+.rr-letter-greeting {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--rr-ruby);
+  margin: 0 0 10px;
+}
+.rr-letter-body {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--rr-ink);
+  margin: 0 0 18px;
+}
+.rr-letter-parents-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: start;
+  width: 100%;
+  margin-bottom: 16px;
+}
+.rr-parent-first {
+  font-family: "Great Vibes", cursive;
+  font-size: 26px;
+  color: var(--rr-ruby-dark);
+  line-height: 1;
+}
+.rr-parent-last {
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--rr-muted);
+  margin: 2px 0 6px;
+}
+.rr-parent-of {
+  font-family: "Montserrat", sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--rr-gold);
+}
+.rr-parent-names {
+  font-size: 13px;
+  color: var(--rr-ink);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+.rr-letter-amp {
+  font-family: "Great Vibes", cursive;
+  font-size: 24px;
+  color: var(--rr-gold);
+  padding-top: 4px;
+}
+.rr-letter-sign {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--rr-muted);
+  margin: 0;
+}
+.rr-letter-sign-script {
+  font-family: "Great Vibes", cursive;
+  font-size: 26px;
+  color: var(--rr-ruby);
+  margin: 2px 0 0;
+}
+
+.rr-door-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  background-image: url("assets/family-doors-parrots.webp");
+  background-size: 200% 100%;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+  backface-visibility: hidden;
+}
+.rr-door-left {
+  left: 0;
+  background-position: left center;
+  transform-origin: left center;
+  border-right: 1px solid rgba(198, 154, 85, 0.65);
+}
+.rr-door-right {
+  right: 0;
+  background-position: right center;
+  transform-origin: right center;
+  border-left: 1px solid rgba(198, 154, 85, 0.65);
+}
+.rr-doors-stage.is-open .rr-door-left {
+  transform: rotateY(-108deg);
+  opacity: 0.12;
+  pointer-events: none;
+}
+.rr-doors-stage.is-open .rr-door-right {
+  transform: rotateY(108deg);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.rr-door-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  background: rgba(143, 22, 50, 0.88);
+  color: #fff8f0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: opacity 0.4s ease;
+  white-space: nowrap;
+}
+.rr-doors-stage.is-open .rr-door-pill {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Save the Date Scroll Calendar ---------- */
+.rr-wax-seal {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b52445, #7b1029 72%, #590a1c);
+  color: #f8e5be;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0 auto -18px;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 6px 16px rgba(104, 13, 34, 0.35), inset 0 0 0 2px rgba(228, 198, 140, 0.45);
+}
+
+.rr-scroll-cal {
+  max-width: 340px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #fbf5ea 0%, #f5ead9 100%);
+  border-radius: 6px;
+  position: relative;
+  padding: 30px 18px 22px;
+  box-shadow: 0 12px 28px rgba(60, 42, 42, 0.12);
+  border-left: 1px solid rgba(198, 154, 85, 0.45);
+  border-right: 1px solid rgba(198, 154, 85, 0.45);
+}
+.rr-scroll-roller {
+  height: 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e7c88d, #b8843f 55%, #8f6229);
+  margin: 0 -10px;
+  box-shadow: 0 3px 8px rgba(60, 42, 42, 0.22);
+}
+.rr-scroll-roller-top { margin-bottom: 14px; }
+.rr-scroll-roller-bottom { margin-top: 16px; }
+
+.rr-cal-month {
+  text-align: center;
+  font-family: "Great Vibes", cursive;
+  font-size: 34px;
+  color: var(--rr-ruby-dark);
+  margin: 0 0 10px;
+}
+.rr-cal-month span {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  color: var(--rr-muted);
+  margin-left: 6px;
+}
+
+.rr-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px 2px;
+  text-align: center;
+}
+.rr-cal-dow {
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--rr-muted);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(198, 154, 85, 0.35);
+}
+.rr-cal-day {
+  position: relative;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--rr-ink);
+}
+.rr-cal-day.is-wedding-day {
+  font-weight: 700;
+  color: var(--rr-ruby-dark);
+}
+.rr-heart-svg {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  pointer-events: none;
+}
+.rr-heart-path {
+  fill: rgba(143, 22, 50, 0.12);
+  stroke: var(--rr-ruby);
+  stroke-width: 2;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  transition: stroke-dashoffset 1.3s ease;
+}
+.rr-scroll-cal.is-visible .rr-heart-path {
+  stroke-dashoffset: 0;
+}
+
+.rr-add-cal-wrap {
+  text-align: center;
+  margin-top: 18px;
+}
+.rr-link-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rr-ruby);
+  color: var(--rr-ruby);
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+/* ---------- The Celebrations (Deep Emerald + 4 Silk Curtain Cards) ---------- */
+.rr-celebrations {
+  background: linear-gradient(180deg, var(--rr-emerald) 0%, var(--rr-emerald-deep) 100%);
+  color: #f9f2e7;
+  padding: 58px 20px 64px;
+  position: relative;
+}
+.rr-tassel-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background-image: radial-gradient(circle at 12px 0, transparent 7px, var(--rr-gold-light) 7.5px, var(--rr-gold-light) 9px, transparent 9.5px);
+  background-size: 24px 18px;
+  opacity: 0.75;
+}
+.rr-celebrations .rr-section-title {
+  color: #fdf6ec;
+}
+.rr-celebrations .rr-section-title .rr-accent-script {
+  color: var(--rr-gold-light);
+}
+
+.rr-event-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.rr-curtain-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(228, 198, 140, 0.55);
+  background: radial-gradient(circle at center, #14544e, #0a2f2b);
+  min-height: 235px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 22px;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+.rr-event-body {
+  position: relative;
+  z-index: 1;
+}
+.rr-event-icon {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 8px;
+  color: var(--rr-gold-light);
+}
+.rr-event-name {
+  font-family: "Great Vibes", cursive;
+  font-size: 38px;
+  color: #fff7eb;
+  margin: 0 0 6px;
+  font-weight: 400;
+}
+.rr-event-meta {
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--rr-gold-light);
+  margin: 0 0 8px;
+}
+.rr-event-venue {
+  font-size: 16px;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+.rr-event-note {
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(255, 247, 235, 0.82);
+  margin: 0 0 14px;
+}
+.rr-event-cal {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rr-gold-light);
+  color: var(--rr-gold-light);
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 3px 2px;
+  cursor: pointer;
+}
+
+/* Pleated silk curtain panels */
+.rr-curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 3;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+}
+.rr-curtain-left { left: 0; justify-content: flex-end; }
+.rr-curtain-right { right: 0; justify-content: flex-start; }
+
+.rr-curtain-card.is-parted .rr-curtain-left { transform: translateX(-82%); }
+.rr-curtain-card.is-parted .rr-curtain-right { transform: translateX(82%); }
+
+/* Pleated fabric themes matching the video */
+.rr-theme-teal .rr-curtain-panel {
+  background: repeating-linear-gradient(90deg, #0d6a62 0px, #198d82 10px, #0a544d 20px);
+}
+.rr-theme-purple .rr-curtain-panel {
+  background: repeating-linear-gradient(90deg, #5a265f 0px, #813d87 10px, #441948 20px);
+}
+.rr-theme-marigold .rr-curtain-panel {
+  background: repeating-linear-gradient(90deg, #b5683d 0px, #d98956 10px, #924e28 20px);
+}
+.rr-theme-ruby .rr-curtain-panel {
+  background: repeating-linear-gradient(90deg, #8b1442 0px, #b8245d 10px, #6c0c31 20px);
+}
+
+.rr-curtain-tie {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #c69a55, #f2d9a0, #c69a55);
+  position: relative;
+}
+.rr-curtain-tassel {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f7df9d, #b87e2e);
+  border: 2px solid #8f1632;
+}
+.rr-curtain-left .rr-curtain-tassel { right: 6px; }
+.rr-curtain-right .rr-curtain-tassel { left: 6px; }
+
+.rr-curtain-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  background: rgba(11, 55, 51, 0.82);
+  color: var(--rr-gold-light);
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(228, 198, 140, 0.5);
+  transition: opacity 0.35s ease;
+}
+.rr-curtain-card.is-parted .rr-curtain-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Our Keepsakes (Polaroids) ---------- */
+.rr-keepsake-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 310px;
+  margin: 0 auto;
+}
+.rr-polaroid {
+  background: #ffffff;
+  padding: 12px 12px 18px;
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(60, 42, 42, 0.14);
+  transition: transform 0.6s ease;
+}
+.rr-polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+.rr-polaroid:nth-child(even) { transform: rotate(1.5deg); }
+.rr-polaroid:hover { transform: rotate(0deg) scale(1.015); }
+
+.rr-polaroid-frame {
+  background: linear-gradient(135deg, #8f1632, #640c21);
+  padding: 10px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.rr-polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rr-polaroid-frame.is-circle img {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  border: 2px solid var(--rr-gold-light);
+  object-position: center 65%;
+}
+.rr-polaroid-caption {
+  text-align: center;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--rr-ink);
+  margin: 12px 0 0;
+}
+
+/* ---------- Wedding Colours (Interactive Fabric Fan) ---------- */
+.rr-fan-stage {
+  position: relative;
+  height: 170px;
+  max-width: 300px;
+  margin: 12px auto 24px;
+  cursor: pointer;
+}
+.rr-fan-blade {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: 44px;
+  height: 132px;
+  margin-left: -22px;
+  border-radius: 8px 8px 20px 20px;
+  transform-origin: center 118px;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 6px 16px rgba(60, 42, 42, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 10px;
+}
+.rr-fan-blade::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: rgba(255, 240, 200, 0.65);
+  margin-top: 6px;
+}
+.rr-fan-pin {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f7df9d, #b8843f);
+  border: 2px solid #fff7eb;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.rr-colours-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  max-width: 340px;
+  margin: 0 auto;
+  text-align: center;
+}
+.rr-col-heading {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--rr-ruby);
+  margin: 0 0 6px;
+}
+.rr-col-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rr-muted);
+  margin: 0;
+}
+
+/* ---------- Meet Us in Udaipur (Venue) ---------- */
+.rr-venue-arch {
+  max-width: 310px;
+  margin: 0 auto 20px;
+  border-radius: 160px 160px 10px 10px;
+  overflow: hidden;
+  border: 3px solid var(--rr-gold);
+  box-shadow: 0 14px 32px rgba(60, 42, 42, 0.16);
+}
+.rr-venue-arch img {
+  width: 100%;
+  display: block;
+}
+.rr-venue-details {
+  text-align: center;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.rr-venue-name {
+  font-size: 24px;
+  color: var(--rr-ink);
+  margin: 0 0 4px;
+}
+.rr-venue-addr {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--rr-muted);
+  margin: 0 0 12px;
+}
+.rr-venue-note {
+  font-size: 15px;
+  color: var(--rr-ink);
+  margin: 0 0 20px;
+}
+.rr-dir-btn {
+  display: inline-block;
+  background: var(--rr-emerald);
+  color: #fff8f0;
+  text-decoration: none;
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 11px 26px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(17, 75, 70, 0.28);
+}
+
+/* ---------- Your Reply (RSVP Card) ---------- */
+.rr-rsvp-deadline {
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--rr-muted);
+  margin: -14px 0 22px;
+}
+.rr-rsvp-card {
+  max-width: 350px;
+  margin: 0 auto;
+  background: #fbf7f0;
+  border: 1px solid rgba(198, 154, 85, 0.55);
+  border-radius: 10px;
+  padding: 22px 18px;
+  box-shadow: 0 10px 26px rgba(60, 42, 42, 0.08);
+}
+.rr-field-label {
+  display: block;
+  font-size: 15px;
+  color: var(--rr-ink);
+  margin: 0 0 8px;
+}
+.rr-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(198, 154, 85, 0.5);
+  border-radius: 6px;
+  background: #fffdf9;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  color: var(--rr-ink);
+  margin-bottom: 14px;
+}
+.rr-toggle-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.rr-toggle-btn {
+  padding: 10px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(198, 154, 85, 0.55);
+  background: #fffdf9;
+  color: var(--rr-ink);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+.rr-toggle-btn.is-active {
+  background: var(--rr-emerald);
+  color: #fff8f0;
+  border-color: var(--rr-emerald);
+}
+
+.rr-stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid rgba(198, 154, 85, 0.3);
+  border-bottom: 1px solid rgba(198, 154, 85, 0.3);
+  margin-bottom: 16px;
+}
+.rr-stepper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rr-stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--rr-gold);
+  background: #fffdf9;
+  color: var(--rr-ink);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.rr-check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.rr-check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(198, 154, 85, 0.4);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fffdf9;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rr-check-item input { accent-color: var(--rr-ruby); }
+.rr-check-item small {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  color: var(--rr-muted);
+}
+
+.rr-submit-btn {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--rr-gold-light);
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--rr-ruby), var(--rr-ruby-dark));
+  color: #fff8f0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(104, 13, 34, 0.28);
+}
+.rr-rsvp-toast {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--rr-emerald);
+  min-height: 20px;
+}
+
+/* ---------- Blended Crimson Royal Wedding Studio Promotional Footer ---------- */
+.rr-promo-footer {
+  background: linear-gradient(180deg, var(--rr-ruby) 0%, var(--rr-ruby-dark) 100%);
+  color: #fdf4e8;
+  padding: 34px 22px 36px;
+  text-align: center;
+  position: relative;
+  margin-bottom: 0;
+}
+.rr-promo-badge {
+  display: inline-block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rr-gold-light);
+  margin-bottom: 6px;
+}
+.rr-promo-title {
+  font-family: "Great Vibes", cursive;
+  font-size: 30px;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+.rr-promo-sub {
+  font-size: 14px;
+  color: rgba(253, 244, 232, 0.85);
+  margin: 0 0 16px;
+}
+.rr-promo-cta {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--rr-gold-light);
+  background: rgba(255, 248, 240, 0.12);
+  color: #fff8f0;
+  text-decoration: none;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Floating Controls (Music & Quick Menu) ---------- */
+.rr-fab {
+  position: fixed;
+  bottom: 16px;
+  z-index: 600;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 154, 85, 0.7);
+  background: rgba(251, 247, 240, 0.92);
+  color: var(--rr-ruby);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+.rr-fab-music { left: max(16px, calc(50% - 224px)); }
+.rr-fab-menu { right: max(16px, calc(50% - 224px)); }
+.rr-fab-music.is-playing {
+  background: var(--rr-ruby);
+  color: #fff8f0;
+}
+
+.rr-nav-drawer {
+  position: fixed;
+  bottom: 64px;
+  right: max(16px, calc(50% - 224px));
+  z-index: 610;
+  background: rgba(251, 247, 240, 0.97);
+  border: 1px solid var(--rr-gold);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+.rr-nav-drawer.is-open { display: flex; }
+.rr-nav-drawer a {
+  text-decoration: none;
+  color: var(--rr-ink);
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 4px 6px;
+}
+.rr-nav-drawer a:hover { color: var(--rr-ruby); }

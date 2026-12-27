@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "firebase": "^13.5.1",
+    "gsap": "^3.15.1",
+    "lucide-react": "^0.468.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "esbuild firebase-init.source.js --bundle --minify --format=esm --outfile=dist/studio-firebase.js && npm run build:nav",
+    "test:video": "node --test scripts/video-embeds.test.mjs",
+    "build:nav": "tsc --noEmit && esbuild studio-navigation.tsx --bundle --minify --format=esm --outfile=dist/nav/navigation.js && tailwindcss -i styles/navigation.css -o dist/nav/navigation.css --minify"
+  },
+  "type": "module"
+}

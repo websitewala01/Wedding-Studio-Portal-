@@ -1,0 +1,39 @@
+@keyframes studioEnter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+html body .rws-text-fade.is-visible,body:not(:has(#home-view)) main :is(h1,h2,h3,p,summary){animation:studioEnter 1.3s ease-out}
+html body #photos-heading.is-visible{animation-duration:2.25s}
+}
+#bento-portfolio-grid{--card-w:min(16vw,31svh,315px)}
+#bento-portfolio-grid .ritual-card img{display:block!important;opacity:1!important;visibility:visible!important;object-fit:cover}
+@media(max-width:760px) and (orientation:portrait){
+#bento-portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(94vw,61svh);height:auto;margin:auto}
+#bento-portfolio-grid .ritual-card{position:relative!important;inset:auto!important;width:100%;transform:none!important}
+}
+body #fl-reel-player{padding:0!important;justify-content:start!important}
+body .cir-fallback{display:block!important;position:relative!important;inset:auto!important;text-align:center;color:inherit!important;opacity:1!important;padding:8px;pointer-events:auto!important}
+#rws-invite-fab{pointer-events:auto!important;z-index:1050!important;touch-action:manipulation}
+#rws-invite-fab *{pointer-events:none}
+.photo-heart-btn,#finalize-selection-btn{position:relative;pointer-events:auto!important;z-index:40}
+.expand-tile .photo-heart-btn{position:absolute;min-width:40px;min-height:40px}
+#rws-demo-submit-modal::backdrop{background:#17080dc9}
+#rws-demo-submit-modal h3,#rws-demo-submit-modal p,#rws-inline-portal :is(p,h2,h3){color:#fff9ea!important}
+#rws-inline-portal input{color:#fff!important}
+#rws-demo-submit-modal:not([open]),[data-p3-panel][hidden],.rws-p3-dropzone[hidden],#rws-p3-gallery-grid[hidden],#guestGate[hidden]{display:none!important}
+#guestGate{margin:2rem auto;max-width:400px;display:grid;gap:1rem}
+html:is(.rws-intro-wait,.rws-intro-live,.rws-drawer-lock) #rws-invite-fab,body:has(#rws-couple-modal.is-open) :is(#rws-invite-fab,#rws-music-toggle){visibility:hidden;pointer-events:none!important}
+body #rws-couple-modal{z-index:2002}
+body #rws-couple-scrim{z-index:2001}
+body #rws-invite-fab{animation:none}
+#rws-invite-fab picture{display:block;animation:rwsInviteFloat 4.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#rws-invite-fab picture{animation:none}}
+
+#wedding-reel-section{width:100%;min-width:0;scroll-margin-top:100px}
+#films #wedding-reels-grid.rws-reels-track{display:flex!important;flex-flow:row nowrap!important;width:100%!important;max-width:none!important;justify-content:flex-start!important;gap:clamp(12px,1.65vw,24px)!important;padding:0!important;scroll-snap-type:x mandatory;overflow-x:auto!important;scrollbar-width:none;overscroll-behavior-x:contain}
+#films #wedding-reels-grid.rws-reels-track>.cir-mounted{flex:0 0 var(--slide-width,100%)!important;width:var(--slide-width,100%)!important;max-width:none!important;min-width:0!important;margin:0!important;scroll-snap-align:start!important}
+#films #wedding-reels-grid clean-instagram-reel{max-width:none!important;width:100%}
+#films #wedding-reels-grid::-webkit-scrollbar{display:none}
+#wedding-reel-dots button{display:grid;place-items:center;width:26px;height:32px}
+#wedding-reel-dots button:before{content:'';width:7px;height:7px;border-radius:10px;background:currentColor;opacity:.45}
+#wedding-reel-dots button[aria-current=true]:before{width:22px;opacity:1}
+#wedding-reel-section button:disabled{opacity:.45}
+#wedding-reel-dots[hidden]{display:none!important}

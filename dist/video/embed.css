@@ -1,0 +1,89 @@
+.studio-embed{display:grid;justify-items:center;gap:8px;min-height:200px;max-height:75dvh;overflow:auto;padding:0 12px 10px}
+.studio-embed iframe{border:0;display:block;max-width:100%;width:100%;background:#120e15}
+.studio-embed-landscape{aspect-ratio:16/9;min-height:200px;max-height:60dvh}
+.studio-embed .studio-embed-portrait{width:min(100%,380px);height:min(60dvh,680px);min-height:260px}
+
+.studio-embed a{font:600 13px system-ui;color:#fff3e7;text-decoration:underline}
+#wedding-reels-grid:has(.reel-inline-instagram), #fl-reel-player:has(.reel-inline-instagram) { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(78%, 18rem); grid-template-columns:none; gap:1rem; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:10px; }
+#wedding-reels-grid .reel-inline-instagram, #fl-reel-player .reel-inline-instagram { min-width:0; scroll-snap-align:start; }
+@media (min-width: 760px) { #wedding-reels-grid:has(.reel-inline-instagram), #fl-reel-player:has(.reel-inline-instagram) { grid-auto-columns:minmax(250px, 24%); } }
+.reel-card-inline { isolation: isolate }
+.reel-card-inline:hover { transform: none }
+.reel-card-inline iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #141418;
+}
+.reel-card-inline iframe:focus-visible { outline: 2px solid #d8b480; outline-offset: -3px }
+.reel-inline-title {
+  margin-top: .65rem;
+  color: #fff3e7;
+  font-size: .95rem;
+  overflow-wrap: anywhere;
+}
+
+#film-playlist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+.film-grid-card {
+  overflow: hidden;
+  scroll-margin-top: 7rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1.5rem;
+  background: rgb(10 10 13 / 60%);
+}
+.film-screen { position: relative; aspect-ratio: 16 / 9; background: #141418 }
+.film-screen :is(button, img, iframe) { display: block; width: 100%; height: 100%; border: 0 }
+.film-screen img { object-fit: cover }
+.film-screen iframe { min-height: 0; max-height: none }
+.film-play { padding: 0; cursor: pointer }
+.film-play-icon {
+  display: grid;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 50%;
+  background: rgb(12 12 14 / 70%);
+  color: #fff3e7;
+}
+.film-play:is(:hover, :focus-visible) .film-play-icon { background: #e7bb70; color: #181613 }
+.film-play:focus-visible { outline: 2px solid #e7bb70; outline-offset: -3px }
+.film-meta { padding: .9rem 1.2rem; overflow-wrap: anywhere }
+.film-meta .film-category { margin: 0; color: #e7bb70; font-size: .9rem; font-weight: 600; letter-spacing: .04em }
+#featured-film-card { grid-column: 1 / -1; width: min(100%, 48rem); justify-self: center }
+#fl-reel-player { width:100%; max-width:none }
+#freelance { scroll-margin-top: 6rem }
+@media (max-width: 620px) { #film-playlist { grid-template-columns: minmax(0, 1fr) } }
+
+/* Keep the compact reel viewport after removing the decorative phone image.
+   The vertical scroll remains inside Instagram's own embed. */
+:is(#wedding-reels-grid, #fl-reel-player) .reel-inline-instagram { container-type: inline-size }
+:is(#wedding-reels-grid, #fl-reel-player) .reel-card-inline {
+  --embed-header: 54px;
+  --scrollbar-overhang: 0px;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.5rem;
+}
+@media (pointer: fine) {
+  :is(#wedding-reels-grid, #fl-reel-player) .reel-card-inline { --scrollbar-overhang: 11px }
+}
+:is(#wedding-reels-grid, #fl-reel-player) .reel-card-inline iframe {
+  position: absolute;
+  top: calc(-1 * var(--embed-header));
+  left: 0;
+  width: calc(100% + var(--scrollbar-overhang));
+  height: calc(100% + var(--embed-header));
+  clip-path: inset(var(--embed-header) var(--scrollbar-overhang) 0 0);
+}
+:is(#wedding-reels-grid, #fl-reel-player) .reel-inline-title { display: none }
+
+@media (max-width: 980px) { #film-playlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { #film-playlist { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,900 @@
+/* ==========================================================================
+   Template 02: Burgundy Velvet & Royal Swan — Scoped Styles
+   ========================================================================== */
+.tpl-burgundy-swan {
+  --bw-cream: #f7f1e8;
+  --bw-blush: #efe0db;
+  --bw-blush-soft: #f4e8e3;
+  --bw-burgundy: #5d1824;
+  --bw-burgundy-dark: #3b0d15;
+  --bw-gold: #b89152;
+  --bw-gold-light: #e7c98f;
+  --bw-ink: #3c2628;
+  --bw-ink-muted: #6f5658;
+  --bw-line: rgba(93, 24, 36, 0.22);
+  --bw-font-script: "Great Vibes", cursive;
+  --bw-font-serif: "Cormorant Garamond", Georgia, serif;
+  --bw-font-sans: "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #290910;
+  color: var(--bw-ink);
+  font-family: var(--bw-font-serif);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tpl-burgundy-swan *,
+.tpl-burgundy-swan *::before,
+.tpl-burgundy-swan *::after {
+  box-sizing: border-box;
+}
+
+.tpl-burgundy-swan.is-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ---------- Opening Stage: Burgundy Embossed Envelope + Golden Light Burst ---------- */
+.bw-envelope-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #22060b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  perspective: 1200px;
+  transition: opacity 0.85s ease 1.35s, visibility 0s linear 2.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bw-envelope-stage.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bw-env-layer {
+  position: absolute;
+  inset: 0;
+  background-image: var(--bw-env-mobile);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  will-change: transform, filter, opacity;
+}
+
+@media (min-width: 768px) {
+  .bw-env-layer {
+    background-image: var(--bw-env-desktop);
+  }
+}
+
+/* Base envelope body (lower, left, right flaps) */
+.bw-env-base {
+  transition: filter 0.7s ease, transform 1.2s ease 0.55s;
+}
+
+.bw-envelope-stage.is-opening .bw-env-base {
+  filter: brightness(1.22) saturate(1.18);
+  transform: scale(1.06);
+}
+
+/* Top triangular flap lifting upward */
+.bw-env-top-flap {
+  clip-path: polygon(0 0, 100% 0, 50% 51%);
+  transform-origin: top center;
+  z-index: 3;
+  transition: transform 1.05s cubic-bezier(0.6, 0.04, 0.25, 1) 0.25s, filter 0.55s ease;
+}
+
+.bw-envelope-stage.is-opening .bw-env-top-flap {
+  filter: brightness(1.3) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
+  transform: rotateX(-135deg) translateY(-10%);
+}
+
+/* Monogram overlay centered inside the blank wax seal */
+.bw-seal-monogram {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.6, 0.04, 0.25, 1) 0.25s, opacity 0.6s ease 0.7s;
+}
+
+.bw-seal-initials {
+  font-family: var(--bw-font-script);
+  font-size: clamp(28px, 7.5vw, 40px);
+  color: #6f4820;
+  text-shadow: 0 1px 0 rgba(255, 240, 210, 0.75), 0 -1px 1px rgba(80, 45, 10, 0.3);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.bw-envelope-stage.is-opening .bw-seal-monogram {
+  transform: translateY(-120px) scale(1.12);
+  opacity: 0;
+}
+
+.bw-tap-prompt {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(34, 6, 11, 0.62);
+  border: 1px solid rgba(231, 201, 143, 0.45);
+  color: #f6e4c1;
+  font-family: var(--bw-font-sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  animation: bwPulseText 2.2s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+.bw-envelope-stage.is-opening .bw-tap-prompt {
+  opacity: 0;
+}
+
+@keyframes bwPulseText {
+  0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.04); }
+}
+
+/* Radiant Golden Light Burst when envelope opens */
+.bw-light-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 250, 232, 0.98) 0%, rgba(255, 214, 134, 0.85) 22%, rgba(196, 130, 52, 0.45) 48%, rgba(41, 9, 16, 0) 76%);
+  transform: scale(0.25);
+  transition: opacity 0.9s ease 0.45s, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.bw-envelope-stage.is-opening .bw-light-burst {
+  opacity: 1;
+  transform: scale(2.4);
+}
+
+/* ---------- Floating Bottom-Right Burgundy Audio Button ---------- */
+.bw-audio-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 650;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(231, 201, 143, 0.55);
+  background: var(--bw-burgundy);
+  color: #fdf6ec;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(45, 8, 16, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bw-audio-btn:hover {
+  transform: scale(1.07);
+  background: var(--bw-burgundy-dark);
+}
+
+.bw-audio-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Main Invitation Parchment Container ---------- */
+.bw-invite-shell {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: var(--bw-cream);
+  min-height: 100vh;
+  position: relative;
+  box-shadow: 0 0 70px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .bw-invite-shell {
+    margin: 24px auto;
+    border-radius: 22px;
+    border: 1px solid rgba(231, 201, 143, 0.32);
+  }
+}
+
+/* ---------- 1. Hero Section (Golden Arch & Twin Swans) ---------- */
+.bw-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  min-height: 620px;
+  background-color: var(--bw-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.bw-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.bw-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 36px;
+  margin-top: -110px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.95s ease 0.2s, transform 0.95s ease 0.2s;
+}
+
+.bw-hero.is-revealed .bw-hero-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bw-wedding-day {
+  font-family: var(--bw-font-script);
+  font-size: 26px;
+  color: var(--bw-burgundy);
+  margin: 0 0 2px;
+}
+
+.bw-short-date {
+  font-family: var(--bw-font-serif);
+  font-size: 16px;
+  letter-spacing: 0.22em;
+  color: var(--bw-ink-muted);
+  margin: 0 0 18px;
+}
+
+.bw-couple-names {
+  font-family: var(--bw-font-script);
+  font-size: clamp(48px, 13vw, 62px);
+  font-weight: 400;
+  line-height: 1.04;
+  color: var(--bw-burgundy-dark);
+  margin: 0;
+}
+
+.bw-couple-amp {
+  display: block;
+  font-family: var(--bw-font-script);
+  font-size: 34px;
+  color: var(--bw-gold);
+  margin: 4px 0;
+}
+
+.bw-scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 22px;
+  font-family: var(--bw-font-script);
+  font-size: 20px;
+  color: var(--bw-ink-muted);
+  text-decoration: none;
+  animation: bwFloatCue 2.2s ease-in-out infinite;
+}
+
+@keyframes bwFloatCue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* ---------- Shared Section & Reveal ---------- */
+.bw-section {
+  padding: 38px 26px;
+  text-align: center;
+  position: relative;
+}
+
+.bw-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.bw-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bw-script-heading {
+  font-family: var(--bw-font-script);
+  font-size: clamp(34px, 9vw, 44px);
+  font-weight: 400;
+  color: var(--bw-burgundy);
+  margin: 0 0 14px;
+  line-height: 1.15;
+}
+
+/* ---------- 2. Welcome & Torn-Paper Countdown Band ---------- */
+.bw-welcome-couple {
+  font-family: var(--bw-font-script);
+  font-size: 32px;
+  color: var(--bw-burgundy);
+  margin: 0 0 10px;
+}
+
+.bw-welcome-copy {
+  font-family: var(--bw-font-serif);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--bw-ink-muted);
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.bw-countdown-band {
+  background-color: var(--bw-blush);
+  padding: 44px 22px;
+  position: relative;
+  margin: 12px 0;
+}
+
+.bw-wave-top,
+.bw-wave-bottom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  display: block;
+  fill: var(--bw-cream);
+}
+
+.bw-wave-top { top: -1px; }
+.bw-wave-bottom { bottom: -1px; transform: rotate(180deg); }
+
+.bw-cd-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bw-cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 58px;
+}
+
+.bw-cd-num {
+  font-family: var(--bw-font-serif);
+  font-size: clamp(30px, 8vw, 38px);
+  font-weight: 500;
+  color: var(--bw-burgundy-dark);
+  line-height: 1;
+}
+
+.bw-cd-label {
+  font-family: var(--bw-font-serif);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--bw-ink-muted);
+  margin-top: 6px;
+}
+
+.bw-cd-sep {
+  font-family: var(--bw-font-serif);
+  font-size: 28px;
+  color: var(--bw-burgundy);
+  opacity: 0.55;
+  transform: translateY(-6px);
+}
+
+/* ---------- 3. Scroll-Tracked Rose Timeline ---------- */
+.bw-timeline-wrap {
+  position: relative;
+  max-width: 360px;
+  margin: 22px auto 10px;
+  padding: 12px 0 18px;
+}
+
+.bw-timeline-spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, transparent, var(--bw-burgundy) 12%, var(--bw-burgundy) 88%, transparent);
+  opacity: 0.45;
+}
+
+.bw-scroll-rose {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(93, 24, 36, 0.32));
+  will-change: transform;
+}
+
+.bw-sched-row {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
+  min-height: 68px;
+  position: relative;
+}
+
+.bw-sched-time {
+  text-align: right;
+  padding-right: 12px;
+  font-family: var(--bw-font-serif);
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--bw-ink);
+}
+
+.bw-sched-dot-col {
+  display: flex;
+  justify-content: center;
+}
+
+.bw-sched-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bw-burgundy);
+  opacity: 0.65;
+}
+
+.bw-sched-title {
+  text-align: left;
+  padding-left: 12px;
+  font-family: var(--bw-font-serif);
+  font-size: 17px;
+  color: var(--bw-ink-muted);
+  line-height: 1.3;
+}
+
+/* ---------- 4. Location + Watercolor Venue + Map ---------- */
+.bw-loc-name {
+  font-family: var(--bw-font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--bw-ink);
+  margin: 0 0 6px;
+}
+
+.bw-loc-meta {
+  font-family: var(--bw-font-serif);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--bw-ink-muted);
+  margin: 0 auto 18px;
+  max-width: 340px;
+}
+
+.bw-venue-art {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 16px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 72%, transparent 100%);
+}
+
+.bw-map-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--bw-line);
+  box-shadow: 0 10px 28px rgba(59, 13, 21, 0.08);
+  margin-bottom: 14px;
+  background: #fff;
+}
+
+.bw-map-iframe {
+  width: 100%;
+  height: 215px;
+  border: 0;
+  display: block;
+}
+
+.bw-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--bw-burgundy);
+  background: transparent;
+  color: var(--bw-burgundy);
+  font-family: var(--bw-font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bw-map-btn:hover {
+  background: var(--bw-burgundy);
+  color: #fff;
+}
+
+/* ---------- 5. Dress Code Band ---------- */
+.bw-dress-band {
+  background-color: var(--bw-blush-soft);
+  padding: 42px 22px 34px;
+  margin-top: 10px;
+}
+
+.bw-dress-note {
+  font-family: var(--bw-font-serif);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--bw-ink-muted);
+  max-width: 340px;
+  margin: 0 auto 18px;
+}
+
+.bw-dress-img {
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- 6. Wax Seal RSVP Section + Bottom Bouquet ---------- */
+.bw-rsvp-section {
+  padding: 42px 24px 0;
+  text-align: center;
+  background: var(--bw-cream);
+}
+
+.bw-rsvp-sub {
+  font-family: var(--bw-font-serif);
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--bw-ink-muted);
+  max-width: 330px;
+  margin: 0 auto 24px;
+}
+
+.bw-wax-btn {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bw-wax-btn:hover {
+  transform: scale(1.07);
+}
+
+.bw-wax-btn svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 18px rgba(59, 13, 21, 0.38));
+}
+
+.bw-wax-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--bw-font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f3d8a8;
+  text-shadow: 0 1px 2px rgba(25, 4, 8, 0.7);
+}
+
+.bw-click-hint {
+  display: block;
+  margin: 10px auto 26px;
+  font-family: var(--bw-font-script);
+  font-size: 21px;
+  color: var(--bw-ink-muted);
+}
+
+.bw-closing-msg {
+  font-family: var(--bw-font-script);
+  font-size: 30px;
+  color: var(--bw-burgundy);
+  margin: 0 0 4px;
+}
+
+.bw-closing-names {
+  font-family: var(--bw-font-serif);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--bw-ink-muted);
+  margin: 0 0 14px;
+}
+
+.bw-replay-btn {
+  background: transparent;
+  border: 1px solid var(--bw-line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--bw-font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bw-ink-muted);
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.bw-replay-btn:hover {
+  border-color: var(--bw-burgundy);
+  color: var(--bw-burgundy);
+}
+
+.bw-bouquet-img {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+  -webkit-mask-image: linear-gradient(to top, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 78%, transparent 100%);
+}
+
+/* ---------- 7. RSVP Modal Popup ---------- */
+.bw-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(28, 5, 10, 0.68);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.bw-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+
+.bw-modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bw-cream);
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(184, 145, 82, 0.35);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.3s ease;
+}
+
+.bw-modal-backdrop.is-open .bw-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.bw-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--bw-line);
+  background: transparent;
+  color: var(--bw-burgundy);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bw-modal-title {
+  font-family: var(--bw-font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--bw-burgundy-dark);
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.bw-form-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.bw-form-label {
+  display: block;
+  font-family: var(--bw-font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bw-ink);
+  margin-bottom: 6px;
+}
+
+.bw-form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--bw-line);
+  background: #fffdf9;
+  color: var(--bw-ink);
+  font-family: var(--bw-font-sans);
+  font-size: 14px;
+  outline: none;
+}
+
+.bw-form-input:focus {
+  border-color: var(--bw-burgundy);
+}
+
+.bw-radio-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bw-radio-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--bw-font-serif);
+  font-size: 16px;
+  color: var(--bw-ink);
+  cursor: pointer;
+}
+
+.bw-radio-opt input {
+  accent-color: var(--bw-burgundy);
+  width: 16px;
+  height: 16px;
+}
+
+.bw-submit-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 999px;
+  background: var(--bw-burgundy);
+  color: #fdf6ec;
+  font-family: var(--bw-font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.bw-submit-btn:hover {
+  background: var(--bw-burgundy-dark);
+}
+
+.bw-modal-status {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(93, 24, 36, 0.09);
+  border: 1px solid rgba(93, 24, 36, 0.25);
+  color: var(--bw-burgundy-dark);
+  font-family: var(--bw-font-sans);
+  font-size: 13px;
+  text-align: center;
+  display: none;
+}
+
+.bw-modal-status.is-shown {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bw-env-top-flap,
+  .bw-light-burst,
+  .bw-reveal,
+  .bw-hero-content {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
+
+
+/* Royal Wedding Studio Promotional Footer (Blended into Burgundy & Rose-Gold Palette) */
+.rws-promo-strip {
+  padding: 22px 20px 26px;
+  background: linear-gradient(180deg, #efe0db 0%, #e5cfc8 100%);
+  border-top: 1px solid rgba(184, 145, 82, 0.42);
+  text-align: center;
+}
+.rws-promo-kicker {
+  display: block;
+  font-family: var(--bw-font-sans);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bw-ink-muted);
+  margin-bottom: 4px;
+}
+.rws-promo-brand {
+  font-family: var(--bw-font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--bw-burgundy);
+  margin: 0 0 4px;
+}
+.rws-promo-desc {
+  font-family: var(--bw-font-sans);
+  font-size: 11.5px;
+  color: var(--bw-ink-muted);
+  margin: 0 auto 14px;
+  max-width: 310px;
+  line-height: 1.5;
+}
+.rws-promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.rws-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--bw-burgundy);
+  color: #fdf6ec;
+  font-family: var(--bw-font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.rws-promo-cta-ghost {
+  background: transparent;
+  color: var(--bw-burgundy);
+  border: 1px solid rgba(93, 24, 36, 0.45);
+}

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Siya &amp; Dev — Royal Lavender &amp; Jodhpur Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tpl-lavender-jodhpur {
+      --lj-cover-laced: url("assets/cover-laced.webp");
+      --lj-cover-unlaced: url("assets/cover-unlaced.webp");
+      --lj-inner-doors: url("assets/inner-doors-bow.webp");
+      --lj-floral-frame: url("assets/floral-frame.webp");
+    }
+  </style>
+</head>
+<body id="lavender-jodhpur-root" class="tpl-lavender-jodhpur is-locked">
+
+  <!-- Fixed Bottom-Left Music & Bottom-Right Replay Controls -->
+  <button id="lj-audio-btn" class="lj-float-btn lj-audio-btn" type="button" aria-label="Toggle wedding music" aria-pressed="false"></button>
+  <button id="lj-replay-float" class="lj-float-btn lj-replay-float" type="button" aria-label="Replay opening animation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="1 4 1 10 7 10"></polyline>
+      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+    </svg>
+  </button>
+
+  <!-- Multi-Stage Opening: Photorealistic 3D Corset Ribbon -> Unlaced Eyelets -> Split Curtains -> Ganeshji Veil -->
+  <div id="lj-opening-stage" class="lj-opening-stage" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="lj-stage-frame">
+      <!-- Layer 2: Sacred Ganeshji Blessing Veil -->
+      <div class="lj-ganesh-veil">
+        <canvas id="lj-petals-canvas" class="lj-petals-canvas" aria-hidden="true"></canvas>
+        <img class="lj-ganesh-art" src="assets/ganesh-lotus.webp" alt="Lord Ganesha seated on pink lotus" />
+        <p id="lj-ganesh-mantra" class="lj-ganesh-mantra">|| श्री गणेशाय नमः ||</p>
+      </div>
+
+      <!-- Layer 1: Photorealistic 3D Lavender Peacock Silk + Laced Ribbon -->
+      <button id="lj-cover-trigger" class="lj-cover-layer" type="button" aria-label="Tap ribbon to unlace and open invitation">
+        <span class="lj-silk-half lj-silk-left" aria-hidden="true"></span>
+        <span class="lj-silk-half lj-silk-right" aria-hidden="true"></span>
+        <span class="lj-laced-overlay" aria-hidden="true"></span>
+
+        <div class="lj-cover-header">
+          <p id="lj-cover-hindi" class="lj-cover-hindi">— शुभ विवाह —</p>
+          <h1 id="lj-cover-names" class="lj-cover-names">Siya &amp; Dev</h1>
+          <p id="lj-cover-date" class="lj-cover-date">21 February 2027 &bull; Jodhpur</p>
+        </div>
+
+        <span class="lj-tap-pill">Tap Ribbon to Open</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Shell -->
+  <main class="lj-shell">
+
+    <!-- 1. Hero: Jodhpur Blue City & Mehrangarh Fort Couple -->
+    <section class="lj-hero">
+      <img class="lj-hero-img" src="assets/jodhpur-hero.webp" alt="Royal Indian bride and groom overlooking Jodhpur Blue City and Mehrangarh Fort" />
+      <div class="lj-hero-top">
+        <p id="lj-hero-mantra" class="lj-hero-mantra">|| श्री गणेशाय नमः ||</p>
+        <h2 id="lj-hero-names" class="lj-hero-names">Siya &amp; Dev</h2>
+        <p id="lj-hero-date" class="lj-hero-date">21 February 2027 &bull; Jodhpur</p>
+      </div>
+      <a href="#lj-invitation" class="lj-scroll-pill">Scroll &#8964;</a>
+    </section>
+
+    <!-- 2. "Our Invitation" Photorealistic 3D Satin-Bow Double Doors -->
+    <section id="lj-invitation" class="lj-section lj-floral-band lj-reveal">
+      <h2 class="lj-script-title">Our invitation</h2>
+
+      <div id="lj-card-stage" class="lj-card-stage">
+        <div class="lj-formal-card">
+          <img class="lj-mini-ganesh" src="assets/ganesh-lotus.webp" alt="Lord Ganesha" />
+          <p id="lj-card-mantra" class="lj-card-mantra"></p>
+          <p class="lj-card-copy">With the blessings of our elders, we invite you to celebrate the wedding of</p>
+
+          <h3 id="lj-card-bride" class="lj-card-person"></h3>
+          <p id="lj-card-bride-p" class="lj-card-parents"></p>
+
+          <p class="lj-card-with">with</p>
+
+          <h3 id="lj-card-groom" class="lj-card-person"></h3>
+          <p id="lj-card-groom-p" class="lj-card-parents"></p>
+
+          <div class="lj-card-meta">
+            <strong id="lj-card-date"></strong><br />
+            <span id="lj-card-timings"></span><br />
+            <span id="lj-card-venue" style="color: var(--lj-plum);"></span>
+          </div>
+        </div>
+
+        <!-- Photorealistic 3D Mauve Satin-Bow Double Doors -->
+        <button id="lj-inner-doors" class="lj-inner-doors" type="button" aria-label="Tap to open formal invitation card">
+          <span class="lj-inner-panel lj-inner-left" aria-hidden="true"></span>
+          <span class="lj-inner-panel lj-inner-right" aria-hidden="true"></span>
+          <span class="lj-inner-bow-tag">Tap Ribbon to Open</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. "Save the Date" Animated Embroidery Hoop Calendar + Live Countdown -->
+    <section id="lj-save-section" class="lj-section lj-floral-band lj-reveal">
+      <p id="lj-save-kicker" class="lj-kicker">A SUNDAY IN JODHPUR</p>
+      <h2 class="lj-script-title">Save the date</h2>
+
+      <div id="lj-hoop-stage" class="lj-hoop-stage">
+        <img class="lj-hoop-img" src="assets/embroidery-hoop.webp" alt="Floral embroidery hoop calendar frame" loading="lazy" />
+        <div class="lj-cal-box">
+          <p id="lj-cal-month" class="lj-cal-month">January 2027</p>
+          <div id="lj-cal-grid" class="lj-cal-grid"></div>
+        </div>
+      </div>
+
+      <p id="lj-save-date-sub" class="lj-save-date-sub"></p>
+
+      <div class="lj-cd-row">
+        <div class="lj-cd-item">
+          <span id="lj-cd-d" class="lj-cd-num">00</span>
+          <span class="lj-cd-lbl">Days</span>
+        </div>
+        <span class="lj-cd-dot">&bull;</span>
+        <div class="lj-cd-item">
+          <span id="lj-cd-h" class="lj-cd-num">00</span>
+          <span class="lj-cd-lbl">Hours</span>
+        </div>
+        <span class="lj-cd-dot">&bull;</span>
+        <div class="lj-cd-item">
+          <span id="lj-cd-m" class="lj-cd-num">00</span>
+          <span class="lj-cd-lbl">Minutes</span>
+        </div>
+        <span class="lj-cd-dot">&bull;</span>
+        <div class="lj-cd-item">
+          <span id="lj-cd-s" class="lj-cd-num">00</span>
+          <span class="lj-cd-lbl">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. "The Celebrations" Schedule -->
+    <section class="lj-section lj-floral-band lj-reveal">
+      <p id="lj-celeb-range" class="lj-kicker">19 – 21 FEBRUARY</p>
+      <h2 class="lj-script-title">The celebrations</h2>
+      <div id="lj-events-grid" class="lj-events-grid"></div>
+    </section>
+
+    <!-- 5. Venue & Map -->
+    <section class="lj-section lj-reveal">
+      <p class="lj-kicker">ROYAL VENUE</p>
+      <h2 id="lj-venue-title" class="lj-script-title" style="font-size: 38px; margin-bottom: 6px;"></h2>
+      <p id="lj-venue-addr" style="margin: 0 0 10px; color: var(--lj-ink-muted); font-size: 16px;"></p>
+      <div class="lj-map-card">
+        <iframe id="lj-map-frame" class="lj-map-frame" title="Wedding Venue Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a id="lj-map-link" class="lj-btn-plum" href="#" target="_blank" rel="noopener noreferrer">View on Google Maps &#8599;</a>
+    </section>
+
+    <!-- 6. Interactive RSVP -->
+    <section class="lj-section lj-floral-band lj-reveal">
+      <p class="lj-kicker">KINDLY RESPOND</p>
+      <h2 class="lj-script-title">RSVP</h2>
+      <form id="lj-rsvp-form" class="lj-rsvp-form">
+        <div class="lj-field">
+          <label class="lj-label" for="lj-rsvp-name">Full Name *</label>
+          <input id="lj-rsvp-name" class="lj-input" type="text" placeholder="Your full name" required />
+        </div>
+        <div class="lj-field">
+          <label class="lj-label" for="lj-rsvp-attending">Will you join us? *</label>
+          <select id="lj-rsvp-attending" class="lj-select" required>
+            <option value="">Select</option>
+            <option value="Joyfully Accepts">Joyfully Accepts</option>
+            <option value="Regretfully Declines">Regretfully Declines</option>
+          </select>
+        </div>
+        <div class="lj-field">
+          <label class="lj-label" for="lj-rsvp-guests">Number of Guests</label>
+          <input id="lj-rsvp-guests" class="lj-input" type="number" min="1" max="15" value="2" />
+        </div>
+        <button type="submit" class="lj-btn-plum" style="width: 100%; margin-top: 4px;">Confirm Attendance</button>
+        <div id="lj-rsvp-status" class="lj-rsvp-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="lj-footer">
+      <p id="lj-footer-names" class="lj-footer-names">Siya &amp; Dev</p>
+      <p class="lj-footer-sub">With Love &amp; Blessings &bull; Jodhpur</p>
+    
+      <div class="rws-promo-strip">
+        <span class="rws-promo-kicker">Crafted with Love by</span>
+        <p class="rws-promo-brand">Royal Wedding Studio</p>
+        <p class="rws-promo-desc">Luxury Wedding Photography, Cinematic Films &amp; Free Digital Invitations</p>
+        <div class="rws-promo-actions">
+          <a class="rws-promo-cta" href="https://wedding-studio-portal.web.app" target="_blank" rel="noopener noreferrer">Visit Royal Wedding Studio &#8599;</a>
+          <a class="rws-promo-cta rws-promo-cta-ghost" href="https://wedding-studio-portal.web.app/invitation/" target="_blank" rel="noopener noreferrer">Create Free Invite</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="../../assets/config/invitation-config.js"></script>
+  <script src="../../assets/scripts/rws-3d-bridge.js" defer></script>
+</body>
+</html>

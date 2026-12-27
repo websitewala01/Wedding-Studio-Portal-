@@ -1,0 +1,669 @@
+/* ============================================================================
+   PHASE 3 — REUSABLE COUPLE MEMORY / INVITE MICROSITE + GUEST QR GALLERY
+   Bound natively to Royal Flow V2 tokens (--ivory, --sandstone, --wine, --ink, --metal)
+   ============================================================================ */
+
+.rws-p3-section {
+  position: relative;
+  background: var(--ivory, #fdfff3);
+  color: var(--ink, #302522);
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--line, rgba(82, 27, 43, 0.16));
+}
+
+.rws-p3-wrap {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.rws-p3-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.rws-p3-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--wine, #521b2b);
+  margin: 0 0 0.75rem;
+}
+
+.rws-p3-heading {
+  font-family: "Instrument Serif", "Studio Hindi", "Studio Display", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+  line-height: 0.95 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--heading, var(--wine, #521b2b));
+  margin: 0;
+}
+
+.rws-p3-heading em {
+  font-style: italic;
+  color: var(--ink, #302522);
+}
+
+.rws-p3-intro {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--ink, #302522) 76%, transparent);
+}
+
+/* Switcher & Studio Controls Bar */
+.rws-p3-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--line, rgba(82, 27, 43, 0.18));
+}
+
+.rws-p3-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rws-p3-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.24));
+  background: transparent;
+  color: var(--ink, #302522);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.rws-p3-chip:hover {
+  border-color: var(--wine, #521b2b);
+  background: var(--tint, #f4eee4);
+}
+
+.rws-p3-chip[aria-pressed="true"] {
+  background: var(--wine, #521b2b);
+  border-color: var(--wine, #521b2b);
+  color: var(--ivory, #fdfff3);
+}
+
+.rws-p3-chip-badge {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.rws-p3-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.rws-p3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.26));
+  background: var(--ivory, #fdfff3);
+  color: var(--ink, #302522);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+.rws-p3-btn:hover {
+  border-color: var(--wine, #521b2b);
+  background: var(--tint, #f4eee4);
+  transform: translateY(-1px);
+}
+
+.rws-p3-btn-primary {
+  background: var(--wine, #521b2b);
+  border-color: var(--wine, #521b2b);
+  color: var(--ivory, #fdfff3);
+}
+
+.rws-p3-btn-primary:hover {
+  background: var(--ink, #302522);
+  border-color: var(--ink, #302522);
+  color: var(--ivory, #fdfff3);
+}
+
+/* Main Editorial Showcase Grid (Invitation Preview + Venue QR Table-Tent) */
+.rws-p3-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: stretch;
+}
+
+/* Left Card: Heirloom Invite Cover Preview */
+.rws-p3-invite-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.75rem, 3.8vw, 3rem);
+  border-radius: 1.75rem;
+  background: linear-gradient(155deg, var(--ivory, #fdfff3) 0%, var(--tint, #f4eee4) 100%);
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.22));
+  box-shadow: var(--ivory-shadow, 0 15px 38px rgba(48, 37, 34, 0.09));
+}
+
+.rws-p3-invite-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink, #302522) 72%, transparent);
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--line, rgba(82, 27, 43, 0.16));
+}
+
+.rws-p3-sample-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--metal, #c5a46d) 55%, transparent);
+  background: color-mix(in srgb, var(--metal, #c5a46d) 14%, transparent);
+  color: var(--ink, #302522);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.rws-p3-couple-hero {
+  padding: clamp(1.5rem, 3vw, 2.4rem) 0;
+}
+
+.rws-p3-couple-names {
+  font-family: "Instrument Serif", "Studio Hindi", "Studio Display", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  line-height: 0.96 !important;
+  letter-spacing: -0.015em;
+  color: var(--heading, var(--wine, #521b2b));
+  margin: 0 0 0.75rem;
+}
+
+.rws-p3-couple-names em {
+  font-style: italic;
+  color: var(--metal, #c5a46d);
+}
+
+.rws-p3-couple-meta {
+  font-size: 0.88rem;
+  color: color-mix(in srgb, var(--ink, #302522) 78%, transparent);
+  margin: 0 0 1.25rem;
+}
+
+.rws-p3-couple-note {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--ink, #302522) 84%, transparent);
+  max-width: 38ch;
+  margin: 0;
+}
+
+/* Countdown Strip */
+.rws-p3-countdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line, rgba(82, 27, 43, 0.16));
+  border-bottom: 1px solid var(--line, rgba(82, 27, 43, 0.16));
+  margin-bottom: 1.35rem;
+}
+
+.rws-p3-cd-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.rws-p3-cd-num {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1;
+  color: var(--wine, #521b2b);
+}
+
+.rws-p3-cd-lbl {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink, #302522) 66%, transparent);
+}
+
+.rws-p3-invite-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.rws-p3-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--ink, #302522) 74%, transparent);
+}
+
+.rws-p3-stats strong {
+  color: var(--ink, #302522);
+}
+
+/* Right Card: Printable Venue QR Table-Tent */
+.rws-p3-qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: clamp(1.75rem, 3.2vw, 2.5rem);
+  border-radius: 1.75rem;
+  background: var(--sandstone, #ebe1d3);
+  border: 1px solid color-mix(in srgb, var(--wine, #521b2b) 24%, transparent);
+  color: var(--ink, #302522);
+}
+
+.rws-p3-qr-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wine, #521b2b);
+  margin: 0 0 0.45rem;
+}
+
+.rws-p3-qr-title {
+  font-family: "Instrument Serif", "Studio Hindi", "Studio Display", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  margin: 0 0 1.25rem;
+  color: var(--ink, #302522);
+}
+
+.rws-p3-qr-frame {
+  width: min(210px, 100%);
+  aspect-ratio: 1;
+  padding: 14px;
+  border-radius: 1.15rem;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--wine, #521b2b) 18%, transparent);
+  box-shadow: 0 10px 26px rgba(48, 37, 34, 0.1);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.1rem;
+}
+
+.rws-p3-qr-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rws-p3-qr-url {
+  font-size: 0.72rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: color-mix(in srgb, var(--ink, #302522) 72%, transparent);
+  word-break: break-all;
+  margin: 0 0 1.15rem;
+}
+
+.rws-p3-qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+/* ============================================================================
+   FULLSCREEN COUPLE MICROSITE MODAL (Live Interactive Experience)
+   ============================================================================ */
+.rws-p3-modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: color-mix(in srgb, var(--ink, #302522) 60%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.rws-p3-modal-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rws-p3-modal {
+  position: fixed;
+  inset: clamp(10px, 2.5vh, 28px) clamp(10px, 3vw, 44px);
+  z-index: 140;
+  border-radius: 1.75rem;
+  background: var(--ivory, #fdfff3);
+  color: var(--ink, #302522);
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.24));
+  box-shadow: 0 28px 90px rgba(20, 14, 12, 0.34);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rws-p3-modal.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.rws-p3-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.1rem, 3vw, 2.2rem);
+  border-bottom: 1px solid var(--line, rgba(82, 27, 43, 0.16));
+  background: color-mix(in srgb, var(--ivory, #fdfff3) 92%, var(--sandstone, #ebe1d3));
+}
+
+.rws-p3-modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.rws-p3-tab {
+  padding: 0.48rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink, #302522);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.rws-p3-tab:hover {
+  border-color: var(--line, rgba(82, 27, 43, 0.25));
+}
+
+.rws-p3-tab[aria-selected="true"] {
+  background: var(--wine, #521b2b);
+  color: var(--ivory, #fdfff3);
+}
+
+.rws-p3-modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.24));
+  background: transparent;
+  color: var(--ink, #302522);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.22s ease;
+}
+
+.rws-p3-modal-close:hover {
+  background: var(--tint, #f4eee4);
+  transform: rotate(90deg);
+}
+
+.rws-p3-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.5rem, 3.5vw, 3rem) clamp(1.1rem, 4vw, 3.2rem);
+}
+
+.rws-p3-panel[hidden] {
+  display: none !important;
+}
+
+/* Schedule Timeline */
+.rws-p3-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.rws-p3-event-card {
+  padding: 1.4rem;
+  border-radius: 1.25rem;
+  background: var(--tint, #f4eee4);
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.18));
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rws-p3-event-day {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wine, #521b2b);
+}
+
+.rws-p3-event-name {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--ink, #302522);
+}
+
+.rws-p3-event-meta {
+  font-size: 0.82rem;
+  color: color-mix(in srgb, var(--ink, #302522) 78%, transparent);
+  margin: 0;
+}
+
+.rws-p3-event-dress {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line, rgba(82, 27, 43, 0.14));
+  font-size: 0.76rem;
+  color: var(--wine, #521b2b);
+  font-weight: 600;
+}
+
+/* Guest QR Photo Drop + Gallery */
+.rws-p3-dropzone {
+  padding: 1.5rem;
+  border-radius: 1.35rem;
+  border: 1.5px dashed color-mix(in srgb, var(--wine, #521b2b) 40%, transparent);
+  background: var(--tint, #f4eee4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.rws-p3-drop-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+}
+
+.rws-p3-input {
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.24));
+  background: var(--ivory, #fdfff3);
+  color: var(--ink, #302522);
+  font-size: 0.84rem;
+  font-family: inherit;
+}
+
+.rws-p3-input:focus {
+  outline: none;
+  border-color: var(--wine, #521b2b);
+}
+
+.rws-p3-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.95rem;
+}
+
+.rws-p3-photo-card {
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: var(--tint, #f4eee4);
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.16));
+  display: flex;
+  flex-direction: column;
+}
+
+.rws-p3-photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.rws-p3-photo-cap {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.rws-p3-photo-by {
+  display: block;
+  font-weight: 700;
+  color: var(--wine, #521b2b);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+/* RSVP & Blessing Wall */
+.rws-p3-rsvp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.rws-p3-form-box {
+  padding: 1.6rem;
+  border-radius: 1.35rem;
+  background: var(--tint, #f4eee4);
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.18));
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rws-p3-blessings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rws-p3-blessing-card {
+  padding: 1.2rem 1.35rem;
+  border-radius: 1.15rem;
+  background: var(--ivory, #fdfff3);
+  border: 1px solid var(--line, rgba(82, 27, 43, 0.18));
+}
+
+.rws-p3-blessing-quote {
+  margin: 0 0 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.rws-p3-blessing-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: color-mix(in srgb, var(--ink, #302522) 70%, transparent);
+}
+
+/* Builder Form */
+.rws-p3-builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+.rws-p3-builder-full {
+  grid-column: 1 / -1;
+}
+
+.rws-p3-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink, #302522) 72%, transparent);
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .rws-p3-header,
+  .rws-p3-grid,
+  .rws-p3-rsvp-layout,
+  .rws-p3-dropzone {
+    grid-template-columns: 1fr;
+  }
+  .rws-p3-drop-inputs,
+  .rws-p3-builder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rws-p3-modal,
+  .rws-p3-modal-scrim,
+  .rws-p3-btn,
+  .rws-p3-modal-close {
+    transition: none !important;
+  }
+}
